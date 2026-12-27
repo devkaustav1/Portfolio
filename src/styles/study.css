@@ -1,0 +1,60 @@
+/* A project page: large tiles on the left, a narrow column of facts beside them. */
+.case { --panel: clamp(300px, 27vw, 480px); --gap: 12px; --round: 14px; display: grid; grid-template: auto 1fr / minmax(0, 1fr) var(--panel); min-height: 100dvh; background: #fffaf0; font-size: 15px; line-height: 1.4; }
+.case :is(a, button):focus-visible { outline: 3px solid var(--color-vermilion); outline-offset: 3px; }
+.case-media { grid-area: 2 / 1; min-width: 0; display: grid; gap: var(--gap); padding: var(--gap) 0 var(--gap) var(--gap); }
+.case-chapter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; } .case-label { display: none; }
+.case-tile { position: relative; grid-column: 1 / -1; margin: 0; border-radius: var(--round); overflow: clip; background: #f1ebdd; transition: opacity .7s var(--ease-out), translate .9s var(--ease-out); } .case-tile.is-half { grid-column: auto; }
+/* Until its picture is there, light passes over the paper, and its description stays with the button. */
+.case-tile img:not([src]) { visibility: hidden; }
+.case-tile:not(.is-there, .is-live, .is-next)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, #fffdf8 50%, transparent 70%); translate: -100%; pointer-events: none; animation: case-light 1.7s infinite ease-in-out; } @keyframes case-light { to { translate: 100%; } } .is-plain :is(.is-film, .is-film-phone)::after { content: none; }
+.case-tile > button:not(.case-play, .project-next) { display: block; width: 100%; cursor: zoom-in; } .case-tile > button:focus-visible { outline-offset: -5px; }
+.case-tile :is(img, video) { display: block; width: 100%; height: auto; }
+.case-tile.is-half img { aspect-ratio: var(--ratio); }
+/* The phone recording floats on the project's colour and is as tall as the picture next to it. */
+.case-tile.is-film-phone { display: grid; place-items: center; align-self: stretch; min-height: 0; background: var(--accent); } .case-tile.is-film-phone video { width: auto; height: 82%; max-width: 78%; object-fit: cover; aspect-ratio: var(--ratio); border-radius: 13.5% / 6.24%; box-shadow: 0 0 0 7px #050505, 0 0 0 8px #2b2b2d, 0 0 0 9.5px #aeaeb2, 0 0 0 10.5px #4c4c4f, 0 34px 60px rgb(20 20 20 / .3); position: absolute; } .case-tile.is-film-phone::before { content: ''; width: 100%; aspect-ratio: 1600 / 1900; }
+.case-play { position: absolute; z-index: 1; right: 14px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fffaf0; transition: scale .2s var(--ease-out); } .case-play:active { scale: .92; } .case-play i { width: 13px; height: 14px; background: #141414; clip-path: polygon(8% 0, 100% 50%, 8% 100%); } .case-play i.is-pause { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+/* A picture slides a little inside its tile while the page moves, where the browser can do that by itself. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .case-tile.is-mock img { animation: case-drift linear both; animation-timeline: view(); } @keyframes case-drift { from { scale: 1.09; } to { scale: 1; } } } }
+
+/* The tiles drawn as bending sheets (src/work/sheets.ts). The page's own pictures wait underneath, unseen. */
+.case-sheets { position: fixed; left: 0; top: 0; pointer-events: none; }
+.case-tile.is-live { background: none; overflow: visible; } .case-tile.is-live :is(img, video, canvas) { opacity: 0; } .case-tile.is-film-phone.is-live, .case-tile.is-next.is-live { background: none; }
+
+/* The way between the Work page and a project (src/work/passage.ts): a sheet of paper and the cover, drawn under the words of the page. */
+.project-passage { position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100dvh; pointer-events: none; } .project.is-turning > .project-passage { z-index: 8; }
+.project.is-over, .project.is-over > .case { background: none; } .project.is-over :is(.project-art, .case-media, .case-sheets) { visibility: hidden; }
+
+/* The project's drawing, alive, as large as the screen allows. */
+.project-art { grid-area: 1 / 1; height: calc(100dvh - 2 * var(--gap)); margin: var(--gap) 0 0 var(--gap); border-radius: var(--round); overflow: clip; background: var(--accent); }
+
+/* The column. */
+.case-panel { position: sticky; z-index: 2; grid-area: 1 / 2 / 3; top: 0; height: 100dvh; display: flex; flex-direction: column; padding: clamp(16px, 2.8vh, 30px) clamp(20px, 2.2vw, 36px) clamp(16px, 2.6vh, 28px) clamp(20px, 2vw, 34px); }
+.case-head { margin-top: auto; } .case .project-title { font-size: min(calc((var(--panel) - 60px) / (var(--letters) * .4)), 13vh, 118px); margin-left: -.02em; }
+.case-line { margin-top: 8px; font-size: 17px; line-height: 1.35; max-width: 19em; text-wrap: balance; }
+.case .project-facts { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(6px, 1.4vh, 14px) 16px; margin-top: clamp(14px, 3vh, 30px); } .case .project-facts dt { font-size: 13px; line-height: 1.35; color: #6b675f; opacity: 1; } .case .project-facts dd { margin: 0; font: 500 14px/1.35 var(--font-ui); }
+.case-index { margin-top: clamp(14px, 3vh, 30px); border-bottom: 1px solid #14141426; } .case-index button { display: block; width: 100%; padding: clamp(6px, 1.15vh, 11px) 0; border-top: 1px solid #14141426; text-align: left; color: #6b675f; transition: color .25s; } .case-index b { display: flex; align-items: center; justify-content: space-between; font: 500 15px/1.4 var(--font-ui); } .case-index b::after { content: ''; width: 8px; height: 8px; background: var(--color-vermilion); rotate: 45deg; scale: 0; transition: scale .35s var(--ease-out); }
+.case-index span { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-out); } .case-index em { overflow: hidden; font-style: normal; font-size: 14px; line-height: 1.4; max-width: 22em; text-wrap: pretty; opacity: 0; transition: opacity .3s; }
+.case-index [aria-current] { color: #141414; } .case-index [aria-current] b { font-weight: 700; } .case-index [aria-current] b::after { scale: 1; } .case-index [aria-current] span { grid-template-rows: 1fr; } .case-index [aria-current] em { opacity: 1; }
+.case-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(14px, 2.6vh, 26px); } .case-links small { flex: 1 1 100%; font-size: 13px; color: #6b675f; }
+.case-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; border-radius: 99px; background: #141414; color: #fffaf0; font: 500 14px/1 var(--font-ui); text-decoration: none; transition: background-color .25s, color .25s, scale .16s var(--ease-out); } .case-links a i { font-style: normal; transition: translate .3s var(--ease-out); } .case-links a + a { background: none; color: #141414; box-shadow: inset 0 0 0 1.5px #141414; } .case-links small ~ a { background: none; color: #141414; box-shadow: inset 0 0 0 1.5px #141414; } .case-links a:active { scale: .96; }
+.case-note { margin-top: clamp(10px, 1.8vh, 18px); font-size: 13px; line-height: 1.4; color: #6b675f; text-wrap: pretty; }
+
+/* The next project is the last tile. */
+.case-tile.is-next { background: var(--accent); } .case .project-next { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; width: 100%; padding: clamp(18px, 2.4vw, 40px); color: var(--on); text-align: left; } .project-next canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .project-next-slot { width: clamp(150px, 21vw, 420px); height: clamp(210px, 21vw, 420px); grid-row: 1 / 3; grid-column: 2; } .project-next > :is(.project-next-label, .project-next-name) { position: relative; pointer-events: none; } .case .project-next-label { align-self: start; font: 500 15px/1.4 var(--font-ui); } .case .project-next-name { font-size: min(calc((100vw - var(--panel) - 26vw) / (var(--letters) * .42)), 26dvh); margin-bottom: -.04em; }
+
+/* One picture, as large as the screen. */
+.case-zoom { position: fixed; z-index: 7; inset: 0; display: grid; place-items: center; padding: clamp(12px, 2vw, 32px); background: #141414f2; cursor: zoom-out; animation: case-zoom .25s var(--ease-out); } .case-zoom img { max-width: 100%; max-height: calc(100dvh - 2 * clamp(12px, 2vw, 32px)); width: auto; height: auto; border-radius: 10px; animation: case-zoom-in .5s var(--ease-out); } @keyframes case-zoom { from { opacity: 0; } } @keyframes case-zoom-in { from { scale: .92; } }
+@media (hover: hover) and (pointer: fine) { .case-links a:hover { background: var(--color-vermilion); color: #141414; box-shadow: none; } .case-links a:hover i { translate: 2px -2px; } .case-play:hover { scale: 1.08; } .case-index button:hover { color: #141414; } }
+
+/* Low windows keep what matters. */
+@media (min-width: 900px) and (max-height: 720px) { .case-note { display: none; } .case-index em { font-size: 13px; } .case-line { font-size: 15px; } .case-links small { display: none; } .case-links a { min-height: 36px; padding: 0 13px; font-size: 13px; } }
+@media (min-width: 900px) and (max-height: 600px) { .case .project-facts div:nth-child(n + 3) { display: none; } .case-index [aria-current] span { grid-template-rows: 0fr; } }
+
+/* Narrow screens: the facts first, then the tiles, each group under its own short line. */
+@media (max-width: 899px) {
+ .case { --gap: 10px; display: block; } .case-panel { position: relative; height: auto; padding: 16px var(--edge) 30px; } .project-art { height: min(100vw, 58dvh); margin: var(--gap) var(--gap) 0; } .case-head { margin-top: 12px; } .case .project-title { font-size: min(calc((100vw - 2 * var(--edge)) / (var(--letters) * .4)), 24dvh, 190px); } .case-index { display: none; } .case-links a { min-height: 44px; }
+ .case-media { padding: 0 var(--gap) var(--gap); gap: 34px; } .case-label { display: block; grid-column: 1 / -1; padding: 0 108px 4px calc(var(--edge) - var(--gap)); color: #6b675f; text-wrap: balance; } .case-label b { display: block; font-weight: 700; color: #141414; }
+ .case .project-next { grid-template-columns: 1fr; } .project-next-slot { grid-area: 2; width: 100%; height: clamp(230px, 62vw, 420px); margin: 6px 0 14px; } .case .project-next-name { grid-row: 3; font-size: min(calc((100vw - 2 * var(--edge) - 20px) / (var(--letters) * .42)), 150px); }
+}
+@media (max-width: 599px) { .case-tile.is-half { grid-column: 1 / -1; } .case-tile.is-film-phone::before { aspect-ratio: 5 / 6; } }
+@media (prefers-reduced-motion: reduce) { .case-tile.case-tile::after { content: none; } .case *, .case-tile { transition: none !important; } .case-zoom, .case-zoom img { animation: none; } }

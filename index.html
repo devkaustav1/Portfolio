@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaustav Dev: full-time analyst who designs, builds and animates</title>
+    <meta name="description" content="Portfolio of Kaustav Dev in Pune, India. Websites, apps, brands and motion by a full-time analyst who designs, builds and animates." />
+    <meta name="theme-color" content="#f5f3ee" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kaustav Dev" />
+    <meta property="og:description" content="Full-time analyst who designs, builds and animates." />
+    <meta property="og:image" content="./preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.png" />
+    <!-- The two typefaces of the first screen, before the stylesheet asks for them, and the character on the loader before any script does. -->
+    <link rel="preload" as="font" type="font/woff2" href="./src/assets/fonts/anton.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./src/assets/fonts/space-grotesk.woff2" crossorigin />
+    <link rel="preload" as="image" href="./contact/figure.webp" media="(prefers-reduced-motion: no-preference)" fetchpriority="high" />
+    <!-- The loader's number comes with the page, its ten digits included, so it is the first thing on any connection. loader.css has the rest of the loader. -->
+    <style>
+      @font-face { font-family: Count; src: url('./src/assets/fonts/digits.woff2') format('woff2'); }
+      .is-loading { overflow: hidden; }
+      body { margin: 0; background: #f5f3ee; }
+      .loader-number { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; font-family: Count; font-size: min(42vh, 36vw); line-height: 1.02; color: #141414; }
+      /* It stands a little low, to leave room for him. */
+      .loader-number:not(.is-late) { top: 14vh; }
+      .loader-number span { display: block; width: 0.5em; height: 1.02em; overflow: hidden; }
+      .loader-number :is(b, i, u) { display: block; font: inherit; text-decoration: none; text-align: center; }
+      /* The window that rolls the finished number away takes the rest of the strip with it. */
+      .loader-number b { height: 1.02em; overflow: hidden; }
+      .loader-number i { will-change: transform; }
+      .loader-number u { height: 1.02em; }
+      #count { position: fixed; z-index: 201; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="count" class="loader-number" aria-hidden="true"></div>
+    <script>
+      // The number counts by itself, off the main thread, so nothing that loads can hold it up: quick at first, then ever slower.
+      // PageTransition.tsx calls counted(), which takes it away and says how far it was, and goes on from there.
+      (function () {
+        var box = document.getElementById('count'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var TOP = 96, HALF = 6000, LONG = 60000, value = function (t) { return TOP * t / (t + HALF); };
+        var cells = '01234567890'.replace(/./g, '<u>$&</u>'), slot = '<span><b><i>' + cells + '</i></b></span>', tens = [], units = [], n = 0, last = value(LONG);
+        function at(list, n, cell) { list.push({ transform: 'translateY(' + -cell / 11 * 100 + '%)', offset: n === last ? 1 : HALF * n / (TOP - n) / LONG, easing: still ? 'step-end' : 'linear' }); }
+        for (; n < last; n++) {
+          if (n && n % 10 === 0) { at(units, n, 10); at(tens, n, n / 10); }
+          at(units, n, n % 10); if (!n || n % 10 === 9) at(tens, n, Math.floor(n / 10));
+        }
+        at(units, last, last % 10); at(tens, last, Math.floor(last / 10));
+        box.innerHTML = slot + slot + slot;
+        var strips = box.querySelectorAll('i'), run = strips[2].animate(units, { duration: LONG, fill: 'forwards' });
+        strips[1].animate(tens, { duration: LONG, fill: 'forwards' });
+        if (!still) box.querySelectorAll('b').forEach(function (digit, i) { digit.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 500, delay: i * 50, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }); });
+        window.counted = function () { window.counted = null; box.remove(); return value(Math.min(LONG, run.currentTime || 0)) / 100; };
+      })();
+    </script>
+    <!-- styles -->
+    <noscript><p style="position:fixed;inset:0;z-index:202;display:grid;place-content:center;gap:12px;padding:24px;background:#f5f3ee;text-align:center;font:500 18px/1.5 system-ui,sans-serif">Kaustav Dev, full-time analyst who designs, builds and animates.<br />This site is drawn with JavaScript, which is switched off here.<a href="mailto:devkaustav1@gmail.com">devkaustav1@gmail.com</a></p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

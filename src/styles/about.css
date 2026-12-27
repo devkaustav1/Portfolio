@@ -1,0 +1,24 @@
+/* About: the blank sheet of the folder, with a board of games on it (src/about/board.ts). On the way to Skills the sheet goes and the board stays: it becomes one of the things there. */
+.about { position: absolute; inset: 0; z-index: 25; overflow: hidden; visibility: hidden; background: #fffaf0; color: #141414; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; }
+.about.is-card { z-index: 31; background: none; pointer-events: none; }
+.about-board { position: absolute; inset: 0; }
+.about-label, .about-words { transform-origin: 0 0; }
+.about-label { position: absolute; top: var(--bar-y); left: 1.8vw; height: 0; display: flex; align-items: center; white-space: nowrap; font: var(--section-label); }
+.about.is-card .about-label { opacity: 0; }
+.about-words { position: absolute; left: 1.8vw; top: calc(var(--bar-y) + clamp(26px, 5.2lvh, 56px)); padding-bottom: var(--browser-bar); white-space: pre-line; font: 700 clamp(24px, 2.05vw, 42px)/1.04 var(--font-ui); letter-spacing: -.035em; pointer-events: none; }
+/* Every line in a slot of its own: it comes up into it, and leaves through the top. */
+.about-line { position: relative; min-height: 3.24em; } .about-say { display: block; white-space: nowrap; } .about-say.is-gone { position: absolute; inset: 0 auto auto 0; }
+.about-say > span { position: relative; display: block; overflow: hidden; margin: -.1em 0 -.14em; padding: .1em .1em .2em 0; } .about-say i { display: block; font-style: normal; transform: translateY(130%); }
+.about.is-in .about-say i { transform: none; animation: about-in .6s calc(.2s + var(--i) * .07s) var(--ease-out) backwards; }
+.about.is-in .about-say.is-gone i { animation: about-out .32s calc(var(--i) * .03s) cubic-bezier(.5, 0, .8, .4) both; }
+.about-role { color: #e23222; } .about .about-role i.is-out { position: absolute; left: 0; top: .1em; animation: about-out .5s cubic-bezier(.6, 0, .2, 1) both; } .about .about-role i.is-next { animation: about-in .5s cubic-bezier(.6, 0, .2, 1) backwards; }
+@keyframes about-in { from { transform: translateY(130%); } to { transform: none; } }
+@keyframes about-out { from { transform: none; } to { transform: translateY(-140%); } }
+/* What he says while you play. */
+.about-says { position: absolute; left: 0; top: 0; padding: 8px 14px 9px; border: 2px solid #141414; border-radius: 18px 18px 18px 4px; background: #fffaf0; font: 700 clamp(15px, 1.3vw, 20px)/1.1 var(--font-ui); white-space: nowrap; pointer-events: none; scale: 0; transform: translateY(-100%); transform-origin: 0 0; opacity: 0; transition: scale .3s cubic-bezier(.3, 1.6, .5, 1), opacity .12s; }
+.about-says.is-left { border-radius: 18px 18px 4px 18px; transform-origin: 100% 0; } .about-says.is-said { scale: 1; opacity: 1; }
+/* Its name, once it hangs in Skills, like the names of the others there. */
+.about-tag { position: absolute; left: 0; top: 0; padding: .5em .8em; border-radius: 99px; background: #fffaf0; color: #141414; font: 700 max(12px, 1.9lvh)/1 var(--font-ui); white-space: nowrap; pointer-events: none; opacity: 0; }
+@media (max-aspect-ratio: 1/1) { .about-label, .about-words { left: 5vw; } .about-words { font-size: clamp(24px, 7.1vw, 44px); } }
+@media (max-height: 480px) { .about-words { font-size: 19px; top: calc(var(--bar-y) + 22px); } }
+@media (prefers-reduced-motion: reduce) { .about { position: relative; height: 100svh; min-height: 560px; visibility: visible; } .about * { animation: none !important; transition: none !important; } .about .about-say i { transform: none; } .about-tag { display: none; } }

@@ -1,0 +1,1275 @@
+{
+ "aloud": {
+  "name": "Aloud",
+  "client": "Self-initiated",
+  "type": "Product brand",
+  "role": "Brand, design, build",
+  "gallery": [
+   [
+    "idea",
+    "mock",
+    "desk",
+    "Quiet in, loud out"
+   ],
+   [
+    "idea",
+    "film",
+    "walkthrough",
+    "The whole website"
+   ],
+   [
+    "breakdown",
+    "film",
+    "opening",
+    "Opening and closing"
+   ],
+   [
+    "system",
+    "system",
+    "system-logo",
+    "Logo"
+   ],
+   [
+    "system",
+    "system",
+    "system-type",
+    "Type",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-colour",
+    "Colour",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-parts",
+    "Parts",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-layout",
+    "Layout and motion",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "tablet",
+    "On the ear"
+   ],
+   [
+    "screens",
+    "film-phone",
+    "phone",
+    "On a phone",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "pair",
+    "A finish for every mood",
+    "half"
+   ],
+   [
+    "end",
+    "mock",
+    "screen",
+    "Made to be seen"
+   ]
+  ],
+  "year": "2025",
+  "note": "An invented brand. The research is real, the device is a render, and the people come from a free photo library.",
+  "links": [
+   [
+    "Website",
+    "./projects/aloud/index.html"
+   ],
+   [
+    "Figma prototype",
+    "https://www.figma.com/proto/soSCpGC2sMWPtQiMTR9bYZ/Four-brand-concepts?page-id=0%3A1&node-id=3-1291&starting-point-node-id=3%3A1291&scaling=scale-down"
+   ]
+  ],
+  "line": "Hearing aids for people who are done hiding them.",
+  "panel": {
+   "idea": "Quiet goes in. Loud comes out.",
+   "system": "Loud type, one flat colour per scene.",
+   "screens": "The bass comes first. The high notes come last.",
+   "end": "Four finishes, each with its own page.",
+   "breakdown": "Opened up, and closed again."
+  },
+  "size": {
+   "desk": [
+    1600,
+    1200
+   ],
+   "walkthrough": [
+    1280,
+    800
+   ],
+   "opening": [
+    1280,
+    800
+   ],
+   "system-logo": [
+    1600,
+    1200
+   ],
+   "system-type": [
+    1600,
+    1200
+   ],
+   "system-colour": [
+    1600,
+    1200
+   ],
+   "system-parts": [
+    1600,
+    1200
+   ],
+   "system-layout": [
+    1600,
+    1200
+   ],
+   "tablet": [
+    1600,
+    1200
+   ],
+   "phone": [
+    480,
+    1038
+   ],
+   "pair": [
+    1600,
+    1900
+   ],
+   "screen": [
+    1600,
+    1200
+   ]
+  }
+ },
+ "smallacre": {
+  "name": "Smallacre",
+  "client": "Self-initiated",
+  "type": "Packaging and shop",
+  "role": "Brand, design, build",
+  "gallery": [
+   [
+    "idea",
+    "mock",
+    "desk",
+    "One sentence, before the trade gets it"
+   ],
+   [
+    "idea",
+    "film",
+    "walkthrough",
+    "The whole website"
+   ],
+   [
+    "system",
+    "system",
+    "system-logo",
+    "Logo"
+   ],
+   [
+    "system",
+    "system",
+    "system-type",
+    "Type",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-colour",
+    "Colour",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-parts",
+    "Parts",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-layout",
+    "Layout and motion",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "screen",
+    "What is left on the packet"
+   ],
+   [
+    "screens",
+    "film-phone",
+    "phone",
+    "On a phone",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "tin",
+    "Plot 14",
+    "half"
+   ],
+   [
+    "end",
+    "mock",
+    "tablet",
+    "Read the tin"
+   ]
+  ],
+  "year": "2025",
+  "note": "An invented brand, with sample plots and prices. The research is real.",
+  "links": [
+   [
+    "Website",
+    "./projects/smallacre/index.html"
+   ],
+   [
+    "Figma prototype",
+    "https://www.figma.com/proto/soSCpGC2sMWPtQiMTR9bYZ/Four-brand-concepts?page-id=2%3A2&node-id=3-887&starting-point-node-id=3%3A887&scaling=scale-down"
+   ]
+  ],
+  "line": "Tea from one small plot, with the plot printed on the tin.",
+  "panel": {
+   "idea": "Somebody grew this. Say where.",
+   "system": "The palette is tea, from water to monsoon.",
+   "screens": "The story fades at every step of the trade.",
+   "end": "A code under the tin finds the plot."
+  },
+  "size": {
+   "desk": [
+    1600,
+    1200
+   ],
+   "walkthrough": [
+    1280,
+    800
+   ],
+   "system-logo": [
+    1600,
+    1200
+   ],
+   "system-type": [
+    1600,
+    1200
+   ],
+   "system-colour": [
+    1600,
+    1200
+   ],
+   "system-parts": [
+    1600,
+    1200
+   ],
+   "system-layout": [
+    1600,
+    1200
+   ],
+   "screen": [
+    1600,
+    1200
+   ],
+   "phone": [
+    480,
+    1038
+   ],
+   "tin": [
+    1600,
+    1900
+   ],
+   "tablet": [
+    1600,
+    1200
+   ]
+  }
+ },
+ "budge": {
+  "name": "Budge",
+  "line": "An agency site that says one thing, in type that moves.",
+  "panel": {
+   "idea": "Say one thing. Everything else moves over.",
+   "system": "One variable font does all the work.",
+   "screens": "Each service gets one word and one object.",
+   "end": "One question, one button."
+  },
+  "client": "Self-initiated",
+  "type": "Agency website",
+  "role": "Brand, design, build",
+  "year": "2023",
+  "note": "Budge is an invented studio. Its projects are samples.",
+  "gallery": [
+   [
+    "idea",
+    "mock",
+    "desk",
+    "The letters make room"
+   ],
+   [
+    "idea",
+    "film",
+    "walkthrough",
+    "The whole website"
+   ],
+   [
+    "system",
+    "system",
+    "system-logo",
+    "Logo"
+   ],
+   [
+    "system",
+    "system",
+    "system-type",
+    "Type",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-colour",
+    "Colour",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-parts",
+    "Parts",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-layout",
+    "Layout and motion",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "tablet",
+    "Motion"
+   ],
+   [
+    "screens",
+    "film-phone",
+    "phone",
+    "On a phone",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "toys",
+    "Launch and website",
+    "half"
+   ],
+   [
+    "end",
+    "mock",
+    "screen",
+    "One line worth the room"
+   ]
+  ],
+  "links": [
+   [
+    "Website",
+    "./projects/budge/index.html"
+   ],
+   [
+    "Figma prototype",
+    "https://www.figma.com/proto/soSCpGC2sMWPtQiMTR9bYZ/Four-brand-concepts?page-id=14%3A2&node-id=13-345&starting-point-node-id=13%3A345&scaling=scale-down"
+   ]
+  ],
+  "size": {
+   "desk": [
+    1600,
+    1200
+   ],
+   "walkthrough": [
+    1280,
+    800
+   ],
+   "system-logo": [
+    1600,
+    1200
+   ],
+   "system-type": [
+    1600,
+    1200
+   ],
+   "system-colour": [
+    1600,
+    1200
+   ],
+   "system-parts": [
+    1600,
+    1200
+   ],
+   "system-layout": [
+    1600,
+    1200
+   ],
+   "tablet": [
+    1600,
+    1200
+   ],
+   "phone": [
+    480,
+    1038
+   ],
+   "toys": [
+    1600,
+    1900
+   ],
+   "screen": [
+    1600,
+    1200
+   ]
+  }
+ },
+ "nao": {
+  "name": "Nao",
+  "line": "Freight made clear: where your box is, and what it costs.",
+  "panel": {
+   "idea": "The name means ship. So it starts with one.",
+   "system": "Three cuts make the N.",
+   "screens": "From the deck to the clouds.",
+   "end": "Type a number. It checks itself."
+  },
+  "client": "Self-initiated",
+  "type": "Freight company",
+  "year": "2026",
+  "role": "Brand, film, build",
+  "note": "Nao Logistics is an invented company. Projects, boxes, prices and times are samples.",
+  "gallery": [
+   [
+    "idea",
+    "mock",
+    "desk",
+    "The headline is on the hull"
+   ],
+   [
+    "idea",
+    "film",
+    "walkthrough",
+    "Your scroll unloads it"
+   ],
+   [
+    "system",
+    "system",
+    "system-logo",
+    "Logo"
+   ],
+   [
+    "system",
+    "system",
+    "system-type",
+    "Type",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-colour",
+    "Colour",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-parts",
+    "Parts",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-layout",
+    "Layout and motion",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "screen",
+    "Four promises beside the road"
+   ],
+   [
+    "screens",
+    "film-phone",
+    "phone",
+    "On a phone",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "pair",
+    "Hero and tracker",
+    "half"
+   ],
+   [
+    "screens",
+    "system",
+    "system-film",
+    "The way in six pictures"
+   ],
+   [
+    "end",
+    "mock",
+    "tablet",
+    "Where’s my box?"
+   ],
+   [
+    "end",
+    "system",
+    "system-digit",
+    "Why the tracker knows a typo"
+   ]
+  ],
+  "links": [
+   [
+    "Website",
+    "./projects/nao/index.html"
+   ],
+   [
+    "Track a box",
+    "./projects/nao/track.html"
+   ],
+   [
+    "Get a quote",
+    "./projects/nao/quote.html"
+   ]
+  ],
+  "size": {
+   "desk": [
+    1600,
+    1200
+   ],
+   "walkthrough": [
+    1280,
+    800
+   ],
+   "system-logo": [
+    1600,
+    1200
+   ],
+   "system-type": [
+    1600,
+    1200
+   ],
+   "system-colour": [
+    1600,
+    1200
+   ],
+   "system-parts": [
+    1600,
+    1200
+   ],
+   "system-layout": [
+    1600,
+    1200
+   ],
+   "screen": [
+    1600,
+    1200
+   ],
+   "phone": [
+    480,
+    1038
+   ],
+   "pair": [
+    1600,
+    1900
+   ],
+   "system-film": [
+    1600,
+    1200
+   ],
+   "tablet": [
+    1600,
+    1200
+   ],
+   "system-digit": [
+    1600,
+    1200
+   ]
+  }
+ },
+ "loads": {
+  "name": "Loads",
+  "line": "A laundry site that washes its own headline as you scroll.",
+  "panel": {
+   "idea": "The words are the laundry.",
+   "system": "One wide font, sewn from cloth.",
+   "screens": "Scroll to wash, dry and fold.",
+   "end": "Pick a day. That is the whole form."
+  },
+  "client": "Self-initiated",
+  "type": "Service company",
+  "year": "2024",
+  "role": "Brand, design, build",
+  "note": "Loads is an invented company. Prices and times are samples.",
+  "gallery": [
+   [
+    "idea",
+    "mock",
+    "desk",
+    "The headline is the laundry"
+   ],
+   [
+    "idea",
+    "film",
+    "walkthrough",
+    "Wash, dry, fold"
+   ],
+   [
+    "system",
+    "system",
+    "system-logo",
+    "Logo"
+   ],
+   [
+    "system",
+    "system",
+    "system-type",
+    "Type",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-colour",
+    "Colour",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-parts",
+    "Parts",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-layout",
+    "Layout and motion",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "screen",
+    "Dry"
+   ],
+   [
+    "screens",
+    "film-phone",
+    "phone",
+    "On a phone",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "drum",
+    "The drum",
+    "half"
+   ],
+   [
+    "end",
+    "mock",
+    "tablet",
+    "Pick a day"
+   ]
+  ],
+  "links": [
+   [
+    "Website",
+    "./projects/loads/index.html"
+   ],
+   [
+    "Figma prototype",
+    "https://www.figma.com/proto/soSCpGC2sMWPtQiMTR9bYZ/Four-brand-concepts?page-id=15%3A2&node-id=16-235&starting-point-node-id=16%3A235&scaling=scale-down"
+   ]
+  ],
+  "size": {
+   "desk": [
+    1600,
+    1200
+   ],
+   "walkthrough": [
+    1280,
+    800
+   ],
+   "system-logo": [
+    1600,
+    1200
+   ],
+   "system-type": [
+    1600,
+    1200
+   ],
+   "system-colour": [
+    1600,
+    1200
+   ],
+   "system-parts": [
+    1600,
+    1200
+   ],
+   "system-layout": [
+    1600,
+    1200
+   ],
+   "screen": [
+    1600,
+    1200
+   ],
+   "phone": [
+    480,
+    1038
+   ],
+   "drum": [
+    1600,
+    1900
+   ],
+   "tablet": [
+    1600,
+    1200
+   ]
+  }
+ },
+ "unhold": {
+  "name": "Unhold",
+  "line": "See why an invoice is stuck, and who can get it paid.",
+  "panel": {
+   "idea": "Ask why until something can be done.",
+   "system": "Grey, until something is wrong.",
+   "screens": "Flow, invoice, reason, fix.",
+   "end": "Pay, and never go under the floor.",
+   "breakdown": "What I chose, and what I left out."
+  },
+  "client": "Self-initiated",
+  "type": "Finance app",
+  "year": "2026",
+  "role": "Product, brand, design, build",
+  "note": "Unhold is an invented company. Suppliers and amounts are samples.",
+  "gallery": [
+   [
+    "idea",
+    "mock",
+    "desk",
+    "What you owe, and what is stuck"
+   ],
+   [
+    "idea",
+    "film",
+    "walkthrough",
+    "From the number to the reason"
+   ],
+   [
+    "breakdown",
+    "system",
+    "system-why",
+    "Three ways to draw a hold",
+    "half"
+   ],
+   [
+    "breakdown",
+    "system",
+    "system-screen",
+    "One screen, four decisions",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-logo",
+    "Logo"
+   ],
+   [
+    "system",
+    "system",
+    "system-type",
+    "Type",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-colour",
+    "Colour",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-parts",
+    "Parts",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-layout",
+    "Layout and motion",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "screen",
+    "From the step where it stopped, to who can move it"
+   ],
+   [
+    "screens",
+    "film-phone",
+    "phone",
+    "On a phone",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "pair",
+    "The hold, and the way out",
+    "half"
+   ],
+   [
+    "end",
+    "mock",
+    "tablet",
+    "Pay without going under"
+   ]
+  ],
+  "links": [
+   [
+    "Website",
+    "./projects/unhold/index.html"
+   ],
+   [
+    "Open the app",
+    "./projects/unhold/app.html"
+   ]
+  ],
+  "size": {
+   "desk": [
+    1600,
+    1200
+   ],
+   "walkthrough": [
+    1280,
+    800
+   ],
+   "system-why": [
+    1600,
+    1200
+   ],
+   "system-screen": [
+    1600,
+    1200
+   ],
+   "system-logo": [
+    1600,
+    1200
+   ],
+   "system-type": [
+    1600,
+    1200
+   ],
+   "system-colour": [
+    1600,
+    1200
+   ],
+   "system-parts": [
+    1600,
+    1200
+   ],
+   "system-layout": [
+    1600,
+    1200
+   ],
+   "screen": [
+    1600,
+    1200
+   ],
+   "phone": [
+    480,
+    1038
+   ],
+   "pair": [
+    1600,
+    1900
+   ],
+   "tablet": [
+    1600,
+    1200
+   ]
+  }
+ },
+ "efficacy": {
+  "name": "Efficacy",
+  "client": "GDGC NIT Silchar",
+  "type": "Campus events app",
+  "role": "UI/UX redesign",
+  "gallery": [
+   [
+    "idea",
+    "mock",
+    "trio",
+    "Clubs, today, my pass",
+    "half"
+   ],
+   [
+    "idea",
+    "film-phone",
+    "phone",
+    "Saving a seat",
+    "half"
+   ],
+   [
+    "idea",
+    "mock",
+    "passes",
+    "Every event is a pass"
+   ],
+   [
+    "breakdown",
+    "system",
+    "system-why",
+    "First version, and now",
+    "half"
+   ],
+   [
+    "breakdown",
+    "system",
+    "system-pass",
+    "The pass, layer by layer",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-logo",
+    "Logo"
+   ],
+   [
+    "system",
+    "system",
+    "system-type",
+    "Type",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-colour",
+    "Colour",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-parts",
+    "Parts",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-layout",
+    "Layout and motion",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "desk",
+    "The club desk"
+   ],
+   [
+    "screens",
+    "mock",
+    "tablet",
+    "Counting people in"
+   ],
+   [
+    "screens",
+    "mock",
+    "row",
+    "Five nights, five clubs"
+   ],
+   [
+    "end",
+    "mock",
+    "before",
+    "The first version"
+   ]
+  ],
+  "year": "2024",
+  "note": "The clubs, events and numbers are samples. The new version has not been tested with students yet.",
+  "links": [
+   [
+    "App",
+    "./projects/efficacy/index.html"
+   ],
+   [
+    "Figma prototype",
+    "https://www.figma.com/proto/soSCpGC2sMWPtQiMTR9bYZ/Four-brand-concepts?page-id=9%3A2&node-id=10-3636&starting-point-node-id=10%3A3636&scaling=scale-down"
+   ]
+  ],
+  "line": "What’s on tonight, and a pass that gets you in.",
+  "panel": {
+   "idea": "Open the app, see tonight.",
+   "system": "One green app. A loud colour pair for every club.",
+   "screens": "Save a seat, show it at the door.",
+   "end": "The version I started from.",
+   "breakdown": "What changed, and why."
+  },
+  "size": {
+   "trio": [
+    1600,
+    1900
+   ],
+   "phone": [
+    480,
+    1040
+   ],
+   "passes": [
+    1600,
+    1200
+   ],
+   "system-why": [
+    1600,
+    1200
+   ],
+   "system-pass": [
+    1600,
+    1200
+   ],
+   "system-logo": [
+    1600,
+    1200
+   ],
+   "system-type": [
+    1600,
+    1200
+   ],
+   "system-colour": [
+    1600,
+    1200
+   ],
+   "system-parts": [
+    1600,
+    1200
+   ],
+   "system-layout": [
+    1600,
+    1200
+   ],
+   "desk": [
+    1600,
+    1200
+   ],
+   "tablet": [
+    1600,
+    1200
+   ],
+   "row": [
+    1600,
+    1200
+   ],
+   "before": [
+    1600,
+    1200
+   ]
+  }
+ },
+ "fests": {
+  "name": "Fest season",
+  "client": "NIT Silchar",
+  "type": "Festival websites",
+  "role": "UI/UX co-lead",
+  "gallery": [
+   [
+    "idea",
+    "mock",
+    "incandescence",
+    "Incandescence 2025"
+   ],
+   [
+    "idea",
+    "film",
+    "walkthrough",
+    "The whole website"
+   ],
+   [
+    "system",
+    "system",
+    "system-logo",
+    "Logo and lettering"
+   ],
+   [
+    "system",
+    "system",
+    "system-type",
+    "Type and colour",
+    "half"
+   ],
+   [
+    "system",
+    "system",
+    "system-parts",
+    "One statue, four modules",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "modules",
+    "Modules"
+   ],
+   [
+    "screens",
+    "film-phone",
+    "phone",
+    "On a phone",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "carpe",
+    "Carpe Diem",
+    "half"
+   ],
+   [
+    "screens",
+    "mock",
+    "labyrinth",
+    "Six letters in the dark"
+   ],
+   [
+    "screens",
+    "mock",
+    "tablet",
+    "Carpe Diem on a tablet"
+   ],
+   [
+    "end",
+    "mock",
+    "tecnoesis",
+    "Tecnoesis"
+   ],
+   [
+    "end",
+    "film",
+    "tecnoesis",
+    "The portal"
+   ],
+   [
+    "end",
+    "system",
+    "system-tecnoesis",
+    "Tecnoesis: lettering and colour"
+   ]
+  ],
+  "year": "2024, 2025",
+  "note": "A new version of my 2024 and 2025 fest designs. The originals are in Figma.",
+  "links": [
+   [
+    "Incandescence",
+    "./projects/fests/index.html"
+   ],
+   [
+    "Tecnoesis",
+    "./projects/tecnoesis/index.html"
+   ],
+   [
+    "Figma, 2025",
+    "https://www.figma.com/design/ZLU2NljoBs4V3yZmfv0RGV/Incand-25"
+   ],
+   [
+    "Figma, 2024",
+    "https://www.figma.com/design/hr56x5nueM5JkAlsJiwAFy/Tecno"
+   ]
+  ],
+  "line": "Two college fests, turned into websites you can play with.",
+  "panel": {
+   "idea": "A labyrinth, and a torch.",
+   "system": "One statue, dressed for every event.",
+   "screens": "Every page is something to play with.",
+   "end": "Tecnoesis: one portal, one robot."
+  },
+  "size": {
+   "incandescence": [
+    1600,
+    1200
+   ],
+   "walkthrough": [
+    1280,
+    800
+   ],
+   "system-logo": [
+    1600,
+    1200
+   ],
+   "system-type": [
+    1600,
+    1200
+   ],
+   "system-parts": [
+    1600,
+    1200
+   ],
+   "modules": [
+    1600,
+    1200
+   ],
+   "phone": [
+    480,
+    1038
+   ],
+   "carpe": [
+    1600,
+    1900
+   ],
+   "labyrinth": [
+    1600,
+    1200
+   ],
+   "tablet": [
+    1600,
+    1200
+   ],
+   "tecnoesis": [
+    1280,
+    800
+   ],
+   "system-tecnoesis": [
+    1600,
+    1200
+   ]
+  }
+ }
+}

@@ -1,0 +1,137 @@
+.hero-nav { margin-right: 152px; }
+.global-menu-shell { display: contents; }
+.global-menu-trigger { position: fixed; z-index: 110; right: clamp(20px, 3.75vw, 54px); top: var(--bar-y); transform: translateY(-50%); display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 14px; margin-right: -14px; font: 700 16px var(--font-ui); background: transparent; border-radius: 999px; overflow: hidden; isolation: isolate; transition: translate .45s var(--ease-out), outline-color .25s var(--ease-out), scale .16s var(--ease-out), color .25s var(--ease-out); }
+/* Ink that rises into the pill on hover, with a curved surface like the page transition. */
+.global-menu-trigger::before { content: ''; position: absolute; z-index: -1; left: -10%; right: -10%; top: -15%; height: 150%; border-radius: 50% 50% 0 0 / 30% 30% 0 0; background: var(--color-ink); transform: translateY(105%); transition: transform .45s var(--ease-out); }
+.global-menu-trigger:active { scale: .94; }
+.global-menu-trigger i { position: relative; display: inline-block; font-style: normal; transition: transform .4s var(--ease-out) calc(var(--i) * 25ms); }
+.global-menu-trigger i::after { content: attr(data-letter); position: absolute; left: 0; top: 100%; }
+.global-menu-trigger:focus-visible { color: #fffaf0; }
+.global-menu-trigger:focus-visible::before { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+ .global-menu-trigger:hover { color: #fffaf0; }
+ .global-menu-trigger.is-on-artwork:hover:not(:focus-visible) { outline-color: #fffaf0; }
+ .global-menu-trigger:hover::before { transform: none; }
+ .global-menu-trigger:hover i { transform: translateY(-100%); }
+ .global-menu-trigger:hover .global-menu-trigger-icon { transform: rotate(135deg) scale(1.25); }
+}
+@media (prefers-reduced-motion: reduce) { .global-menu-trigger, .global-menu-trigger::before, .global-menu-trigger i, .global-menu-trigger-icon { transition-duration: .01s; transition-delay: 0s; } }
+/* An outline and no shadow: the browser takes 40 ms for the first ring it paints with a shadow, in the middle of the dive. */
+.global-menu-trigger.is-on-artwork { background: var(--color-ivory); }
+.global-menu-trigger.is-on-artwork:not(:focus-visible) { outline: 2px solid var(--color-ink); }
+.global-menu-trigger-labels { display: inline-grid; overflow: hidden; }
+.global-menu-trigger-open, .global-menu-trigger-close { grid-area: 1 / 1; text-align: left; }
+.global-menu-trigger-close { opacity: 0; }
+.global-menu-trigger-icon { width: 9px; height: 9px; margin-left: 8px; background: var(--color-vermilion); transition: transform .45s var(--ease-out); }
+.global-menu { position: fixed; inset: 0; z-index: 100; visibility: hidden; background: #fff9ef; color: #131211; display: grid; align-content: center; font-family: var(--font-ui); overflow: hidden; }
+.global-menu-base { position: absolute; left: 2.1vw; right: 2.1vw; display: flex; align-items: center; justify-content: space-between; font: 12px var(--font-ui); letter-spacing: .05em; }
+/* Where the landing has its logo. */
+.global-menu-logo { position: absolute; top: var(--bar-y); left: clamp(20px, 3.75vw, 54px); display: flex; align-items: center; height: 0; }
+.global-menu-base { bottom: 3vh; }
+.global-menu-links { display: grid; grid-template-columns: 51% 49%; align-items: end; padding: 0 2.1vw; }
+.global-menu-column { min-width: 0; }
+.global-menu-mask, .work-mask { overflow: hidden; padding: .08em 0 .12em; }
+.global-menu-label { transform-origin: bottom left; }
+.global-menu-item { position: relative; display: flex; align-items: center; text-align: left; text-transform: uppercase; font: normal min(9.25vw,16vh)/.89 var(--font-tall); white-space: nowrap; -webkit-text-stroke: .032em; }
+.global-menu-item:disabled { opacity: .32; cursor: not-allowed; }
+.global-menu-video { position: absolute; left: 0; width: 1.125em; height: .75em; display: block; opacity: 0; transform: scale(.85); transform-origin: center; pointer-events: none; }
+.global-menu-video video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.global-menu-word { display: inline-block; }
+/* Every project fills the section with its own colour. The cover stands in the middle, and the list on the right is as tall as the cover. */
+.selected-work { --cover: min(35vw,61svh); --row: calc(var(--cover) * 1.25 * .1517); position: relative; height: 100lvh; overflow: hidden; display: grid; grid-template-columns: .85fr auto 1.15fr; column-gap: 3.4vw; align-items: center; padding: 3vh 1.8vw calc(3vh + var(--browser-bar)); background: #fff9ef; color: #fffaf0; font-family: var(--font-ui); }
+.work-rooms, .work-room { position: absolute; inset: 0; overflow: hidden; } .work-rooms { z-index: 0; }
+.work-label, .work-side, .work-art-column, .work-projects { z-index: 1; }
+/* Thin ink around the cover, as in its drawing. */
+.hero-stage > .selected-work { position: absolute; inset: 0; z-index: 32; background: transparent; visibility: hidden; }
+.skills-layer { position: absolute; inset: 0; z-index: 30; background: #fffaf0; visibility: hidden; pointer-events: none; }
+.skills-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.work-cover-slot { width: 100%; aspect-ratio: 4 / 5; }
+.work-cover-mover { width: 100%; height: 100%; transform-origin: center; box-shadow: 0 0 0 max(1.5px,.1vw) #141414; }
+.skills-static { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.work-label { position: absolute; top: var(--bar-y); left: 1.8vw; transform: translateY(-50%); font: var(--section-label); }
+.work-side { position: relative; align-self: center; height: calc(var(--cover) * 1.25); display: flex; flex-direction: column; align-items: flex-start; }
+.work-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Eight things in one place, of which one or two can be seen. All are as high as the tallest, so that one is out of the way when the next comes. */
+.work-reel { display: grid; overflow: hidden; } .work-reel > * { grid-area: 1 / 1; visibility: hidden; }
+
+.is-type { font: 700 clamp(13px,1.05vw,max(18px,1.7svh))/1.5 var(--font-ui); } .is-type span { margin-left: .9em; opacity: .75; }
+.is-type > p { padding-bottom: .3em; } .is-line > p { padding-bottom: .4em; }
+/* The year stands level with the top of the cover, the sentence and the button with its foot. */
+.work-intro { width: 100%; display: flex; flex-direction: column; justify-content: space-between; flex: 1; } .is-line { max-width: 11em; font: 500 clamp(19px,2.35vw,max(38px,3.7svh))/1.12 var(--font-ui); letter-spacing: -.03em; text-wrap: balance; } .is-line > p { display: grid; align-content: end; }
+.work-art-column { position: relative; align-self: center; width: var(--cover); }
+.work-art-button { display: block; position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; touch-action: pan-y; background: #e4dac6; }
+.work-art-button canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.work-actions { display: flex; margin-top: clamp(8px,1vw,20px); font-size: clamp(14px,.95vw,max(16px,1.5svh)); }
+.work-open { display: inline-flex; align-items: center; gap: .5em; min-height: 48px; padding: 0 1.4em; border-radius: 99px; background: var(--name); color: #141414; font: 500 1em/1 var(--font-ui); transition: background-color .25s, color .25s, scale .16s var(--ease-out); } .work-open i { font-style: normal; transition: translate .3s var(--ease-out); } .work-open:active { scale: .96; }
+@media (hover: hover) and (pointer: fine) { .work-open:hover { background: #fffaf0; } .work-open:hover i { translate: 2px -2px; } }
+.work-projects { align-self: center; }
+.work-project { display: block; position: relative; text-align: left; color: #fffaf0; opacity: .34; text-transform: uppercase; font: normal calc(var(--row) * .92)/1 var(--font-tall); white-space: nowrap; -webkit-text-stroke: .02em; }
+.work-projects .work-mask { padding: 0; height: var(--row); display: flex; align-items: center; transition: color .15s; }
+.work-project { transition: translate .5s cubic-bezier(.23,1,.32,1) calc(var(--d) * 35ms), opacity .35s var(--ease-out), transform .5s var(--ease-out), color .35s; }
+@media (hover: hover) and (pointer: fine) { .work-project:hover { opacity: .7; } }
+.work-project.is-active { color: var(--name); opacity: 1; transform: translateX(1.7vw); }
+.work-project.is-active .work-marker { transform: scale(1); opacity: 1; }
+.selected-work :focus-visible { outline-color: #fffaf0; }
+.work-name { display: inline-block; }
+/* The words leave through their masks while a project opens, the chosen name first, and come back the same way. */
+.work-project { translate: 0 0; } [data-away] .work-project { translate: 0 -135%; }
+:is(.has-project, [data-away]) :is(.work-intro, .work-actions) { transition: opacity .3s var(--ease-out), translate .5s cubic-bezier(.23,1,.32,1); } [data-away] :is(.work-intro, .work-actions) { opacity: 0 !important; translate: 0 -18px; }
+.work-marker { transition: transform .35s var(--ease-out), opacity .35s; position: absolute; left: -1.7vw; top: 50%; width: 1.15vw; height: 1.15vw; margin-top: -.575vw; background: currentColor; border-radius: 0 50% 50% 0; transform: scale(.2); opacity: 0; }
+@media (max-width: 820px) {
+ .hero-nav { margin-right: 146px; }
+ .global-menu-trigger { font-size: 14px; }
+}
+@media (orientation: portrait) {
+ .global-menu-base { left: 5vw; right: 5vw; font-size: clamp(10px,1.3svh,14px); }
+ .global-menu-links { display: block; padding: 0 5vw; } .global-menu-item { font-size: min(21vw,13svh); line-height: .92; }
+ /* Artwork on the left, one tall wheel of names on the right with the current one level with the artwork. */
+ .hero-stage > .selected-work, .selected-work { --art: min(46vw,40svh); --mid: .39; display: block; padding: 0; }
+ .work-label { left: 5vw; }
+ .work-intro { position: absolute; top: calc((100% - var(--browser-bar)) * var(--mid) - var(--art) * .625 - 3.2em); bottom: calc(3.4svh + var(--browser-bar) + 48px + 1.6svh); left: 5vw; width: 90vw; padding: 0; pointer-events: none; font-size: clamp(13px,1.8svh,26px); }
+ .work-side { position: static; } .is-type { font-size: 1em; line-height: 1.3; } .is-type span { display: block; margin: 0; } .is-line { margin-top: .2em; max-width: 14em; font-size: 1.36em; line-height: 1.18; letter-spacing: -.02em; }
+ /* The film stands at the bottom, as large as the space under the button allows. */
+ .work-art-column { position: absolute; z-index: 1; left: 0; top: calc((100% - var(--browser-bar)) * var(--mid) - var(--art) * .625); width: var(--art); }
+ .work-actions { position: absolute; z-index: 1; left: 5vw; bottom: calc(3.4svh + var(--browser-bar)); margin: 0; font-size: clamp(12px,1.5svh,20px); }
+ .work-projects { position: absolute; align-self: stretch; top: 0; right: 0; bottom: var(--browser-bar); width: 56vw; -webkit-mask-image: linear-gradient(transparent calc(var(--bar-y) + 20px), #000 calc(var(--bar-y) + 20px + 6svh), #000 calc(100% - 20svh - 48px), transparent calc(100% - 13.5svh - 48px)); mask-image: linear-gradient(transparent calc(var(--bar-y) + 20px), #000 calc(var(--bar-y) + 20px + 6svh), #000 calc(100% - 20svh - 48px), transparent calc(100% - 13.5svh - 48px)); }
+ .work-roller { position: absolute; top: calc(var(--mid) * 100%); right: 0; width: 100%; padding-right: 4vw; font-size: min(13vw,8.2svh); transform: translateY(calc(var(--roll) * -100%)); }
+ .work-roller .work-mask { display: block; height: 1em; padding: 0; overflow: visible; }
+ .work-name-inner { display: flex; justify-content: flex-end; }
+ .work-project { font-size: 1em; line-height: 1; opacity: .34; } .selected-work[data-away] .work-project { opacity: 0; translate: 0 -40%; }
+ .work-project.is-active { opacity: 1; transform: none; }
+ .work-name.is-long { transform: scaleX(.81); transform-origin: right; }
+ .work-marker { left: auto; right: -4vw; width: 2.2vw; height: 2.2vw; margin-top: -1.1vw; border-radius: 50% 0 0 50%; }
+}
+@media (orientation: portrait) and (max-height: 620px) { .is-line { display: none; } .work-roller { font-size: min(13vw,6.8svh); } }
+@media (orientation: landscape) and (max-height: 520px) {
+ .selected-work { --cover: min(30vw,54svh); padding-top: 10svh; padding-inline: 3.75vw; } .work-label { left: 3.75vw; }
+ .is-line { font-size: 15px; } .is-type { font-size: 12px; } .work-actions { margin-top: 8px; }
+}
+@media (min-width: 2000px) { .global-menu-trigger { font-size: max(16px,1.5svh); } .global-menu-base { font-size: max(12px,1.1svh); } }
+@media (prefers-reduced-motion: reduce) { .work-project, .work-marker { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+ .hero-stage { height: auto; overflow: clip; padding-top: 100svh; }
+ .skills-layer { display: none; }
+ .skills-static { position: relative; width: auto; height: auto; margin: 0; padding: 2rem 5vw; overflow: visible; clip-path: none; background: #fffaf0; font-family: var(--font-ui); }
+ .skills-static h2 { font: 2.4rem var(--font-tall); margin-bottom: 1rem; }
+ .skills-static ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .8rem; list-style: none; }
+ .skills-static canvas { display: block; width: 100%; height: auto; }
+ .skills-static span { display: block; font-size: .8rem; }
+ .hero-stage > .selected-work { position: relative; inset: auto; visibility: visible; background: #fffaf0; }
+}
+
+/* Sound, on every screen but the first, which has its own button. The bars dance while it plays. */
+.sound-toggle { position: fixed; z-index: 110; right: calc(clamp(20px, 3.75vw, 54px) + var(--menu-width, 90px) + 8px); top: var(--bar-y); display: flex; align-items: center; justify-content: center; gap: 3px; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; color: var(--color-ink); transition: translate .45s var(--ease-out), scale .16s var(--ease-out), background-color .25s; }
+.sound-toggle.is-on-artwork { background: var(--color-ivory); }
+.sound-toggle.is-on-artwork:not(:focus-visible) { outline: 2px solid var(--color-ink); }
+.sound-toggle:active { scale: .92; }
+.sound-toggle i { width: 3px; height: 16px; border-radius: 2px; background: currentColor; opacity: .45; transform: scaleY(var(--rest, .45)); transition: transform .3s var(--ease-out), opacity .3s; }
+.sound-toggle i:nth-child(2) { --rest: .95; } .sound-toggle i:nth-child(3) { --rest: .65; } .sound-toggle i:nth-child(4) { --rest: .35; }
+/* Crossed out while it is off. */
+.sound-toggle::after { content: ''; position: absolute; width: 26px; height: 2.5px; border-radius: 2px; background: currentColor; transform: rotate(-45deg); transition: transform .35s var(--ease-out); }
+.sound-toggle.is-on::after { transform: rotate(-45deg) scaleX(0); }
+.sound-toggle.is-on i { opacity: 1; }
+.sound-toggle.is-on i { animation: sound-bar .9s ease-in-out infinite alternate; }
+.sound-toggle.is-on i:nth-child(2) { animation-duration: .62s; animation-delay: -.3s; } .sound-toggle.is-on i:nth-child(3) { animation-duration: .76s; animation-delay: -.5s; } .sound-toggle.is-on i:nth-child(4) { animation-duration: .54s; animation-delay: -.2s; }
+@keyframes sound-bar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@media (hover: hover) and (pointer: fine) { .sound-toggle:hover { background: var(--color-ink); color: #fffaf0; } }
+@media (prefers-reduced-motion: reduce) { .sound-toggle.is-on i { animation: none; transform: scaleY(.7); } }

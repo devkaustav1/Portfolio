@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your shipment. Nao Logistics</title><meta name="description" content="Track a box by the number on its door.">
+<meta name="theme-color" content="#eef0ea"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+</head>
+<body class="tool track">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><a class="logo" href="index.html" aria-label="Nao Logistics, home"></a><nav aria-label="Main"><a class="pill" href="quote.html">Get a quote</a></nav></header>
+<main id="main">
+  <form class="number" novalidate><label class="sr" for="box">Box number</label><input id="box" autocomplete="off" spellcheck="false" maxlength="14" placeholder="NAOU 204816 7"><button class="pill dark" type="submit">Find it</button></form>
+  <p class="hint" role="status"></p><div class="tries" aria-label="Sample boxes"></div>
+  <div class="sheet"></div>
+</main>
+<footer class="foot">Sample boxes. Nao Logistics is a self-initiated concept, not a real company.</footer>
+<script src="track.js"></script>
+</body>
+</html>

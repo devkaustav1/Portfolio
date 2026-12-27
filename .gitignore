@@ -1,0 +1,19 @@
+# made by the tools, never by hand
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.vite/
+
+# this computer only
+.env
+.env.*
+*.local
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.netlify/
+.vercel/
+.prototype-sources/
+*.log

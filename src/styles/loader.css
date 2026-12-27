@@ -1,0 +1,22 @@
+/* The loader. First visit: a number with the character on top. Between sections: core/openers.ts.
+   Directed by PageTransition.tsx. */
+.page-transition { position: fixed; inset: 0; z-index: 200; visibility: hidden; overflow: hidden; touch-action: none; }
+/* The first visit has no page to show through yet. */
+.page-transition.is-first { background: var(--color-ivory); }
+.page-transition canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* What the number looks like is written in index.html, which shows it first. This is the one over a section's opener, when something is late. */
+.loader-number.is-late { z-index: 1; }
+/* He waits on the number until somebody pushes him. It only shows when nobody has clicked for a moment. */
+.loader-push { position: absolute; left: 50%; bottom: max(3.2vh, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; margin: 0; padding: 11px 20px; border: 2px solid var(--color-ink); border-radius: 999px; background: var(--color-ink); color: var(--color-ivory); font: 700 15px/1.2 var(--font-ui); letter-spacing: -0.01em; white-space: nowrap; opacity: 0; transform: translate(-50%, 14px); transition: opacity 0.16s ease-in, transform 0.16s ease-in; }
+.loader-push i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-vermilion); }
+.is-waiting { cursor: pointer; }
+.is-waiting .loader-push { opacity: 1; transform: translate(-50%, 0); transition: opacity 0.3s 0.35s cubic-bezier(0.23, 1, 0.32, 1), transform 0.45s 0.35s cubic-bezier(0.23, 1, 0.32, 1); }
+.is-waiting .loader-push i { animation: loader-push 1.5s 0.8s infinite cubic-bezier(0.23, 1, 0.32, 1); }
+.is-waiting:active .loader-push { transform: translate(-50%, 0) scale(0.96); transition: transform 0.12s ease-out; }
+@keyframes loader-push { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-vermilion) 70%, transparent); } to { box-shadow: 0 0 0 12px transparent; } }
+.page-transition-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* The menu button, the sound button and the scroll rail wait with the rest of the landing. */
+:is(.global-menu-trigger, .sound-toggle) { animation: from-above .7s .5s var(--ease-out) backwards; }
+.is-landing :is(.global-menu-trigger, .sound-toggle, .scroll-rail) { visibility: hidden; animation: none; }
+@keyframes from-above { from { translate: 0 -110px; } }
+@media (prefers-reduced-motion: reduce) { :is(.global-menu-trigger, .sound-toggle) { animation: none; } }

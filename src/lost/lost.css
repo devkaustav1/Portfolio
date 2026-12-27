@@ -1,0 +1,21 @@
+/* The 404 page. */
+.lost { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(18px, 4svh, 44px); min-height: 100svh; padding: 84px 20px clamp(20px, 5svh, 48px); overflow: hidden; --size: min(50svh, 40vw); }
+.lost-logo { position: absolute; z-index: 2; left: clamp(20px, 3.75vw, 54px); top: clamp(16px, 2.8vh, 30px); display: inline-flex; align-items: flex-end; gap: 2px; font: clamp(30px, 2.5vw, 40px)/1.2 var(--font-display); }
+.lost-logo i { width: 9px; height: 9px; margin-bottom: 9px; border-radius: 50%; background: var(--color-vermilion); }
+.lost-count { position: absolute; z-index: 2; right: clamp(20px, 3.75vw, 54px); top: clamp(22px, 3.4vh, 38px); font: 500 14px/1.4 var(--font-ui); }
+.lost-count b { font-weight: 500; color: var(--color-oxide); }
+.lost-number { display: flex; align-items: center; justify-content: center; font: var(--size)/1 var(--font-display); user-select: none; }
+.lost-number b { font-weight: 400; transform-origin: 50% 90%; }
+/* Room for the hole, which is drawn. */
+.lost-number span { width: .86em; height: .8em; }
+.lost canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lost-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lost h1 { font: 400 clamp(24px, 3.4vw, 46px)/1.12 var(--font-display); text-transform: uppercase; text-wrap: balance; }
+.lost-line { min-height: 3em; max-width: 34em; margin-top: 12px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; text-wrap: balance; }
+.lost-home { position: relative; margin-top: 16px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: var(--color-ink); color: #fffaf0; font: 700 16px/1 var(--font-ui); transition: background-color .2s var(--ease-out), color .2s var(--ease-out), scale .16s var(--ease-out); }
+.lost-home:active { scale: .96; }
+.lost :is(a):focus-visible { outline: 3px solid var(--color-vermilion); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .lost-home:hover { background: var(--color-vermilion); color: var(--color-ink); } }
+@media (orientation: portrait) { .lost { --size: min(42svh, 50vw); } .lost-number b { margin: 0 -.02em; } .lost-number span { width: .8em; } }
+@media (orientation: landscape) and (max-height: 520px) { .lost { padding-top: 40px; gap: 10px; --size: 42svh; } .lost-line { min-height: 1.5em; margin-top: 4px; } .lost-home { margin-top: 6px; min-height: 44px; } }
+.is-near { cursor: grab; } .is-holding, .is-holding * { cursor: grabbing; }

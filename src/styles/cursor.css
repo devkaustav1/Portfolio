@@ -1,0 +1,69 @@
+/* The visitor's cursor. The browser's own is hidden only while this one is on screen. */
+.has-site-cursor, .has-site-cursor * { cursor: none !important; }
+.site-cursor { --fill: #141414; --on-fill: #fffaf0; position: fixed; inset: 0; z-index: 300; display: block; width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; background: none; pointer-events: none; opacity: 0; transition: opacity .15s var(--ease-out); }
+.site-cursor.is-shown { opacity: 1; }
+.site-cursor > span { position: absolute; left: 0; top: 0; will-change: transform; }
+
+.cursor-tip svg { position: absolute; left: -2px; top: -2px; width: 27px; height: 32px; overflow: visible; fill: var(--fill); stroke: #fffaf0; stroke-width: 2.6; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 0 .6px #141414) drop-shadow(0 2px 2px #14141440); transform-origin: 2px 2px; transition: transform .22s var(--ease-out), fill .22s var(--ease-out), opacity .15s var(--ease-out); }
+.is-down .cursor-tip svg { transform: scale(.82); }
+
+.cursor-tag b { position: absolute; left: 24px; top: 25px; padding: 6px 10px; border-radius: 4px; background: var(--fill); color: var(--on-fill); box-shadow: 0 0 0 1.5px #fffaf0; font: 700 13px/1.1 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; transform-origin: 0 0; opacity: 0; transition: opacity .15s var(--ease-out), background-color .22s var(--ease-out); }
+.has-tag .cursor-tag b { opacity: 1; }
+
+/* The companion: one small square that becomes something else in each section. */
+.cursor-mate i { position: absolute; left: 24px; top: 26px; box-sizing: border-box; width: 9px; height: 9px; background: var(--color-vermilion); transition: width .3s var(--ease-out), height .3s var(--ease-out), left .3s var(--ease-out), top .3s var(--ease-out), border-radius .3s var(--ease-out), background-color .2s var(--ease-out), transform .3s var(--ease-out), opacity .15s var(--ease-out); }
+.is-menu.is-action .cursor-mate i { transform: rotate(45deg) scale(1.5); }
+
+/* The landing: a block of the town in the shape of the fat plus every spreadsheet has. */
+.cursor-tip canvas { position: absolute; left: -36px; top: -36px; display: block; width: 100px; height: 100px; max-width: none; opacity: 0; transform: scale(.3); transform-origin: 36px 36px; transition: transform .25s var(--ease-out), opacity .15s var(--ease-out); }
+[data-zone='home']:not(.is-menu) .cursor-tip canvas { opacity: 1; transform: none; }
+[data-zone='home']:not(.is-menu) .cursor-tip svg { opacity: 0; transform: scale(.3); }
+[data-zone='home']:not(.is-menu) .cursor-mate i { opacity: 0; }
+
+/* Falling: one of the flying papers keeps him company. */
+[data-zone='fall'] { --fill: #ef3f2f; --on-fill: #141414; }
+[data-zone='fall'] .cursor-mate i { left: -30px; top: 24px; width: 20px; height: 25px; border: 1.5px solid #141414; background: linear-gradient(#141414 0 0) 3px 5px / 11px 2px no-repeat, linear-gradient(#141414 0 0) 3px 10px / 8px 1.5px no-repeat, linear-gradient(#ef3f2f 0 0) 3px 15px / 5px 4px no-repeat, #fffaf0; }
+
+/* About: a table tennis ball, which is put away while he holds something. */
+[data-zone='about'] { --fill: #ffd21f; --on-fill: #141414; }
+[data-zone='about']:not(.is-menu) .cursor-tip svg { stroke: #141414; stroke-width: 2.2; }
+[data-zone='about'] .cursor-tag b { box-shadow: 0 0 0 1.5px #141414; }
+[data-zone='about'] .cursor-mate i { left: 23px; top: 26px; width: 15px; height: 15px; border: 2px solid #141414; border-radius: 50%; background: #ff8a1f; }
+[data-zone='about'].is-holding .cursor-mate i { transform: scale(.2); opacity: 0; }
+
+/* Skills: a selection frame, which closes in on the card it holds. */
+[data-zone='skills'] { --fill: #2335fa; --on-fill: #fff; }
+[data-zone='skills'] .cursor-mate i { left: 22px; top: 24px; width: 18px; height: 18px; border: 2px solid #18aaff; background: #18aaff33; }
+[data-zone='skills'].is-holding .cursor-mate i { transform: scale(.3); opacity: 0; }
+
+/* Work: a disc, which opens over a project. */
+[data-zone='work'] { --fill: #ef3f2f; --on-fill: #141414; }
+[data-zone='work']:not(.is-menu) .cursor-tip svg { opacity: 0; transform: scale(.3); }
+[data-zone='work'] .cursor-mate i { opacity: 0; }
+.cursor-disc { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; background: var(--color-vermilion); box-shadow: 0 0 0 2px #fffaf0; color: #141414; font: 700 17px/1 var(--font-ui); opacity: 0; transform: scale(.05); transition: transform .35s var(--ease-out), opacity .15s var(--ease-out); }
+.cursor-disc b { opacity: 0; transition: opacity .12s var(--ease-out); }
+[data-zone='work']:not(.is-menu) .cursor-disc { opacity: 1; transform: scale(.17); box-shadow: 0 0 0 11px #fffaf0; }
+[data-zone='work'].is-action:not(.is-menu) .cursor-disc { transform: scale(.26); box-shadow: 0 0 0 8px #fffaf0; }
+[data-zone='work'].is-view:not(.is-menu) .cursor-disc { transform: none; box-shadow: 0 0 0 2px #fffaf0; }
+.is-view .cursor-disc b { opacity: 1; }
+[data-zone='work'].is-down:not(.is-menu) .cursor-disc { transform: scale(.14); }
+[data-zone='work'].is-view.is-down:not(.is-menu) .cursor-disc { transform: scale(.88); }
+
+/* Services: the third person in the conversation. */
+[data-zone='services'] { --fill: #ffdd28; --on-fill: #141414; }
+[data-zone='services']:not(.is-menu) .cursor-tip svg { stroke: #141414; stroke-width: 2.2; }
+[data-zone='services'] .cursor-tag b { box-shadow: 0 0 0 1.5px #141414; }
+[data-zone='services'] .cursor-mate i { opacity: 0; }
+
+/* Contact: a letter, sealed like the one he holds out. */
+[data-zone='contact'] { --fill: #ef3f2f; --on-fill: #141414; }
+[data-zone='contact'] .cursor-mate i { left: 22px; top: 27px; width: 27px; height: 19px; border: 1.5px solid #141414; border-radius: 2px; background: radial-gradient(circle at 50% 52%, #ef3f2f 0 3px, transparent 3.6px), linear-gradient(33deg, transparent 48%, #141414 48% 53%, transparent 53%) 0 0 / 50% 60% no-repeat, linear-gradient(-33deg, transparent 48%, #141414 48% 53%, transparent 53%) 100% 0 / 50% 60% no-repeat, #fffaf0; }
+/* Over something that can be pressed the letter is put away: it would cover it. */
+[data-zone='contact'].is-action .cursor-mate i { transform: rotate(-20deg) scale(.2); opacity: 0; }
+
+/* Over the menu it is the plain ink arrow again. */
+.site-cursor.is-menu { --fill: #141414; --on-fill: #fffaf0; }
+.site-cursor.is-menu .cursor-mate i { left: 24px; top: 26px; width: 9px; height: 9px; border: 0; border-radius: 0; background: var(--color-vermilion); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .site-cursor, .site-cursor * { transition-duration: .01s !important; } }
+/* High-contrast settings keep the system's own cursor. */
+@media (forced-colors: active) { .site-cursor { display: none; } .has-site-cursor, .has-site-cursor * { cursor: auto !important; } }

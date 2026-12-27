@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unhold: know why it’s not paid</title>
+<meta name="description" content="A concept for an invoice app that shows why a payment is stuck, and what gets it moving. Sample data.">
+<meta name="theme-color" content="#f4f4f5">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('unhold-look') === 'dark' ? 'dark' : 'light'; } catch {}</script>
+<link rel="icon" href="icon.svg"><link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#why">Skip to content</a>
+<header class="bar"><nav aria-label="Main"><a href="#why">Why</a><a href="#pay">Pay</a></nav><a class="mark" href="#top" aria-label="Unhold, home"></a><div class="right"></div></header>
+<main id="top">
+  <section class="rise" aria-label="Unhold"><div class="hold"><div class="room">
+    <div class="copy"><h1>Know why it’s not paid.</h1><p>Every held invoice, down to the real reason.</p><a class="pill" href="app.html">Open the app</a></div>
+    <div class="screen" aria-hidden="true" inert><div></div></div>
+  </div></div></section>
+  <section class="ask" id="why" aria-label="Keep asking why"><div class="hold"><div class="grey">
+    <div class="tell"></div><div class="app demo"><div class="stage"></div></div>
+  </div></div></section>
+  <section class="three" aria-label="What you see">
+    <h2 class="say">Three things to know every morning.</h2>
+    <div class="cards">
+      <article><h3>What’s on hold</h3><p>And the step where it stopped.</p><div class="mini stops" aria-hidden="true"></div></article>
+      <article><h3>What to pay</h3><p>In order of the day it’s due.</p><div class="mini queue-mini" aria-hidden="true"></div></article>
+      <article><h3>What can’t wait</h3><p>And what it costs if it does.</p><div class="mini flags" aria-hidden="true"></div></article>
+    </div>
+  </section>
+  <section class="move" id="pay" aria-label="Try a payment"><div><h2 class="say">Pay without going under.</h2><p>Pick invoices and see what stays in the bank. The line is your safety floor.</p></div><div class="grey"><div class="app demo wallet"></div></div></section>
+  <section class="last" aria-label="Open the app"><div class="room"><h2 class="say">Ask why. Then pay.</h2><a class="pill" href="app.html">Open the app</a><div class="word" aria-hidden="true"></div><p>A concept by Kaustav Dev. Invented companies, sample data.</p></div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

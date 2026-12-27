@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a quote. Nao Logistics</title><meta name="description" content="Fill a box and see a sample price.">
+<meta name="theme-color" content="#eef0ea"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+</head>
+<body class="tool quote">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><a class="logo" href="index.html" aria-label="Nao Logistics, home"></a><nav aria-label="Main"><a href="track.html">Track</a></nav></header>
+<main id="main">
+  <h1>Plan your shipment</h1>
+  <div class="build">
+    <div class="pane form">
+      <div class="two"><div><label for="from">From</label><select id="from"></select></div><div><label for="to">To</label><select id="to"></select></div></div>
+      <div><div class="row"><label for="vol">Room</label><output id="volo" for="vol"></output></div><input id="vol" type="range" min="1" max="57" value="18"></div>
+      <div><div class="row"><label for="kg">Weight</label><output id="kgo" for="kg"></output></div><input id="kg" type="range" min="100" max="26700" step="100" value="9200"></div>
+      <div class="total"><div><span>Sample price, door to door</span><strong id="sum" aria-live="polite"></strong><span id="days"></span></div><button class="pill" id="book" type="button">Book it</button></div>
+    </div>
+    <div class="pane fill"><div class="row"><b id="type"></b><span id="left"></span></div><canvas role="img" aria-label="The box, filled with your cartons"></canvas></div>
+    <p class="pane said" tabindex="-1" hidden>Gladly. But Nao Logistics is a concept, so nothing was sent.</p>
+  </div>
+</main>
+<footer class="foot">Prices are samples, made up for this concept.</footer>
+<script src="quote.js"></script>
+</body>
+</html>

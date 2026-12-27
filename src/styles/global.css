@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Tokens and what every section shares
+   ========================================================================== */
+:root {
+  --color-ivory: #f5f3ee;
+  --color-ink: #141414;
+  --color-charcoal: #242424;
+  --color-vermilion: #ef3f2f;
+  --color-paper: #fff9ef;
+  --color-oxide: #af291e;
+  --color-graphite: #57554f;
+  --color-dust: #d8d5cd;
+
+  --font-display: 'Anton', 'Anton stand-in', Impact, sans-serif;
+  --font-tall: 'Bebas Neue', 'Bebas stand-in', Impact, sans-serif;
+  --font-ui: 'Space Grotesk', 'Space Grotesk stand-in', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Room a phone's address bar takes while it is showing. Pinned sections are sized
+     to the full screen, so anything placed near their bottom edge adds this. */
+  --browser-bar: calc(100lvh - 100svh);
+
+  /* Section labels. Same size as "01 / SKILLS", which skills.js draws at 16/900 of the stage. */
+  --section-label: 700 max(11px, 1.7778lvh)/1.2 var(--font-ui);
+
+  /* Centre line of the Menu button. Section labels sit on it too. */
+  --bar-y: calc(clamp(16px, 2.8vh, 30px) + 34px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  overflow-x: clip;
+  min-height: 100svh;
+}
+
+button, a {
+  font-family: inherit;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: none;
+}
+
+button { cursor: pointer; }
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   The pinned stage: landing, first fall, Skills and Work
+   ========================================================================== */
+.hero-scroll-track {
+  position: relative;
+  height: 1619lvh; /* 8.87 scroll units x SCROLL_PACE (motion.ts) + the stage itself + one more, during which Services draws over it */
+  margin-bottom: -200lvh;
+  width: 100%;
+}
+
+.hero-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--color-ivory);
+}
+
+/* Top bar navigation — upper 10% safe area */
+.hero-topbar {
+  position: absolute;
+  top: clamp(16px, 2.8vh, 30px);
+  left: clamp(20px, 3.75vw, 54px);
+  right: clamp(20px, 3.75vw, 54px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  will-change: opacity, transform;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.5vw, 40px);
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.wordmark-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-vermilion);
+  margin-bottom: 5px;
+  display: inline-block;
+}
+
+.hero-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+/* Venom-like Magnetic Liquid Ink CTA */
+.liquid-cta-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 196px;
+  height: 68px;
+  margin-right: -12px;
+}
+
+.liquid-cta-svg {
+  position: absolute;
+  inset: -24px -32px;
+  width: calc(100% + 64px);
+  height: calc(100% + 48px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liquid-cta-btn {
+  position: relative;
+  z-index: 2;
+  padding: 12px 24px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(15px, 1.3vw, 19px);
+  letter-spacing: -0.02em;
+  color: var(--color-ivory);
+  white-space: nowrap;
+}
+
+.liquid-cta-underline {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 8px;
+  height: 2px;
+  background: var(--color-vermilion);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .22s var(--ease-out);
+}
+@media (hover: hover) { .liquid-cta-wrap:hover .liquid-cta-underline { transform: none; } }
+
+/* Room for the sound button and Menu, which float above the page (work-menu.css). */
+@media (max-width: 820px) {
+  :root { --bar-y: calc(clamp(16px, 2.8vh, 30px) + 26px); }
+  .liquid-cta-wrap { width: 156px; height: 52px; margin-right: -8px; }
+  .liquid-cta-btn { font-size: 14px; padding: 8px 16px; }
+}
+@media (max-width: 480px) { .liquid-cta-wrap { width: 138px; } }
+@media (max-width: 379px) { .liquid-cta-wrap { width: 124px; } .liquid-cta-btn { font-size: 13px; padding-inline: 12px; } }
+@media (max-width: 349px) { .hero-nav { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-track { height: auto; margin-bottom: 0; }
+  .hero-stage { position: relative; min-height: 100svh; }
+}

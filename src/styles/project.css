@@ -1,0 +1,28 @@
+/* One project on the whole screen. */
+.project { --edge: clamp(20px, 3.75vw, 54px); position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; background: #fffaf0; color: #141414; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; font-family: var(--font-ui); }
+.project::-webkit-scrollbar { display: none; }
+.project::backdrop { background: transparent; }
+.project-bar { position: sticky; z-index: 5; top: 0; height: 0; display: flex; justify-content: flex-end; padding: 0 clamp(20px, 2.2vw, 36px); }
+.project-close { display: inline-flex; align-items: center; gap: 10px; height: 40px; margin-top: clamp(16px, 2.8vh, 30px); padding: 0 16px; border-radius: 999px; background: #141414; color: #fffaf0; font: 500 14px/1 var(--font-ui); transition: background-color .2s var(--ease-out), color .2s var(--ease-out), scale .16s var(--ease-out); }
+.project-close i { width: 9px; height: 9px; background: var(--color-vermilion); rotate: 45deg; transition: rotate .45s var(--ease-out), background-color .2s var(--ease-out); }
+.project-close:active { scale: .95; }
+.project :is(button):focus-visible { outline: 3px solid var(--color-vermilion); outline-offset: 4px; }
+
+.project-facts dt { font-size: 14px; line-height: 1.4; opacity: .85; }
+.project-facts dd { font-weight: 700; font-size: clamp(17px, 1.5vw, 24px); line-height: 1.3; }
+.project-art canvas { display: block; width: 100%; height: 100%; }
+.project-title { overflow: hidden; font: 400 20dvh/.86 var(--font-tall); text-transform: uppercase; white-space: nowrap; -webkit-text-stroke: .02em; padding-top: .06em; color: var(--name); }
+.project-title span { display: inline-block; } .project-title i { display: inline-block; font-style: normal; }
+
+.project-next-name { font: 400 28dvh/.86 var(--font-tall); text-transform: uppercase; white-space: nowrap; -webkit-text-stroke: .02em; color: var(--name); transition: translate .6s var(--ease-out); }
+.project-next-label { font: 700 clamp(16px, 1.4vw, 22px)/1.3 var(--font-ui); }
+
+@media (hover: hover) and (pointer: fine) {
+ .project-close:hover { background: var(--color-vermilion); color: #141414; } .project-close:hover i { background: #141414; rotate: 225deg; }
+ .project-next:hover .project-next-name { translate: .06em 0; }
+}
+/* On its way out nothing can be pressed, and what lies below the first screen is not drawn. */
+.project.is-leaving { pointer-events: none; overflow: hidden; }
+
+@media (orientation: landscape) and (max-height: 520px) { .project-close { height: 40px; margin-top: 10px; } }
+@media (prefers-reduced-motion: reduce) { .project-next-name, .project-close, .project-close i { transition: none; } }

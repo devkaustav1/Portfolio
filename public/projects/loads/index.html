@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loads: laundry, collected and folded</title>
+<meta name="description" content="A concept website for a laundry service, where the headline goes through the wash.">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#how">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="bar"><a class="logo" href="#top" aria-label="Loads, home"></a><nav aria-label="Main"><a href="#how">How it works</a><a href="#label">The label</a><a class="pill" href="#day">Pick a day</a></nav></header>
+<main id="top">
+  <div class="run" id="how">
+    <div class="pin">
+      <section class="hero"><h1>Take a load off</h1><p>We collect your laundry, wash it and bring it back folded.</p></section>
+      <section class="step"><h2>Wash</h2><p>Your own drum. Nobody else’s socks.</p></section>
+      <section class="step"><h2>Dry</h2><p>On a line, for anything that shrinks.</p></section>
+      <section class="step"><h2>Fold</h2><p>Flat, square and ready for the drawer.</p></section>
+    </div>
+  </div>
+  <section class="day" id="day">
+    <h2>When is laundry day?</h2>
+    <div class="week" role="group" aria-label="Pick-up day"></div>
+    <p class="back" role="status"><span>Out <b id="out"></b></span><span>Back <b id="in"></b></span></p>
+    <p class="price">One bag, one price: ₹499. A sample price.</p>
+  </section>
+  <section class="label" id="label">
+    <h2>Read the label.<br>We do.</h2>
+    <ul></ul>
+  </section>
+  <section class="end" id="end">
+    <h2 class="sr">Load off</h2>
+    <div class="book"><button class="btn" type="button">Book a pickup</button><p role="status"></p></div>
+    <footer>Loads is a self-initiated concept by Kaustav Dev. It is not a real company.</footer>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

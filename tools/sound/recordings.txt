@@ -1,0 +1,234 @@
+sgossner/VSCO-2-CE|Percussion/Glock/glock_medium_C5.wav
+sgossner/VSCO-2-CE|Percussion/Glock/glock_medium_C6.wav
+sgossner/VSCO-2-CE|Percussion/Glock/glock_medium_C7.wav
+sgossner/VSCO-2-CE|Percussion/Glock/glock_medium_G4.wav
+sgossner/VSCO-2-CE|Percussion/Glock/glock_medium_G5.wav
+sgossner/VSCO-2-CE|Percussion/Glock/glock_medium_G6.wav
+sgossner/VSCO-2-CE|Percussion/Guiro-Fast_v1_Sum.wav
+sgossner/VSCO-2-CE|Percussion/LogDrumHi_MedM_v2_rr1_Sum.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_B4_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_C2_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_C6_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_F1_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_F5_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_G2_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Marimba/Marimba_hit_Outrigger_G4_loud_01.wav
+sgossner/VSCO-2-CE|Percussion/Ratchet1-Crank_v1_rr1_Sum.wav
+sgossner/VSCO-2-CE|Percussion/Ratchet1-Crank_v1_rr2_Sum.wav
+sgossner/VSCO-2-CE|Percussion/Triangle6-HitFM_v1_rr1_Sum.wav
+sgossner/VSCO-2-CE|Percussion/Triangle6-HitFM_v1_rr2_Sum.wav
+sgossner/VSCO-2-CE|Percussion/susCymb1-cresc-Short_v1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_A3_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_A3_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_B2_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_B2_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_B4_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_B4_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_C2_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_C2_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_C4_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_C4_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_D3_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_D3_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_E2_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_E2_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_E4_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_E4_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_F3_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_F3_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_G2_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_G2_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_G4_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Viola Section/pizz/ViolaEns_pizz_G4_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_A2_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_A2_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_B2_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_B2_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_D3_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_D3_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_D5_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_D5_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_G2_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_G2_v2_rr2.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v2_rr1.wav
+sgossner/VSCO-2-CE|Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v2_rr2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varMetal/triangle/1/triangle1_hit_pp_muted.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varMetal/various/cabasa_roll1.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varMetal/various/flexatone_fast.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varMetal/various/flexatone_slap2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/Camo's Shaker/shake1.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/Camo's Shaker/shake2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/Camo's Shaker/shake3.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/Camo's Shaker/shake4.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/Camo's Shaker/shake5.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/Camo's Shaker/shake6.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/Camo's Shaker/shake7.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/claves_pp1.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/guiro_short4.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/guiro_short5.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum0_ff_1.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum0_ff_2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum0_ff_3.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum1_ff_1.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum1_ff_2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum1_ff_3.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_1.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_3.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum3_ff_2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/log_drum/slitdrum3_ff_4.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/maraca2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/maraca3.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/maraca4.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/slapstick2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/slapstick_quiet1.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/slapstick_quiet2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/vibraslap2.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/wood_click3.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/wood_click_mp.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/wood_click_pp_1.wav
+sgossner/VSCO-2-CE|VSCO 1 Percussion/varWood/wood_click_pp_3.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_A#2_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_A#2_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_A#3_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_A#3_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_A#4_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_A#4_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_D2_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_D2_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_D3_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_D3_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_D4_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_D4_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_D5_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_D5_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_F2_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_F2_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_F3_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_F3_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_F4_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_F4_v2_rr2_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_F5_v2_rr1_sum.wav
+sgossner/VSCO-2-CE|Woodwinds/Clarinet/stac/DCClar_stac_F5_v2_rr2_sum.wav
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_029__F1_361-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_029__F1_431-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_035__B1_363-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_035__B1_433-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_040__E2_365-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_040__E2_435-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_045__A2_367-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_045__A2_437-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_050__D3_369-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_050__D3_439-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_055__G3_371-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_055__G3_441-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_059__B3_373-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_059__B3_443-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_062__D4_375-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_062__D4_445-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_065__F4_377-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_065__F4_447-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_071__B4_449-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_076__E5_451-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_081__A5_453-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_086__D6_455-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_091__G6_457-stereo.flac
+sfzinstruments/jlearman.jRhodes3c|jRhodes3c-looped-flac-sfz/As_096__C7_459-stereo.flac
+sfzinstruments/karoryfer.meatbass|Samples/pizz/a0_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/a0_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/a1_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/a1_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/a2_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/a2_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/a3_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/a3_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/c1_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/c1_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/c2_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/c2_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/c3_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/c3_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/c4_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/c4_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/eb1_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/eb1_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/eb2_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/eb2_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/eb3_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/eb3_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/gb1_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/gb1_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/gb2_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/gb2_vl2_rr2.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/gb3_vl2_rr1.wav
+sfzinstruments/karoryfer.meatbass|Samples/pizz/gb3_vl2_rr2.wav
+sfzinstruments/virtuosity_drums|Samples/kickmic/kick/kickmic_kick_snon_vl2_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/kickmic/kick/kickmic_kick_snon_vl2_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/kickmic/kick/kickmic_kick_snon_vl2_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/kickmic/kick/kickmic_kick_snon_vl2_rr4.flac
+sfzinstruments/virtuosity_drums|Samples/kickmic/kick/kickmic_kick_snon_vl3_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/kickmic/kick/kickmic_kick_snon_vl3_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/kickmic/kick/kickmic_kick_snon_vl3_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/kickmic/kick/kickmic_kick_snon_vl3_rr4.flac
+sfzinstruments/virtuosity_drums|Samples/mid/crash/mid_crash_crash_vl1_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_closed_vl2_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_closed_vl2_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_closed_vl2_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_closed_vl3_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_closed_vl3_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_closed_vl3_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_half_vl3_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_half_vl3_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_half_vl3_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_pedal_vl2_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_pedal_vl2_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/mid/hh/mid_hh_pedal_vl2_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/mid/htom/mid_htom_center_vl4.flac
+sfzinstruments/virtuosity_drums|Samples/mid/kick/mid_kick_snon_vl2_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/mid/kick/mid_kick_snon_vl2_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/mid/kick/mid_kick_snon_vl2_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/mid/kick/mid_kick_snon_vl2_rr4.flac
+sfzinstruments/virtuosity_drums|Samples/mid/kick/mid_kick_snon_vl3_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/mid/kick/mid_kick_snon_vl3_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/mid/kick/mid_kick_snon_vl3_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/mid/kick/mid_kick_snon_vl3_rr4.flac
+sfzinstruments/virtuosity_drums|Samples/mid/ltom/mid_ltom_center_vl4.flac
+sfzinstruments/virtuosity_drums|Samples/mid/ride/mid_ride_ride_vl1_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/mid/ride/mid_ride_ride_vl1_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/mid/ride/mid_ride_ride_vl1_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/mid/ride/mid_ride_ride_vl1_rr4.flac
+sfzinstruments/virtuosity_drums|Samples/mid/ride/mid_ride_ride_vl2_rr1.flac
+sfzinstruments/virtuosity_drums|Samples/mid/ride/mid_ride_ride_vl2_rr2.flac
+sfzinstruments/virtuosity_drums|Samples/mid/ride/mid_ride_ride_vl2_rr3.flac
+sfzinstruments/virtuosity_drums|Samples/mid/ride/mid_ride_ride_vl2_rr4.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_center_vl10.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_center_vl12.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_center_vl14.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_center_vl18.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_center_vl4.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_center_vl6.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_center_vl8.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_crossstick_vl10.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_crossstick_vl12.flac
+sfzinstruments/virtuosity_drums|Samples/mid/snare/mid_snare_crossstick_vl8.flac
+sfzinstruments/virtuosity_drums|Samples/perc/close/shaker/LShaker_Shake1D_rr1_Close.wav
+sfzinstruments/virtuosity_drums|Samples/perc/close/shaker/LShaker_Shake1D_rr2_Close.wav
+sfzinstruments/virtuosity_drums|Samples/perc/close/shaker/LShaker_Shake1D_rr3_Close.wav
+sfzinstruments/virtuosity_drums|Samples/perc/close/shaker/LShaker_Shake1U_rr1_Close.wav
+sfzinstruments/virtuosity_drums|Samples/perc/close/shaker/LShaker_Shake1U_rr2_Close.wav
+sfzinstruments/virtuosity_drums|Samples/perc/close/shaker/LShaker_Shake1U_rr3_Close.wav
+sfzinstruments/virtuosity_drums|Samples/perc/oh/woodblock/woodblock_hi_vl3_rr1.wav
+sfzinstruments/virtuosity_drums|Samples/perc/oh/woodblock/woodblock_hi_vl3_rr2.wav
+sfzinstruments/virtuosity_drums|Samples/perc/oh/woodblock/woodblock_lo_vl3_rr1.wav

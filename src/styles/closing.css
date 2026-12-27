@@ -1,0 +1,71 @@
+/* The end of the page: the city that he lands in, and the footer on the edge of its ground. The city, the sign and the cream of
+   the footer itself are drawn on one canvas by src/closing; what can be read and used lies on top of it. */
+.closing-view { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.services-section > .closing-view { visibility: hidden; }
+/* Room for the city above the footer: as much as is left over, and never too little for him to stand in. */
+.closing-room { flex: 1 0 clamp(300px, 52lvh, 430px); pointer-events: none; }
+
+.closing { position: relative; z-index: 1; flex: none; padding: clamp(40px, 6.6lvh, 64px) var(--edge) 0; color: #141414; font: 500 clamp(16px, 1.18vw, 20px)/1.5 var(--font-ui); --edge: clamp(20px, 3.75vw, 72px); }
+.services-section > .closing { visibility: hidden; }
+.closing-hello { display: flex; justify-content: space-between; align-items: center; gap: 24px clamp(24px, 3vw, 60px); }
+.closing-reach { display: flex; align-items: center; gap: 16px clamp(24px, 2.6vw, 48px); }
+.closing-address { display: block; padding: 8px 0; font: 700 clamp(21px, 1.75vw, 34px)/1.2 var(--font-ui); letter-spacing: -.02em; white-space: nowrap; transition: color .2s; }
+.closing-address span { display: inline-block; }
+.closing nav { display: flex; gap: clamp(18px, 2vw, 40px); } .closing nav a, .closing-last a { display: flex; align-items: center; gap: 7px; min-height: 44px; color: #141414; font-weight: 700; }
+/* Copy, LinkedIn, Instagram: solid blocks like those of the city. */
+.closing-toys { display: flex; gap: clamp(22px, 1.9vw, 34px); }
+.closing-toy { display: grid; grid-template-columns: 100%; justify-items: center; gap: 6px; width: clamp(56px, 3.9vw, 78px); padding: 0; background: none; color: #141414; font: 700 14px/1.2 var(--font-ui); white-space: nowrap; } .closing-toy > span:not(.only-read) { justify-self: center; width: max-content; margin: 0 -20px; }
+.closing-block { display: block; width: 100%; overflow: visible; stroke: #141414; stroke-width: 3.2; stroke-linejoin: round; }
+.closing-block > g { transform-origin: 40% 95%; transition: transform .42s cubic-bezier(.3, 1.9, .5, 1); }
+.block-shadow { fill: #e5d9bd; stroke: none; transform-origin: 10% 95%; transition: transform .3s var(--ease-out); }
+.block-icon { fill: #fffaf0; stroke: none; } .block-icon .is-line { fill: none; stroke: #fffaf0; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+.is-yellow .block-icon .is-line { stroke: #141414; }
+.is-yellow .block-front { fill: #ffd21f; } .is-yellow .block-lid { fill: #ffe77d; } .is-yellow .block-side { fill: #d3a406; }
+.is-blue .block-front { fill: #2f42ff; } .is-blue .block-lid { fill: #7684ff; } .is-blue .block-side { fill: #1c2bbf; }
+.is-pink .block-front { fill: #ff6fae; } .is-pink .block-lid { fill: #ffb0d3; } .is-pink .block-side { fill: #cf4783; }
+.closing-toy:active .closing-block > g { transform: scale(1.06, .88); transition-duration: .08s; }
+.closing-last { display: flex; justify-content: space-between; align-items: center; gap: 10px 32px; margin-top: clamp(10px, 2.4lvh, 26px); padding-bottom: clamp(8px, 1.6lvh, 16px); color: #6a655b; font-size: clamp(15px, .9vw, 17px); }
+.closing-last a span { display: inline-block; transition: transform .3s var(--ease-out); }
+.closing-place { display: flex; align-items: center; gap: 12px; margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; } .closing-place b { color: #141414; }
+.closing-place b { margin-right: 8px; } .closing-place .clock-marks { stroke-width: 2; }
+.closing-place svg { width: 40px; stroke: #141414; stroke-width: 2.6; stroke-linecap: round; }
+.closing :focus-visible { outline: 3px solid #2f42ff; outline-offset: 4px; border-radius: 3px; }
+.closing-play button:focus-visible { border-radius: 8px; outline: 3px solid #fffaf0; outline-offset: 0; }
+
+/* What he can be asked for. The three toy blocks on the ground are drawn with the city; the buttons lie over them, moved there by src/closing/ending.ts. */
+.closing-play { position: absolute; z-index: 2; left: 0; top: 0; width: 0; height: 0; visibility: hidden; } .closing-play.is-ready { visibility: visible; } .closing-play.is-out { opacity: 0; pointer-events: none; }
+.closing-play button { position: absolute; left: -22px; top: -23px; width: 44px; height: 46px; border-radius: 8px; background: none; }
+.closing-says { position: absolute; left: 0; top: 0; padding: 9px 16px 10px; border: 2px solid #141414; border-radius: 20px 20px 20px 4px; background: #fffaf0; color: #141414; font: 700 clamp(17px, 1.5vw, 22px)/1.1 var(--font-ui); white-space: nowrap; scale: 0; transform: translate(-50%, -100%); transform-origin: 0 0; opacity: 0; transition: scale .3s cubic-bezier(.3, 1.6, .5, 1), opacity .12s; } .closing-says.is-said { scale: 1; opacity: 1; }
+
+@keyframes letter-hop { 40% { transform: translateY(-.13em); } }
+@media (hover: hover) {
+  .closing-address:hover span { animation: letter-hop .42s calc(var(--i) * 18ms) var(--ease-out); }
+  .closing-toy:hover:not(:active) .closing-block > g { transform: translateY(-16px) rotate(-5deg); }
+  .closing-toy:hover .block-shadow { transform: scale(.86); }
+  .closing-address:hover, .closing nav a:hover, .closing-top:hover { color: #2f42ff; }
+  .closing-last a:hover span { transform: translateY(-4px); }
+}
+@media (max-width: 860px) {
+  .closing-reach { flex-wrap: wrap; } .closing nav { display: grid; grid-template-columns: auto auto; gap: 0 26px; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .closing-hello { flex-wrap: wrap; gap: 14px 20px; } .closing-reach { display: contents; } .closing-address { flex: 1 0 100%; padding: 0; font-size: 7vw; } .closing nav { gap: 0 clamp(16px, 5vw, 36px); } .closing-toy { width: 50px; } .closing-toys { gap: 20px; }
+  .closing-year, .closing-degrees { display: none; } .closing-last { gap: 10px 12px; } .closing-place { gap: 8px; } .closing-place b { margin-right: 4px; } .closing-place svg { width: 34px; }
+}
+
+/* On a phone the city and the footer are one screen together: the city takes what the footer leaves. */
+@media (max-width: 700px) and (orientation: portrait), (max-height: 520px) and (orientation: landscape) {
+  .closing-room { flex: 1 1 0; min-height: 0; } .closing { padding-top: clamp(30px, 5lvh, 46px); } .closing-top { white-space: nowrap; }
+}
+
+@media (max-width: 380px) { .closing-last { font-size: 14px; } .closing-toy { width: 46px; font-size: 13px; } .closing-toys { gap: 17px; } .closing nav { font-size: 15px; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .closing { padding-top: 24px; } .closing-reach { flex-wrap: nowrap; } .closing nav { display: flex; gap: clamp(14px, 2vw, 40px); } .closing-toy { width: 42px; } .closing-toy > span:not(.only-read) { display: none; } .closing-last { margin-top: 0; padding-bottom: 2px; }
+}
+@media (max-height: 520px) and (max-width: 760px) and (orientation: landscape) { .closing nav, .closing-degrees { display: none; } }
+
+/* Whoever asked for no motion: the same, as an ordinary section. */
+.closing-still { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; background: #2f42ff; }
+
+/* Links to Contact lead to the moment at which the footer has arrived. The scene sets the margin to the height of all of it. */
+.closing-anchor { height: 0; scroll-margin-top: 100lvh; }

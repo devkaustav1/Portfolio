@@ -1,0 +1,10 @@
+/* The three typefaces of the site, from its own server. Only their Latin letters, 55 KB together; index.html asks for them first. */
+@font-face { font-family: 'Space Grotesk'; src: url('../assets/fonts/space-grotesk.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Anton'; src: url('../assets/fonts/anton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Bebas Neue'; src: url('../assets/fonts/bebas-neue.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+/* Stand-ins from the visitor's own computer, stretched to the same width and height, so that no line moves when the real ones arrive. */
+@font-face { font-family: 'Space Grotesk stand-in'; src: local('Arial'), local('Roboto'), local('Helvetica'); font-weight: 400; size-adjust: 108.2%; ascent-override: 90.6%; descent-override: 26.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Space Grotesk stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); font-weight: 700; size-adjust: 101.3%; ascent-override: 96.7%; descent-override: 28.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Anton stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 84%; ascent-override: 140.5%; descent-override: 39.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Bebas stand-in'; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 58%; ascent-override: 163.8%; descent-override: 60.3%; line-gap-override: 0%; }

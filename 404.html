@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Shown at any address, however deep, so every link starts from the site's root. GitHub Pages keeps a project in a folder of its own. -->
+    <base href="/" />
+    <script>if (/\.github\.io$/.test(location.hostname) && location.pathname.split('/').length > 2) document.querySelector('base').href = '/' + location.pathname.split('/')[1] + '/';</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 — Kaustav Dev</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <!-- The two typefaces of the first screen, before the stylesheet asks for them. -->
+    <link rel="preload" as="font" type="font/woff2" href="./src/assets/fonts/anton.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./src/assets/fonts/space-grotesk.woff2" crossorigin />
+  </head>
+  <body>
+    <main class="lost">
+      <a class="lost-logo" href="./" aria-label="Kaustav Dev, home">KD<i></i></a>
+      <p class="lost-count" aria-hidden="true">Falls <b>000</b></p>
+      <div class="lost-number" aria-hidden="true"><b>4</b><span></span><b>4</b></div>
+      <canvas aria-hidden="true"></canvas>
+      <div class="lost-copy">
+        <h1>Page not found. Neither is the floor.</h1>
+        <p class="lost-line">The page you wanted fell through here. He went in after it.</p>
+        <a class="lost-home" href="./">Take me home</a>
+      </div>
+    </main>
+    <script type="module" src="/src/lost/lost.ts"></script>
+  </body>
+</html>

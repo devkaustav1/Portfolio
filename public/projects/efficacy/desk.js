@@ -1,0 +1,10 @@
+const $ = (q) => document.querySelector(q), seats = $('.seats'), GOING = 112, ALL = 160; let inside = 64, club = 'robo';
+const order = Array.from({ length: GOING }, (_, i) => i).sort((a, b) => (a * 73 % 113) - (b * 73 % 113));
+seats.innerHTML = Array.from({ length: ALL }, (_, i) => `<i class="${i < GOING ? 'going' : ''}"></i>`).join('');
+const paint = () => { order.forEach((s, i) => seats.children[s].classList.toggle('in', i < inside)); $('#in').textContent = inside; $('#scan').disabled = inside >= GOING; if (inside >= GOING) $('#scan').textContent = 'Everyone is in'; };
+$('#scan').onclick = () => { inside++; paint(); };
+$('#who').innerHTML = Object.entries(CLUBS).map(([k, c]) => `<button type="button" data-k="${k}" aria-label="${c.name}" style="--c:${c.c};--i:${c.i}">${drawing(k)}</button>`).join('');
+const show = () => { const c = CLUBS[club], p = $('#pass'); p.style.setProperty('--c', c.c); p.style.setProperty('--i', c.i); p.innerHTML = drawing(club) + '<strong></strong><dl><div><dt>Fri 19</dt><dd></dd></div><div><dt>Place</dt><dd></dd></div><div><dt>Seats</dt><dd></dd></div></dl>'; p.querySelector('strong').textContent = $('#n').value || 'Untitled'; const d = p.querySelectorAll('dd'); d[0].textContent = $('#t').value; d[1].textContent = $('#p').value || 'To be told'; d[2].textContent = $('#s').value || '0'; document.querySelectorAll('#who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === club)); $('#post').textContent = `Post it to ${c.people} members`; };
+$('.new').addEventListener('input', show); $('#who').onclick = (e) => { const b = e.target.closest('button'); if (b) { club = b.dataset.k; show(); } }; $('form').onsubmit = (e) => e.preventDefault();
+$('#post').onclick = () => { $('#post').textContent = 'Posted. This is a prototype, so nobody was told.'; };
+paint(); show();
