@@ -17,10 +17,16 @@ const studies = Object.values(JSON.parse(read('src/work/studies.json')));
 const folders = (study) => study.links.map(([label, href]) => [label, /^\.\/projects\/([^/]+)\/index\.html$/.exec(href)?.[1]]).filter(([, folder]) => folder);
 export const projects = studies.flatMap((study) => folders(study).map(([label, folder], _, list) => ({ folder, name: list.length > 1 ? label : study.name, study })));
 
+/** The site itself in pictures (public/pictures), for image search. Nobody who visits the site loads them. */
+export const pictures = Object.entries({
+  playground: 'The landing: Kaustav Dev in blue letters under a town of toy blocks', landing: 'The landing: a spreadsheet that turns into a playground', 'top-secret': 'The fall, with a red folder marked top secret',
+  fall: 'The fall through colourful ribbons and blocks', 'goalkeeper-game': 'About: a penalty game against me in goal', 'design-toolkit': 'Skills: my design toolkit as small drawings',
+  work: 'Work: every project has its own cover and colour', 'what-i-can-offer': 'What I can offer', splash: 'The second fall ends in a splash of colour', 'lets-connect': 'The footer: a toy city with a sign that says let’s connect'
+}).map(([name, caption]) => ({ path: `pictures/kaustav-dev-${name}.jpg`, caption }));
+
 function facts() {
   const site = read('src/config/site.ts'), index = read('index.html');
-  // How he got here, without the day job of the last sentence: search engines took that for his title.
-  const about = must(/<p className="only-read">([^<{]+)<\/p>/.exec(read('src/components/About.tsx')), 'the text about Kaustav')[1].replace(/ Today he is .*$/, '');
+  const about = must(/<p className="only-read">([^<{]+)<\/p>/.exec(read('src/components/About.tsx')), 'the text about Kaustav')[1];
   return {
     title: must(/<h1[^>]*>([^<{]+)<\/h1>/.exec(read('src/components/Opening.tsx')), 'the headline')[1], text: must(/<meta name="description" content="([^"]+)"/.exec(index), 'the description')[1],
     about, email: must(/email: '([^']+)'/.exec(site), 'the email address')[1],
@@ -42,7 +48,7 @@ export function data(site) {
   const { title, text, email, socials, skills } = facts(), name = title.split(',')[0], me = `${site}/#kaustav`;
   const graph = [
     { '@type': 'WebSite', '@id': `${site}/#site`, url: `${site}/`, name, inLanguage: 'en', publisher: { '@id': me } },
-    { '@type': 'ProfilePage', '@id': `${site}/#page`, url: `${site}/`, name: title, description: text, dateModified: today, isPartOf: { '@id': `${site}/#site` }, mainEntity: { '@id': me } },
+    { '@type': 'ProfilePage', '@id': `${site}/#page`, url: `${site}/`, name: title, description: text, dateModified: today, isPartOf: { '@id': `${site}/#site` }, mainEntity: { '@id': me }, image: [{ '@type': 'ImageObject', contentUrl: `${site}/preview.jpg`, caption: text }, ...pictures.map(({ path, caption }) => ({ '@type': 'ImageObject', contentUrl: `${site}/${path}`, caption }))] },
     { '@type': 'Person', '@id': me, name, url: `${site}/`, image: `${site}/preview.jpg`, jobTitle: title.split(', ')[1], email: `mailto:${email}`, address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressCountry: 'IN' }, knowsAbout: skills, sameAs: socials.map(([, href]) => href) },
     ...projects.map((project) => piece(project, site, { '@id': me }))
   ];
@@ -61,7 +67,8 @@ export function card(html, path, site) {
   return html.replace(/\s*<\/head>/, () => `\n<link rel="canonical" href="${url}">\n${tags.map(([name, value]) => `<meta property="${name}" content="${value.replace(/"/g, '&quot;')}">`).join('\n')}\n<meta name="twitter:card" content="summary_large_image">${project ? `\n${script(piece(project, site, { '@type': 'Person', '@id': `${site}/#kaustav`, name: 'Kaustav Dev', url: `${site}/` }))}` : ''}\n</head>`);
 }
 
-export const sitemap = (site) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', today], ...projects.map(({ folder }) => [`projects/${folder}/`, dates[folder].day])].map(([path, day]) => `  <url><loc>${site}/${path}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+const pages = () => [['', today, ['preview.jpg', ...pictures.map(({ path }) => path)]], ...projects.map(({ folder }) => [`projects/${folder}/`, dates[folder].day, [`projects/${folder}/preview.jpg`]])];
+export const sitemap = (site) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages().map(([path, day, images]) => `  <url><loc>${site}/${path}</loc><lastmod>${day}</lastmod>${images.map((image) => `<image:image><image:loc>${site}/${image}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`;
 
 /** The same in Markdown, for AI tools (llmstxt.org). */
 export function llms(site) {

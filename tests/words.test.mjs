@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { dates, folders, mark } from '../tools/dates.mjs';
-import { card, data, llms, projects, sitemap, words } from '../tools/words.mjs';
+import { card, data, llms, pictures, projects, sitemap, words } from '../tools/words.mjs';
 
 const site = 'https://example.org', at = (path) => new URL(`../${path}`, import.meta.url);
 
@@ -29,4 +29,10 @@ test('every project says when it last changed (otherwise: node tools/dates.mjs)'
   for (const folder of folders()) assert.equal(dates[folder]?.mark, mark(folder), folder);
   assert.equal(sitemap(site).match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g).length, projects.length + 1);
   assert.doesNotMatch(llms(site), /undefined|analyst/);
+});
+
+test('every picture that the sitemap names is there', () => {
+  const images = [...sitemap(site).matchAll(/<image:loc>([^<]+)</g)].map(([, url]) => url.replace(`${site}/`, ''));
+  assert.equal(images.length, 1 + pictures.length + projects.length); for (const image of images) assert.ok(existsSync(at(`public/${image}`)), image);
+  for (const { path } of pictures) assert.ok(data(site).includes(`${site}/${path}`), path);
 });

@@ -59,7 +59,7 @@ export const Closing = forwardRef<HTMLElement, { /** The address has been copied
     <div className="closing-room" aria-hidden="true" />
     <footer className="closing" ref={ref}>
       <h2 className="only-read">Let’s connect</h2>
-      {ask && <div className="closing-play" role="group" aria-label="Play with Kaustav">{TRICKS.map(([trick, name]) => <button type="button" key={trick} data-trick={trick} data-cursor={name} aria-label={name} onClick={() => ask(trick)} />)}</div>}
+      {ask && <div className="closing-play" role="group" aria-label="Play with me">{TRICKS.map(([trick, name]) => <button type="button" key={trick} data-trick={trick} data-cursor={name} aria-label={name} onClick={() => ask(trick)} />)}</div>}
       <div className="closing-hello">
         <div className="closing-reach">{SITE.email && <Address />}<div className="closing-toys">
           {SITE.email && <Copy taken={taken} />}

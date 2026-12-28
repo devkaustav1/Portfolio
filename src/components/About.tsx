@@ -15,7 +15,7 @@ export function About() {
       <p className="about-line" ref={line} />
       <p className="only-read" ref={hint} aria-live="polite" />
     </div>
-    <p className="only-read">He has played table tennis since childhood, then became a goalkeeper, a graphic designer, and in college a UI/UX designer. Today he is an analyst, and designs at night.</p>
+    <p className="only-read">I have played table tennis since childhood, then became a goalkeeper, a graphic designer, and in college a UI/UX designer.</p>
     <p className="about-tag" ref={tag} aria-hidden="true">About me</p>
   </section>;
 }
