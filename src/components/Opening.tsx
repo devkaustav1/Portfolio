@@ -13,7 +13,7 @@ export function Opening() {
   const view = useRef<HTMLDivElement>(null), cue = useRef<HTMLButtonElement>(null), bar = useRef<HTMLElement>(null);
   useEffect(() => createOpening(view.current!, cue.current!, bar.current!), []);
   return <>
-    <h1 className="only-read">Kaustav Dev, full-time analyst who designs, builds and animates</h1>
+    <h1 className="only-read">Kaustav Dev, UI/UX and brand designer</h1>
     <div className="landing" ref={view}>
       <button type="button" className="landing-cue" ref={cue} aria-label="Start the fall" onClick={down} />
     </div>
