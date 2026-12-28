@@ -1568,7 +1568,7 @@
     "screens",
     "mock",
     "carpe",
-    "Carpe Diem, the big night"
+    "Carpe Diem, the big night, redrawn in 2026"
    ],
    [
     "end",
@@ -1578,7 +1578,7 @@
    ]
   ],
   "year": "2024, 2025",
-  "note": "My original designs, from the Figma files of 2024 and 2025. Both sites went live.",
+  "note": "My original designs, from the Figma files of 2024 and 2025. Only Carpe Diem is redrawn. Both sites went live.",
   "links": [
    [
     "Figma, 2025",
@@ -1594,7 +1594,7 @@
    "idea": "Each fest is a world of its own.",
    "system": "Loud type, flat colour, hard shadows.",
    "screens": "The events, a game and the big nights.",
-   "end": "Enough visitors to bring Cloudflare down.",
+   "end": "Enough traffic to bring Cloudflare down.",
    "process": "From a static page to a site people talk about."
   },
   "why": {
@@ -1637,18 +1637,18 @@
    "made": [
     [
      "70–100K",
-     "visits to Incandescence at its peak, by our own estimate"
+     "requests to Incandescence at its peak, by our own estimate"
     ],
     [
      "50–70K",
-     "visits to Tecnoesis, by the same estimate"
+     "requests to Tecnoesis, by the same estimate"
     ],
     [
      "1 place",
      "to find an event and register for it, with Google Forms behind it"
     ]
    ],
-   "open": "The games brought so many people that Cloudflare kept crashing on us. The website made the fest easier to market, and it helped with sponsorship.",
+   "open": "The games brought so much traffic that Cloudflare kept crashing on us. The website made the fest easier to market, and it helped with sponsorship.",
    "result": "What happened"
   },
   "size": {
