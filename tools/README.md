@@ -46,4 +46,5 @@ needs credit (CC BY 4.0). None of the single sounds use it, so nothing on the si
 ## The finished site
 
 `production.mjs` is the part of the build that packs files with Brotli and gzip and prepares the link preview (`vite.config.ts`).
+`words.mjs` takes what the site says out of its own files, for search engines and visitors without JavaScript: plain text, link cards, sitemap.
 `serve.mjs` serves a finished build the way a good host does: `npm run serve`.

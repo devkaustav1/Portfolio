@@ -290,6 +290,7 @@ export function SelectedWork() {
       <div className="work-art-column"><div className="work-cover-slot" ref={coverSlot}><div className="work-cover-mover" ref={coverMover}><button type="button" className="work-art-button" aria-label={`View ${P[active][0]} project`} onPointerDown={(e) => { if (e.button !== 0) return; const p = pointer.current; p.down = true; p.dragged = false; p.startX = e.clientX; p.startY = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); point(e); }} onPointerMove={(e) => point(e)} onPointerUp={() => { pointer.current.down = false; }} onPointerCancel={() => { const p = pointer.current; p.down = false; p.tx = p.ty = p.over = 0; }} onPointerLeave={() => { pointer.current.tx = pointer.current.ty = pointer.current.over = 0; }} onClick={() => { if (!pointer.current.dragged) openGallery(); }}>
         {[0, 1].map((i) => <canvas key={i} ref={(el) => { canvases.current[i] = el; }} width={960} height={1200} aria-hidden="true" />)}
       </button></div></div></div>
+      <ul className="only-read">{P.flatMap(([name]) => STUDIES[name].study.links.filter(([, href]) => href.endsWith('/index.html')).map(([label, href]) => <li key={href}><a href={href.replace('index.html', '')} tabIndex={-1}>{`${name}: ${label}`}</a></li>))}</ul>
       <nav className="work-projects" aria-label="Select a project" ref={names}>
         {/* Portrait screens turn this list into a wheel that keeps the current name level with the artwork. */}
         <div className="work-roller" ref={roller} style={{ '--roll': 0.5 / P.length } as React.CSSProperties}>

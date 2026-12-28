@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { card, data, projects, sitemap, words } from '../tools/words.mjs';
+
+const site = 'https://example.org', at = (path) => new URL(`../${path}`, import.meta.url);
+
+test('the text for search engines names every project and links to pages that exist', () => {
+  const text = words(); assert.equal(text.match(/<h1>/g).length, 1); assert.equal(projects.length, 9);
+  for (const { folder, name } of projects) {
+    assert.ok(text.includes(`href="./projects/${folder}/"`), folder); assert.ok(text.includes(name), name);
+    assert.ok(sitemap(site).includes(`<loc>${site}/projects/${folder}/</loc>`), folder);
+    assert.ok(existsSync(at(`public/projects/${folder}/index.html`)) && existsSync(at(`public/projects/${folder}/preview.jpg`)), folder);
+  }
+  assert.doesNotMatch(text, /undefined|analyst/);
+});
+
+test('the facts for search engines are valid JSON, and every project gets one address and a card for shared links', () => {
+  const graph = JSON.parse(/>(.*)<\/script>$/.exec(data(site))[1])['@graph']; assert.equal(graph.find((item) => item['@type'] === 'Person').name, 'Kaustav Dev');
+  for (const { folder } of projects) {
+    const page = card(readFileSync(at(`public/projects/${folder}/index.html`), 'utf8'), `projects/${folder}/index.html`, site);
+    for (const part of [`<link rel="canonical" href="${site}/projects/${folder}/">`, 'og:title', 'og:description', `${site}/projects/${folder}/preview.jpg`]) assert.equal(page.split(part).length, 2, `${folder}: ${part}`);
+  }
+});
