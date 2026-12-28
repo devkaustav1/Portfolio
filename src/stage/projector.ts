@@ -20,6 +20,8 @@ interface Moves {
   into(host: HTMLElement): boolean;
   /** Starts a picture and ends it. A computer that cannot keep up gets fewer pixels, not fewer pictures. */
   draw(paint: () => void, dt: number): void;
+  /** Goes through a picture for nobody to see, until it is `end`: false as long as not everything in it has been worked out. */
+  practise(paint: () => void, end: number): boolean;
   /** Gives the memory back while nothing of it can be seen. */
   rest(host: HTMLElement): void;
 }
@@ -28,6 +30,8 @@ export type Projector = Stage & Moves;
 export type ToyTable = Table & Moves;
 /** The largest picture, in pixels. Beyond that nobody sees a difference, but every graphics card does. */
 const MOST = 3.6e6;
+/** Where there is no graphics card the processor paints every pixel, so it gets fewer of them. */
+const FEW = 8e5;
 let made: Projector | null = null, table: ToyTable | null = null;
 
 export const projector = () => made ||= Object.assign(create(false), {} as Pick<Stage, 'film' | 'air'>, films());
@@ -46,15 +50,15 @@ function create(bare: boolean): ToyTable {
   if (!ink) { canvas = document.createElement('canvas'); ink = flat(canvas, bare); }
   canvas.className = 'live-canvas'; canvas.setAttribute('aria-hidden', 'true');
   const paper = ink; if (!bare) reel = paper; const small = matchMedia('(max-width: 700px), (max-height: 520px)');
-  let best = 9, mark = '', asleep = false, count = 0, slow = 0;
+  let best = paper.slow ? 1 : 9, mark = '', asleep = false, count = 0, slow = 0;
   const p: ToyTable = {
     canvas, paper, W: 0, H: 0, K: 1,
     into(host) {
       if (canvas.parentElement !== host) host.prepend(canvas);
-      const W = host.clientWidth, H = host.clientHeight, K = Math.min(devicePixelRatio || 1, small.matches ? 1.75 : 2, best, Math.sqrt(MOST / Math.max(1, W * H))), key = `${W} ${H} ${K}`;
+      const W = host.clientWidth, H = host.clientHeight, K = Math.min(devicePixelRatio || 1, small.matches ? 1.75 : 2, best, Math.sqrt((paper.slow ? FEW : MOST) / Math.max(1, W * H))), key = `${W} ${H} ${K}`;
       if (key === mark && !asleep) return false;
       const same = key === mark; mark = key; asleep = false; p.W = W; p.H = H; p.K = K;
-      paper.size(W * K, H * K, K >= 1.5 || W * H * K * K > 2.2e6 ? 4 : 8); return !same;
+      paper.size(W * K, H * K, K >= 1.5 || W * H * K * K > 2.2e6 || paper.slow ? 4 : 8); return !same;
     },
     draw(paint, dt) {
       paper.begin(bare); paper.setTransform(p.K, 0, 0, p.K, 0, 0); paint(); paper.end();
@@ -62,6 +66,7 @@ function create(bare: boolean): ToyTable {
       count++; if (dt > .026) slow++;
       if (count === 90) { if (slow > 34 && p.K > 1) best = Math.max(1, p.K * .8); count = slow = 0; }
     },
+    practise(paint, end) { return paper.practise(() => { paper.setTransform(p.K, 0, 0, p.K, 0, 0); paint(); }, end); },
     rest(host) { if (asleep || canvas.parentElement !== host) return; asleep = true; count = slow = 0; paper.size(1, 1); }
   };
   return p;

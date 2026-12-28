@@ -14,7 +14,9 @@ export function flat(canvas: HTMLCanvasElement, alpha = false): Paper {
   };
   let fill: string | Dots = '#000000';
   const own = {
-    canvas, width: 0, height: 0, tight: false,
+    canvas, width: 0, height: 0, tight: false, slow: true,
+    // The browser works the outlines out by itself.
+    practise: () => true,
     size(w: number, h: number) { own.width = canvas.width = Math.max(1, Math.round(w)); own.height = canvas.height = Math.max(1, Math.round(h)); },
     begin(bare = false) { g.setTransform(1, 0, 0, 1, 0, 0); if (bare) g.clearRect(0, 0, own.width, own.height); g.globalAlpha = 1; g.lineJoin = g.lineCap = 'round'; }, end() { /* it is already there */ },
     wash(colour: string) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = colour; g.fillRect(0, 0, own.width, own.height); g.restore(); },

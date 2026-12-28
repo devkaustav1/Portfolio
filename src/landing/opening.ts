@@ -24,7 +24,7 @@ export function createOpening(host: HTMLElement, cue: HTMLElement, topbar: HTMLE
   });
   const fall = createFall(stage), fallSound = createFallSound(FIRST_FALL), { inkDistanceVh: ink } = SCROLL_CONFIG, end = SHEET.full + .04;
   // The loader lies over it at first, and has it wait before it says so.
-  let place = -1, clock = 0, t = 0, born = 99, rewind = 0, waiting = !still && document.documentElement.classList.contains('is-loading') && firstSection() === 'top', paused = false, faded = '', shown = true, landed = true, ready = false, fresh = 0, size = '';
+  let place = -1, clock = 0, t = 0, born = 99, rewind = 0, waiting = !still && document.documentElement.classList.contains('is-loading') && firstSection() === 'top', paused = false, faded = '', shown = true, landed = true, ready = false, read = false, size = '';
 
   /** Over the landing: not on a button, not behind the menu, and not once he is falling. */
   const free = (event: PointerEvent | MouseEvent) => !paused && !waiting && place >= 0 && place < ink * .06 && !(event.target as Element | null)?.closest?.('a, button, .global-menu, .page-transition');
@@ -57,7 +57,7 @@ export function createOpening(host: HTMLElement, cue: HTMLElement, topbar: HTMLE
     t += dt; clock += dt * 24; if (!waiting) born += dt; if (rewind) rewind = Math.max(0, rewind - dt / RISES);
     const p = place / ink, frame = filmFrame(place - ink);
     // Behind the loader nobody sees it, so after the warm-up nothing is drawn there and the loader has the computer to itself.
-    if (waiting) { if (fresh) { fresh--; stage.draw(() => sheet.rehearse(0, fresh), 0); } else warmUp(stage, sheet.rehearse); bar(1); fallSound(-1); return; }
+    if (waiting) { warmUp(stage, sheet.rehearse, read); bar(1); fallSound(-1); return; }
     stage.draw(() => {
       if (p >= 1) { fall.draw(frame, clock, t, dt, sheet.camera()); return; }
       // Out of the dark again: he drops into the middle of it, and the way down runs backwards.
@@ -74,7 +74,7 @@ export function createOpening(host: HTMLElement, cue: HTMLElement, topbar: HTMLE
   addEventListener('landing', step); addEventListener('portfolio-menu', menu); addEventListener('pointermove', pointer, { passive: true }); addEventListener('click', click); addEventListener('blur', away); document.documentElement.addEventListener('pointerleave', away);
   cue.addEventListener('pointerenter', down); cue.addEventListener('pointerleave', up); cue.addEventListener('focus', down); cue.addEventListener('blur', up);
   // The numbers in the sheet are set in the site's own typeface as soon as that is there.
-  let alive = true; void document.fonts.load("500 15px 'Space Grotesk'").then(() => { if (!alive) return; sheet.write(); fresh = 4; if (still) picture(); }, () => {});
+  let alive = true; void document.fonts.load("500 15px 'Space Grotesk'").then(() => { if (!alive) return; sheet.write(); read = true; if (still) picture(); }, () => {});
   if (!still) gsap.ticker.add(tick);
   return () => {
     alive = false; end0?.(); gsap.ticker.remove(tick); fallSound(-1); stage.rest(host); document.documentElement.classList.remove('is-landing');

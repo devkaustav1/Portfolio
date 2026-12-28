@@ -9,7 +9,8 @@ export type Picture = { width: number; height: number; source: HTMLCanvasElement
 
 /** What scenes draw on: the graphics card (`Ink`) or, where there is none, an ordinary canvas (`flat.ts`). */
 export interface Paper {
-  readonly canvas: HTMLCanvasElement; width: number; height: number; /** Neighbours that share an edge show no line between them. */ readonly tight: boolean;
+  readonly canvas: HTMLCanvasElement; width: number; height: number; /** Neighbours that share an edge show no line between them. */ readonly tight: boolean; /** There is no graphics card: the processor paints every pixel. */ readonly slow: boolean;
+  /** Goes through a picture without painting anything, and works out the ready made outlines in it, until it is `end`. Says whether that was all of them. */ practise(picture: () => void, end: number): boolean;
   fillStyle: string | Dots; strokeStyle: string; lineWidth: number; globalAlpha: number;
   /** The paper's size in pixels, and how many times every pixel on an edge is looked at. */ size(width: number, height: number, smooth?: number): void; /** `bare`: nothing is under the drawing, so the page shows through. */ begin(bare?: boolean): void; end(): void;
   save(): void; restore(): void; setTransform(a: number, b: number, c: number, d: number, e: number, f: number): void; transform(a: number, b: number, c: number, d: number, e: number, f: number): void; translate(x: number, y: number): void; rotate(turn: number): void; scale(x: number, y: number): void;
@@ -59,6 +60,7 @@ function tone(colour: string, alpha: number) {
 export class Ink implements Paper {
   fillStyle: string | Dots = '#000000'; strokeStyle = '#000000'; lineWidth = 1; globalAlpha = 1;
   width = 0; height = 0; readonly tight = true;
+  private dry = false; private until = 0; private left = false;
   private gl: WebGL2RenderingContext; private lost = false; private smooth = 0;
   private bytes = new ArrayBuffer(VERTICES * 12); private xy = new Float32Array(this.bytes); private tones = new Uint32Array(this.bytes); private order = new Uint16Array(CORNERS);
   private n = 0; private k = 0;
@@ -71,10 +73,10 @@ export class Ink implements Paper {
 
   static on(canvas: HTMLCanvasElement) {
     // With `alpha`, because only then the page's canvas and the sheet below surely have the same format, which the copy in `end` needs.
-    const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false });
-    return gl && !gl.isContextLost() ? new Ink(canvas, gl) : null;
+    const wish: WebGLContextAttributes = { alpha: true, antialias: false, depth: false, stencil: false }, quick = canvas.getContext('webgl2', { ...wish, failIfMajorPerformanceCaveat: true }), gl = quick || canvas.getContext('webgl2', wish);
+    return gl && !gl.isContextLost() ? new Ink(canvas, gl, !quick) : null;
   }
-  private constructor(readonly canvas: HTMLCanvasElement, gl: WebGL2RenderingContext) {
+  private constructor(readonly canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, readonly slow: boolean) {
     this.gl = gl; this.prepare();
     canvas.addEventListener('webglcontextlost', (event) => { event.preventDefault(); this.lost = true; });
     canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.sheets = []; this.paper = null; for (const p of this.made) p.made = undefined; this.prepare(); this.size(this.width, this.height, this.smooth); });
@@ -107,10 +109,17 @@ export class Ink implements Paper {
   }
   /** Starts a picture. */
   begin(bare = false) {
-    this.n = this.k = this.clips = 0; this.pile.length = 0; this.runs.length = 0; this.run = []; this.setTransform(1, 0, 0, 1, 0, 0); this.globalAlpha = 1; if (this.lost) return;
+    this.n = this.k = this.clips = 0; this.pile.length = 0; this.runs.length = 0; this.run = []; this.setTransform(1, 0, 0, 1, 0, 0); this.globalAlpha = 1; if (this.lost || this.dry) return;
     const { gl } = this; gl.bindFramebuffer(gl.FRAMEBUFFER, this.paper); gl.viewport(0, 0, this.width, this.height); gl.disable(gl.STENCIL_TEST); gl.clearColor(0, 0, 0, bare ? 0 : 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     for (const [program, fragment] of [[this.plain, PLAIN], [this.dotted, DOTTED], [this.pictures, PICTURE]] as const) { gl.useProgram(program); gl.uniform2f(this.place(fragment, 'size'), this.width, this.height); }
   }
+  practise(picture: () => void, end: number) {
+    this.dry = true; this.left = false; this.until = end; this.begin();
+    try { picture(); } finally { this.dry = false; }
+    return !this.left;
+  }
+  /** While practising: whether there is time for one more outline. */
+  private spare() { if (performance.now() < this.until) return true; this.left = true; return false; }
   /** Shows it. */
   end() {
     if (this.lost) return; this.flush(); const { gl } = this;
@@ -180,14 +189,14 @@ export class Ink implements Paper {
   private nib() { const k = Math.sqrt(Math.abs(this.a * this.d - this.b * this.c)) || 1, wide = this.lineWidth * k; return wide >= 1 ? { half: this.lineWidth / 2, c: tone(this.strokeStyle, this.globalAlpha), round: wide > 2.2 } : { half: .5 / k, c: tone(this.strokeStyle, this.globalAlpha * wide), round: false }; }
   /** With 'evenodd' a line inside another one is a hole. */
   fill(rule?: 'evenodd') {
-    this.finish(); const { runs } = this; if (!runs.length) return;
+    if (this.dry) return; this.finish(); const { runs } = this; if (!runs.length) return;
     this.paint((c) => {
       if (rule && runs.length > 1) for (const { points, holes } of nested(runs)) { if (!holes.length) { this.poly(points, points.length / 2, c); continue; } const p = bridge(points, holes); this.snips.length = 0; ears(p, p.length / 2, this.snips); this.poly(p, p.length / 2, c, this.snips); }
       else for (const { points } of runs) this.poly(points, points.length / 2, c);
     });
   }
-  stroke() { this.finish(); const { half, c, round } = this.nib(), { rim } = this; for (const { points: p, closed } of this.runs) { if (p.length === 4 && !closed) { this.piece(p[0], p[1], p[2], p[3], half, c, round); continue; } rim.clear(); rim.add(p, p.length / 2, closed, round); this.band(rim, half, c); } }
-  lines(p: ArrayLike<number>, count: number, width: number, colour: string) { this.lineWidth = width; this.strokeStyle = colour; const { half, c, round } = this.nib(); for (let i = 0; i < count * 4; i += 4) this.piece(p[i], p[i + 1], p[i + 2], p[i + 3], half, c, round); }
+  stroke() { if (this.dry) return; this.finish(); const { half, c, round } = this.nib(), { rim } = this; for (const { points: p, closed } of this.runs) { if (p.length === 4 && !closed) { this.piece(p[0], p[1], p[2], p[3], half, c, round); continue; } rim.clear(); rim.add(p, p.length / 2, closed, round); this.band(rim, half, c); } }
+  lines(p: ArrayLike<number>, count: number, width: number, colour: string) { if (this.dry) return; this.lineWidth = width; this.strokeStyle = colour; const { half, c, round } = this.nib(); for (let i = 0; i < count * 4; i += 4) this.piece(p[i], p[i + 1], p[i + 2], p[i + 3], half, c, round); }
   /** One straight line, by itself: what `Rim` would make of it, without the way through there. Most lines of a solid are that. */
   private piece(x: number, y: number, X: number, Y: number, half: number, ink: number, round: boolean) {
     let u = X - x, v = Y - y; const l = Math.sqrt(u * u + v * v); if (l < 1e-7) return; u *= half / l; v *= half / l; this.room(12, 30);
@@ -205,6 +214,7 @@ export class Ink implements Paper {
     this.n = base + (round ? 12 : 4); this.k = k;
   }
   sides(p: ArrayLike<number>, count: number, colour: string) {
+    if (this.dry) return;
     const ink = tone(colour, this.globalAlpha);
     for (let i = 0; i < count * 8;) {
       this.room(4, 6); const { xy, tones, order, a, b, c, d, e, f } = this, base = this.n; let o = base * 3, k = this.k;
@@ -212,15 +222,17 @@ export class Ink implements Paper {
       order[k++] = base; order[k++] = base + 1; order[k++] = base + 2; order[k++] = base; order[k++] = base + 2; order[k++] = base + 3; this.n = base + 4; this.k = k;
     }
   }
-  fillRect(x: number, y: number, w: number, h: number) { const p = [x, y, x + w, y, x + w, y + h, x, y + h]; this.paint((c) => this.poly(p, 4, c)); }
-  strokeRect(x: number, y: number, w: number, h: number) { const { half, c, round } = this.nib(), { rim } = this; rim.clear(); rim.add([x, y, x + w, y, x + w, y + h, x, y + h], 4, true, round); this.band(rim, half, c); }
+  fillRect(x: number, y: number, w: number, h: number) { if (this.dry) return; const p = [x, y, x + w, y, x + w, y + h, x, y + h]; this.paint((c) => this.poly(p, 4, c)); }
+  strokeRect(x: number, y: number, w: number, h: number) { if (this.dry) return; const { half, c, round } = this.nib(), { rim } = this; rim.clear(); rim.add([x, y, x + w, y, x + w, y + h, x, y + h], 4, true, round); this.band(rim, half, c); }
   /** Everything in one colour. Whatever was there before is gone. */
   wash(colour: string) {
+    if (this.dry) return;
     if (this.clips) { const m = [this.a, this.b, this.c, this.d, this.e, this.f] as const; this.setTransform(1, 0, 0, 1, 0, 0); this.fillStyle = colour; this.fillRect(0, 0, this.width, this.height); this.setTransform(...m); return; }
     this.n = this.k = 0; if (this.lost) return; const n = parseInt(colour.slice(1), 16), { gl } = this; gl.clearColor((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT);
   }
   /** Four corners in one colour, each as solid as it is told. For soft shade, laid out in small tiles. */
   tile(p: ArrayLike<number>, solid: ArrayLike<number>, colour: string) {
+    if (this.dry) return;
     this.room(4, 6); const { xy, tones, order, a, b, c, d, e, f } = this, base = this.n; let o = base * 3, k = this.k;
     for (let i = 0; i < 4; i++) { const x = p[i * 2], y = p[i * 2 + 1]; xy[o] = a * x + c * y + e; xy[o + 1] = b * x + d * y + f; tones[o + 2] = tone(colour, solid[i] * this.globalAlpha); o += 3; }
     order[k++] = base; order[k++] = base + 1; order[k++] = base + 2; order[k++] = base; order[k++] = base + 2; order[k++] = base + 3; this.n += 4; this.k = k;
@@ -229,13 +241,18 @@ export class Ink implements Paper {
   /* ---- Ready made outlines ---- */
   /** Reads an SVG path once. Lines inside a line are holes if `holes` is set. */
   shape(d: string, holes = false, fine = .025): Shape {
-    const runs = flatten(d, fine), rims = new Rim(); let filled: { p: Float32Array; order: Uint16Array }[] | undefined, edge: { data: Float32Array; order: Uint16Array; count: number; corners: number } | undefined;
+    let runs: ReturnType<typeof flatten> | undefined; const read = () => runs ||= flatten(d, fine); let filled: { p: Float32Array; order: Uint16Array }[] | undefined, edge: { data: Float32Array; order: Uint16Array; count: number; corners: number } | undefined;
     return {
       fill: () => {
-        filled ||= (holes ? nested(runs) : runs.map(({ points }) => ({ points, holes: [] as number[][] }))).map((r) => { const p = r.holes.length ? bridge(r.points, r.holes) : r.points, n = p.length / 2, order: number[] = []; if (n > 2) ears(p, n, order); return { p: Float32Array.from(p), order: Uint16Array.from(order) }; });
-        this.paint((c) => { for (const { p, order } of filled!) this.mesh(p, order, c); });
+        if (this.dry && (filled || !this.spare())) return;
+        filled ||= (holes ? nested(read()) : read().map(({ points }) => ({ points, holes: [] as number[][] }))).map((r) => { const p = r.holes.length ? bridge(r.points, r.holes) : r.points, n = p.length / 2, order: number[] = []; if (n > 2) ears(p, n, order); return { p: Float32Array.from(p), order: Uint16Array.from(order) }; });
+        if (!this.dry) this.paint((c) => { for (const { p, order } of filled!) this.mesh(p, order, c); });
       },
-      stroke: () => { if (!edge) { for (const { points, closed } of runs) rims.add(points, points.length / 2, closed, true); edge = { data: rims.data.slice(0, rims.count * 4), order: rims.order.slice(0, rims.corners), count: rims.count, corners: rims.corners }; } const { half, c } = this.nib(); this.band(edge, half, c); }
+      stroke: () => {
+        if (this.dry && (edge || !this.spare())) return;
+        if (!edge) { const rims = new Rim(); for (const { points, closed } of read()) rims.add(points, points.length / 2, closed, true); edge = { data: rims.data.slice(0, rims.count * 4), order: rims.order.slice(0, rims.corners), count: rims.count, corners: rims.corners }; }
+        if (this.dry) return; const { half, c } = this.nib(); this.band(edge, half, c);
+      }
     };
   }
   private mesh(p: Float32Array, list: Uint16Array, c: number) {
@@ -246,7 +263,7 @@ export class Ink implements Paper {
 
   /* ---- Holding back: only what is inside the traced line gets painted ---- */
   clip() {
-    this.finish(); this.flush(); if (this.lost) return; const { gl } = this; gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.ALWAYS, 1, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE); gl.colorMask(false, false, false, false);
+    if (this.dry) return; this.finish(); this.flush(); if (this.lost) return; const { gl } = this; gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.ALWAYS, 1, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE); gl.colorMask(false, false, false, false);
     for (const { points } of this.runs) this.poly(points, points.length / 2, 0xffffffff); this.flush();
     gl.colorMask(true, true, true, true); gl.stencilFunc(gl.EQUAL, 1, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP); this.clips = 1;
   }
@@ -255,7 +272,7 @@ export class Ink implements Paper {
   /* ---- Pictures ---- */
   /** Many pieces of one picture. For each: four corners on the paper (from top left, with the clock) and left, top, right, bottom in the picture. */
   pieces(picture: Picture, list: ArrayLike<number>[]) {
-    this.flush(); if (this.lost || !list.length) return; const { gl } = this, data = new Float32Array(list.length * 30); let o = 0;
+    if (this.dry) return; this.flush(); if (this.lost || !list.length) return; const { gl } = this, data = new Float32Array(list.length * 30); let o = 0;
     gl.activeTexture(gl.TEXTURE0);
     if (!picture.made) {
       this.made.add(picture); picture.made = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, picture.made); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture.source); gl.generateMipmap(gl.TEXTURE_2D);
