@@ -1,29 +1,28 @@
-/* The ruler replaces the browser's own bar. */
+/* The meter replaces the browser's own bar. */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
 ::selection { background: var(--color-vermilion); color: #fffaf0; }
 
-.scroll-rail { position: fixed; z-index: 90; right: 0; top: 50%; height: min(48vh, 414px); width: 46px; margin-top: calc(min(48vh, 414px) / -2); touch-action: none; user-select: none; cursor: pointer; }
-/* Some room to catch it above the first line and below the last. */
-.scroll-rail::before { content: ''; position: absolute; inset: -14px 0; }
+/* The meter along the edge. On a touch screen it lies in the margin beside the writing. */
+.scroll-rail { position: fixed; z-index: 90; right: 0; top: 50%; width: 38px; height: min(66vh, 580px); margin-top: calc(min(66vh, 580px) / -2 + 14px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.scroll-rail.is-held { cursor: grabbing; }
 /* ScrollRail cuts the lines out of this strip. It turns the scene behind it into plain black or white, the opposite of what is there.
    No opacity, filter or blend mode on its parents: the scene would no longer be found behind it. */
-.rail-ruler { position: absolute; right: 12px; top: -4px; bottom: -4px; width: 42px; clip-path: inset(0 0 0 100%); pointer-events: none; -webkit-backdrop-filter: grayscale(1) contrast(12) invert(1); backdrop-filter: grayscale(1) contrast(12) invert(1); }
-.rail-stop { position: absolute; right: 0; width: 100%; height: 22px; margin-top: -11px; }
-.rail-stop span { position: absolute; right: 60px; top: 50%; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #141414; box-shadow: 0 0 0 1px #fffaf02e; color: #fffaf0; font: 600 13px/1.2 var(--font-ui); white-space: nowrap; opacity: 0; transform: translate(14px, -50%); transition: opacity .18s var(--ease-out), transform .32s var(--ease-out), background-color .15s, color .15s; pointer-events: none; }
-.rail-stop.is-current span::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--color-vermilion); }
-.is-out .rail-stop.is-told span { opacity: 1; transform: translate(0, -50%); }
-.scroll-rail.is-dragging { cursor: grabbing; }
-@media (hover: hover) and (pointer: fine) {
- .scroll-rail:is(:hover, .is-dragging) .rail-stop span { opacity: 1; transform: translate(0, -50%); }
- .scroll-rail:not(.is-dragging) .rail-stop:hover span { background: #fffaf0; color: #141414; box-shadow: 0 0 0 1px #141414; }
+.rail-ruler { position: absolute; right: 0; top: 0; bottom: 0; width: 104px; clip-path: inset(0 0 0 100%); pointer-events: none; -webkit-backdrop-filter: grayscale(1) contrast(12) invert(1); backdrop-filter: grayscale(1) contrast(12) invert(1); }
+.rail-meter, .rail-bubble { pointer-events: none; }
+.rail-meter i { position: absolute; right: 10px; width: 11px; height: 0; }
+/* The names lie on the colour of the scene. On its plain ground that cannot be seen, and over a drawing it keeps them readable. */
+.rail-meter span { position: absolute; right: calc(100% + 10px); top: 0; padding: 2px 5px; border-radius: 3px; background: var(--paper); color: var(--ink); font: 500 11px/1.2 var(--font-ui); white-space: nowrap; transform: translateY(-50%); opacity: 0; transition: background-color .3s, color .3s; }
+.rail-mark { position: absolute; top: 0; right: 5px; width: 48px; height: 48px; pointer-events: none; }
+.rail-mark canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rail-bubble { position: absolute; right: 58px; top: 0; padding: 4px 9px; border-radius: 4px; font: 600 13px/1.2 var(--font-ui); white-space: nowrap; transform-origin: 100% 50%; opacity: 0; transition: background-color .18s, color .18s; }
+/* While a thumb is on the meter, the names on it take the place of the list in Work. */
+.work-roller { transition: opacity .25s; }
+.is-scrubbing .work-roller { opacity: .16; }
+@media (hover: none) and (pointer: coarse) {
+ .scroll-rail { width: 24px; height: min(64svh, 580px); margin-top: calc(min(64svh, 580px) / -2 + 22px); }
+ .rail-meter i { right: 3px; }
+ .rail-mark { right: -1px; width: 32px; height: 32px; }
+ .rail-meter span { font-size: 12px; }
+ .rail-bubble { right: 38px; font-size: 15px; padding: 6px 11px; }
 }
-/* Narrow windows have their writing close to the edge. */
-@media (max-width: 899px) { .rail-ruler { right: 0; width: 22px; } .rail-stop span { right: 44px; } }
-/* On touch screens it is only a sign of where you are, and leaves again after scrolling. */
-@media (hover: none), (pointer: coarse) {
- .scroll-rail { pointer-events: none; height: 34vh; margin-top: -17vh; }
- .rail-ruler { right: 0; width: 22px; }
- .rail-stop span { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .rail-stop span { transition-duration: .01s; } }

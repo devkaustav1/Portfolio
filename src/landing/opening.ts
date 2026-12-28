@@ -12,7 +12,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const caught = (v: number) => { const u = clamp(v) - 1; return 1 + 2.1 * u ** 3 + 1.1 * u ** 2; };
 const NOTES = [0, 2, 4, 5, 7, 9];
 /** Seconds after the landing is let in until he falls into it, how long that takes, and how long he takes to come back up out of the dark. */
-const COMES = .34, FALLS = .95, RISES = 1.15;
+export const COMES = .34; const FALLS = .95, RISES = 1.15;
 
 /** The landing and the first fall, one after the other on one canvas in `host`. `cue` is a real button that lies on the arrow. */
 export function createOpening(host: HTMLElement, cue: HTMLElement, topbar: HTMLElement) {
@@ -22,7 +22,7 @@ export function createOpening(host: HTMLElement, cue: HTMLElement, topbar: HTMLE
     wave: () => { play('drop', { gain: .8, gap: 90 }); chord('bar', 2, 3, { gain: .34, wait: .05, step: .06 }); }
   });
   const fall = createFall(stage), fallSound = createFallSound(FIRST_FALL), { inkDistanceVh: ink } = SCROLL_CONFIG, end = SHEET.full + .04;
-  let place = -1, clock = 0, t = 0, born = 99, rewind = 0, waiting = false, paused = false, faded = '', shown = true, landed = true, size = '';
+  let place = -1, clock = 0, t = 0, born = 99, rewind = 0, waiting = false, paused = false, faded = '', shown = true, landed = true, ready = false, fresh = false, size = '';
 
   /** Over the landing: not on a button, not behind the menu, and not once he is falling. */
   const free = (event: PointerEvent | MouseEvent) => !paused && !waiting && place >= 0 && place < ink * .06 && !(event.target as Element | null)?.closest?.('a, button, .global-menu, .page-transition');
@@ -30,9 +30,9 @@ export function createOpening(host: HTMLElement, cue: HTMLElement, topbar: HTMLE
   const click = (event: MouseEvent) => { if (event.detail && free(event)) sheet.hit(event.clientX, event.clientY); };
   const away = () => sheet.leave(), menu = (event: Event) => { paused = (event as CustomEvent<boolean>).detail; };
   const down = () => sheet.press(true), up = () => sheet.press(false);
-  /** The loader hands over: it hides the landing, lets it in, or lets go of it out of the dark. */
+  /** The loader hands over: it hides the landing, lets it in (`land` where its sheet can be seen already), or lets go of it out of the dark. */
   const step = (event: Event) => {
-    const what = (event as CustomEvent<'set' | 'play' | 'flood'>).detail; if (still) return;
+    const what = (event as CustomEvent<'set' | 'play' | 'land' | 'flood'>).detail; if (still) return; ready = what === 'land';
     waiting = what === 'set'; rewind = what === 'flood' ? 1 : 0; born = what === 'flood' ? 99 : 0; landed = what === 'flood'; place = 0; document.documentElement.classList.toggle('is-landing', waiting);
   };
 
@@ -51,15 +51,16 @@ export function createOpening(host: HTMLElement, cue: HTMLElement, topbar: HTMLE
 
     // The picture follows the scroll closely, and exactly where the page of the next section is laid on it. After a jump it is simply there.
     const near = clamp((at - end + .4) / .25), jumped = place < 0 || Math.abs(at - place) > .7;
-    place = jumped ? at : place + (at - place) * (1 - Math.exp(-dt * (14 + near * 90)));
+    place = jumped ? at : place + (at - place) * (1 - Math.exp(-dt * (26 + near * 90)));
     t += dt; clock += dt * 24; if (!waiting) born += dt; if (rewind) rewind = Math.max(0, rewind - dt / RISES);
     const p = place / ink, frame = filmFrame(place - ink);
-    if (waiting) warmUp(stage, sheet.rehearse);
+    // Behind the loader nobody sees it, so after the warm-up nothing is drawn there and the loader has the computer to itself.
+    if (waiting) { if (fresh) { fresh = false; stage.draw(() => sheet.rehearse(0), 0); } else warmUp(stage, sheet.rehearse); bar(1); fallSound(-1); return; }
     stage.draw(() => {
       if (p >= 1) { fall.draw(frame, clock, t, dt, sheet.camera()); return; }
       // Out of the dark again: he drops into the middle of it, and the way down runs backwards.
       const back = rewind ? 1 - (1 - rewind) ** 2 * (3 - 2 * (1 - rewind)) : 0, above = rewind ? 1 - caught((1 - rewind) * RISES / .5) : 1 - caught((born - COMES) / FALLS);
-      sheet.draw({ t, dt, p: Math.max(p, back), born: waiting ? 0 : born, clock, above: waiting ? 1 : above });
+      sheet.draw({ t, dt, p: Math.max(p, back), born: waiting ? 0 : born, clock, above: waiting ? 1 : above, ready });
     }, dt);
     if (!landed && born > COMES) { landed = true; play('plunge', { pan: 0, gain: .7 }); play('flutter', { pan: 0, gain: .7, wait: .5 }); chord('bar', 0, 5, { gain: .4, wait: .62, step: .07 }); }
     fallSound(p > 1 ? frame : -1);
@@ -71,7 +72,7 @@ export function createOpening(host: HTMLElement, cue: HTMLElement, topbar: HTMLE
   addEventListener('landing', step); addEventListener('portfolio-menu', menu); addEventListener('pointermove', pointer, { passive: true }); addEventListener('click', click); addEventListener('blur', away); document.documentElement.addEventListener('pointerleave', away);
   cue.addEventListener('pointerenter', down); cue.addEventListener('pointerleave', up); cue.addEventListener('focus', down); cue.addEventListener('blur', up);
   // The numbers in the sheet are set in the site's own typeface as soon as that is there.
-  let alive = true; void document.fonts.load("500 15px 'Space Grotesk'").then(() => { if (!alive) return; sheet.write(); if (still) picture(); }, () => {});
+  let alive = true; void document.fonts.load("500 15px 'Space Grotesk'").then(() => { if (!alive) return; sheet.write(); fresh = true; if (still) picture(); }, () => {});
   if (!still) gsap.ticker.add(tick);
   return () => {
     alive = false; end0?.(); gsap.ticker.remove(tick); fallSound(-1); stage.rest(host); document.documentElement.classList.remove('is-landing');

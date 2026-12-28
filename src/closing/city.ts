@@ -112,7 +112,7 @@ export function createCity(stage: Projector, still: boolean, hear: Audience) {
     const { W, H } = stage, tall = W < 600 || top > W * .72; L.W = W; L.H = H; L.top = top; L.screen = screen; L.tall = tall; L.dist = tall ? 820 : 900;
     L.pitch = tall ? 82 : 92; L.lw = L.pitch * .87; L.lh = tall ? 96 : 130; L.low = tall ? 172 : 172; L.first = tall ? 288 : L.low;
     // As large as the width allows, and low enough to leave the buttons at the top free.
-    L.u = Math.min(W / (tall ? 470 : 1230), (top - (tall && W > 599 ? 136 : tall ? 106 : screen <= 520 ? 92 : 98 + Math.max(0, 330 - top) * .6)) / (tall ? 404 : 352)); L.f = L.u * L.dist;
+    L.u = Math.min(W / (tall ? 446 : 1230), (top - (tall && W > 599 ? 136 : tall ? 106 : screen <= 520 ? 92 : 98 + Math.max(0, 330 - top) * .6)) / (tall ? 404 : 352)); L.f = L.u * L.dist;
     // The ground reaches as far in front of his feet as the panel with his tricks is high.
     L.edge = Math.max(142, FRONT * L.dist / (Math.sin(L.tip) * L.f + Math.cos(L.tip) * FRONT)); L.line = clamp(L.u * 1.5, 1, 2.6);
     L.cy = top - Math.sin(L.tip) * L.edge * L.f / (L.dist - Math.cos(L.tip) * L.edge) - 2;

@@ -8,6 +8,8 @@ import { Closing } from './Closing';
 import { drawServiceDemo } from '../services/serviceArt.js';
 import { createHands } from '../services/hands';
 import { effects } from '../core/effects';
+import { SECOND_FALL, places } from '../core/stops';
+import { sectionTop } from '../core/smoothScroll';
 gsap.registerPlugin(ScrollTrigger);
 
 /** Length of the opening scene, in timeline seconds. */
@@ -197,7 +199,12 @@ export function WhatICanOffer() {
           .fromTo(fall.current, { frame: FIRST }, { frame: TOUCHDOWN, duration: length * PART2_FALL / PART2_STAGES, ease: 'none', immediateRender: false }, at)
           .addLabel('contact', at + length);
       }
-      return () => { active.current = false; fall.current.frame = FIRST; };
+      // Where its scenes stand complete: the words on the board, which is where the menu lands too, and each service once both have had their say.
+      const st = timeline.scrollTrigger!, when = (time: number) => st.start + (st.end - st.start) * time / timeline.duration();
+      places.services = () => [sectionTop('services'), ...stages.map((_, i) => when(INTRO + i * 2.2 + [1.5, 1.8, 1.8, 2.3][i]))];
+      places.fall = () => still ? [] : SECOND_FALL.map((frame) => { const from = timeline.labels.part2, all = timeline.duration() - from; return when(from + all * PART2_FALL / PART2_STAGES * (frame - FIRST) / (TOUCHDOWN - FIRST)); });
+      places.contact = () => sectionTop('contact');
+      return () => { active.current = false; fall.current.frame = FIRST; places.services = places.fall = () => []; };
     }, el);
     return () => mm.revert();
   }, [still]);

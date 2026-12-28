@@ -11,8 +11,9 @@ export const warmed = new Promise<void>((resolve) => { ready = resolve; });
  * one picture after another is drawn and painted over before anybody sees it.
  */
 export function warmUp(stage: Projector, landing: (p: number) => void) {
+  if (!PICTURES.length) return;
   const p = DIVE.shift(); if (p !== undefined) { stage.draw(() => landing(p), 0); return; }
-  const frame = PICTURES.shift(); if (frame === undefined) return;
+  const frame = PICTURES.shift()!;
   stage.draw(() => { const { film, view } = stage.film, s = stage.W * stage.K / 1280; view([s, 0, 0, s, 0, 0]); film.at(frame); film.behind(); film.props(); film.figure(); film.front(); }, 0);
   if (!PICTURES.length) ready();
 }

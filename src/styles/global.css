@@ -76,6 +76,9 @@ a:focus-visible {
   width: 100%;
 }
 
+/* The projects lie further apart for a thumb (TOUCH_DISTANCE in work/scrollRanges.js). */
+@media (hover: none) and (pointer: coarse) { .hero-scroll-track { height: 1726lvh; } }
+
 .hero-stage {
   position: sticky;
   top: 0;

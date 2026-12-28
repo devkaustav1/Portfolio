@@ -549,14 +549,6 @@
    [
     "Website",
     "./projects/nao/index.html"
-   ],
-   [
-    "Track a box",
-    "./projects/nao/track.html"
-   ],
-   [
-    "Get a quote",
-    "./projects/nao/quote.html"
    ]
   ],
   "size": {

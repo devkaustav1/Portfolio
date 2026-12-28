@@ -3,17 +3,13 @@ import { STAND, TALL, createJumper, standing, type Pose } from './jumper';
 import { GAZE, LABEL, ROOF, pointer, specs } from './openers';
 import type { SectionId } from './smoothScroll';
 import { play, type Sound } from './effects';
-import { voice } from './voice';
 
 /**
- * What happens to the character while the page loads. On the first visit he stands on the number and
- * dives off it, out of the bottom of the screen and into the landing from the top. Between sections he has an accident with whatever covers the page:
+ * What happens to the character while the page loads: between sections he has an accident with whatever covers the page.
  * `enter` gets him into it, and it goes on by itself until `exit` ends it.
  */
 
 const CROUCH: Partial<Pose> = { lean: 40, head: -16, thigh: 74, knee: 90, backThigh: 60, backKnee: 84, arm: -72, elbow: 8, watchArm: -84, watchElbow: 6 };
-const REACH: Partial<Pose> = { lean: 2, head: -14, thigh: 44, knee: 66, backThigh: -24, backKnee: 14, arm: 164, elbow: 6, watchArm: -166, watchElbow: -4 };
-const PIKE: Partial<Pose> = { lean: 40, head: 22, thigh: 84, knee: 50, backThigh: 78, backKnee: 46, arm: 62, elbow: 40, watchArm: 40, watchElbow: 50 };
 const DIVE: Partial<Pose> = { lean: 0, head: 4, thigh: 4, knee: 6, backThigh: -6, backKnee: 10, arm: 170, elbow: 4, watchArm: -172, watchElbow: -4 };
 const STAR: Partial<Pose> = { lean: -4, head: -12, thigh: 40, knee: 8, backThigh: -40, backKnee: 6, arm: 124, elbow: 6, watchArm: -126, watchElbow: -6 };
 
@@ -25,17 +21,14 @@ const MIDDLE = 70;
 /** What is heard of it, at its place in a timeline. */
 const hear = (name: Sound, how: Parameters<typeof play>[1] = {}) => () => play(name, { always: true, pan: 0, gap: 0, ...how });
 
-export interface Perch { x: number; y: number; turn: number }
-
-/** `perch` says where his feet are: on top of the first digit, turning with the number. */
-export function createLeaper(perch: () => Perch) {
+export function createLeaper() {
   let paint: Awaited<ReturnType<typeof createJumper>> | null = null;
   const pose: Pose = { ...STAND };
   const start = { /** On screen at all. */ on: false, /** In the air, measured from where he left. */ free: false, x: 0, y: 0, turn: 0, size: 1, /** Above the number, in pixels. */ above: 0,
     /** In an accident: x and y are then the middle of him on the screen, or his soles when `soles` is set. */ act: false, soles: false, sx: 1, sy: 1,
     /** Degrees a second, for as long as it lasts. */ spin: 0, /** Running, and waving everything about, from 0 to 1. */ run: 0, flail: 0, /** On something that moves, and moving with it: across, down, and how much of him is seen there. */ ride: null as null | (() => [number, number, number]), /** Selected, with a frame round him and the pointer on its corner. */ frame: 0 };
-  const s = { ...start }, from = { x: 0, y: 0, turn: 0 };
-  let time = 0, foot = 0, waiting: gsap.core.Timeline | null = null;
+  const s = { ...start };
+  let time = 0, foot = 0;
   const height = () => Math.min(innerHeight * 0.3, innerWidth * 0.42);
   const to = (target: Partial<Pose>, duration: number, ease = 'power2.inOut') => ({ ...target, duration, ease, overwrite: 'auto' as const });
 
@@ -70,44 +63,7 @@ export function createLeaper(perch: () => Perch) {
     load: () => loading ??= createJumper().then((made) => { paint = made; }, () => { loading = null; }),
     /** False when his picture is late: the loader then does without him. */
     get here() { return s.on; },
-    begin() { waiting?.kill(); waiting = null; gsap.killTweensOf([s, pose]); Object.assign(s, start); Object.assign(pose, STAND); },
-
-    /** Drops onto the number from above. */
-    land() {
-      if (!paint) return null;
-      s.on = true; s.above = innerHeight * 0.75; Object.assign(pose, STAR);
-      return gsap.timeline()
-        .to(s, { above: 0, duration: 0.36, ease: 'power2.in' }, 0)
-        .to(pose, to({ ...STAND, thigh: 20, knee: 16 }, 0.26), 0.1)
-        .to(pose, to(CROUCH, 0.09, 'power2.out'), 0.36).add(hear('lands'), 0.35)
-        .to(pose, to(STAND, 0.3, 'back.out(1.8)'), 0.46)
-        .add(() => he.wait(), 0.77);
-    },
-    /** Looks down at the number, checks his watch, taps his foot. For as long as it takes. */
-    wait() {
-      if (!s.on || waiting || s.free) return;
-      waiting = gsap.timeline({ repeat: -1 })
-        .to(pose, { lean: 13, head: 16, arm: -26, watchArm: -30, duration: 0.26, ease: 'power2.out' }, 0)
-        .to(pose, { ...STAND, head: 6, face: -1, watchArm: -66, watchElbow: -88, duration: 0.3, ease: 'power2.inOut' }, 0.8);
-      for (let i = 0; i < 4; i++) waiting.add(hear('taps'), 1.31 + i * 0.24).to(pose, { thigh: STAND.thigh + 9, knee: STAND.knee - 5, duration: 0.1, ease: 'power1.out' }, 1.12 + i * 0.24).to(pose, { thigh: STAND.thigh, knee: STAND.knee, duration: 0.1, ease: 'power1.in' }, 1.22 + i * 0.24);
-      waiting.to(pose, { ...STAND, duration: 0.3, ease: 'power2.inOut' }, 2.2).to({}, { duration: 0.2 });
-    },
-    /** Dives, `off` seconds into the timeline. */
-    leap(off: number) {
-      waiting?.kill(); waiting = null;
-      gsap.killTweensOf(pose);
-      const h = height();
-      return gsap.timeline()
-        .to(pose, to({ ...CROUCH, face: 1 }, 0.2), off - 0.24).to(pose, to(REACH, 0.14, 'power3.out'), off - 0.04)
-        .add(() => { s.free = true; voice.leap(0.8); }, off).add(hear('scatter', { gain: 0.6 }), off + 0.02).add(hear('tumble', { v: 1, gain: 0.7 }), off + 0.3)
-        .to(s, { x: () => innerWidth / 2 - from.x, duration: 0.74, ease: 'sine.inOut' }, off)
-        .to(s, { y: -h * 0.34, duration: 0.3, ease: 'power2.out' }, off)
-        .to(s, { y: () => innerHeight + h * 0.8 - from.y, duration: 0.46, ease: 'power2.in' }, off + 0.3)
-        .to(s, { turn: 180, duration: 0.56, ease: 'sine.inOut' }, off + 0.08)
-        .to(s, { size: 0.86, duration: 0.46, ease: 'sine.in' }, off + 0.3)
-        .to(pose, to(PIKE, 0.2), off + 0.14)
-        .to(pose, to(DIVE, 0.24), off + 0.38);
-    },
+    begin() { gsap.killTweensOf([s, pose]); Object.assign(s, start); Object.assign(pose, STAND); },
 
     /** Into the accident, while the page is being covered. */
     enter(id: SectionId) {
@@ -183,22 +139,7 @@ export function createLeaper(perch: () => Perch) {
     },
 
     draw(c: CanvasRenderingContext2D, _width: number, _height: number, dt: number) {
-      if (!paint || !s.on) return;
-      time += dt;
-      if (s.act) { accident(c, dt); return; }
-      const k = height() * s.size / TALL;
-      c.save();
-      if (!s.free) {
-        const at = perch(), feet = standing(pose) * k, turn = at.turn * 0.5;
-        from.x = at.x + feet * Math.sin(turn); from.y = at.y - s.above - feet * Math.cos(turn); from.turn = turn;
-        c.translate(from.x, from.y); c.rotate(turn);
-      } else {
-        c.translate(from.x + s.x, from.y + s.y - 70 * k); c.rotate(from.turn + s.turn * Math.PI / 180); c.translate(0, 70 * k);
-      }
-      // He looks to the right, over the digits he is waiting for.
-      c.scale(-k, k);
-      paint(c, pose);
-      c.restore();
+      if (paint && s.on && s.act) { time += dt; accident(c, dt); }
     }
   };
   return he;

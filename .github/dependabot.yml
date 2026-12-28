@@ -1,0 +1,9 @@
+# GitHub looks once a month whether a package this site is built with has a newer version. Warnings about unsafe ones come at once,
+# where Dependabot alerts are switched on (Settings, Advanced Security).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      packages: { patterns: ['*'] }

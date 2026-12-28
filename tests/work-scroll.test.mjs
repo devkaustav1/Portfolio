@@ -1,8 +1,8 @@
-﻿import test from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { bundle } from './bundle.mjs';
-import { PROJECT_COUNT, PROJECT_DISTANCE, WORK_RANGE, projectScrollProgress, workScrollState, workStripAt } from '../src/work/scrollRanges.js';
+import { PROJECT_COUNT, PROJECT_DISTANCE, TOUCH_DISTANCE, WORK_RANGE, workRange, projectScrollProgress, workScrollState, workStripAt } from '../src/work/scrollRanges.js';
 
 const { SECTION_AT } = await bundle(`export { SECTION_AT } from './src/config/motion';`);
 
@@ -14,6 +14,7 @@ test('all projects receive their own scroll range in both directions', () => {
 
 test('the last project stays until the section ends, and the track in global.css fits', () => {
   assert.ok(Math.abs((SECTION_AT.work + WORK_RANGE) * 160 + 200 - Number(/hero-scroll-track \{[^}]*?height: (\d+)lvh/.exec(readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8'))[1])) < 0.5);
+  assert.ok(Math.abs((SECTION_AT.work + workRange(TOUCH_DISTANCE)) * 160 + 200 - Number(/coarse\) \{ \.hero-scroll-track \{ height: (\d+)lvh/.exec(readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8'))[1])) < 0.5);
   assert.equal(workScrollState(1).project, PROJECT_COUNT - 1);
 });
 

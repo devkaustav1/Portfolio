@@ -1,23 +1,27 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { createLeaper } from '../core/leap';
-import { effects, loadSounds } from '../core/effects';
+import { effects, loadSounds, play } from '../core/effects';
 import { soundManager } from '../core/SoundManager';
-import { loadVoice } from '../core/voice';
+import { loadVoice, voice } from '../core/voice';
 import { NUMBER, PACE, createStage } from '../core/openers';
 import { loadSection, openPage, saving, warmSections } from '../core/preload';
+import { tiles } from '../landing/sheet';
+import { COMES } from '../landing/opening';
 import { warmed } from '../landing/warm';
 import { firstSection, jumpTo, toFirst, type SectionId } from '../core/smoothScroll';
 import '../styles/loader.css';
 
-declare global { interface Window { /** The number that comes with index.html: takes it away, and says how far it was, from 0 to 1. */ counted?: (() => number) | null } }
+declare global { interface Window { /** The number that comes with index.html: stops it, and says how far it was, from 0 to 1. */ counted?: (() => number) | null } }
 
 const NAMES: Record<SectionId, string> = { top: 'home', about: 'about', skills: 'skills', work: 'work', services: 'services', contact: 'contact' };
-/** Shortest time for the count, in seconds: with him on it, without him, and over a section that is late. */
-const COUNT = { dive: 1.15, plain: 0.5, late: 0.4 };
+/** Shortest time for the count, in seconds: before the landing, before another section, and over a section that is late. */
+const COUNT = { train: 1.6, plain: 0.5, late: 0.4 };
 const SCROLL_KEYS = new Set(['Tab', ' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape', 'Enter']);
-/** How long he waits on the number for somebody to push him, in milliseconds. */
-const PATIENCE = 7000;
+/** How long the train goes on for somebody to press something, in milliseconds. */
+const PATIENCE = 6000;
+/** Seconds from the end of the count until the landing is let in, and how long a toy is in the air. */
+const LETS_IN = .34, FLIGHT = .72;
 
 let travel: ((id: SectionId, whenCovered?: () => void) => void) | null = null;
 
@@ -27,8 +31,8 @@ export function goToSection(id: SectionId, whenCovered?: () => void) {
   else { whenCovered?.(); jumpTo(id); }
 }
 
-/** The landing waits behind the loader: `set` clears it, `play` lets it in, `flood` lets it come up out of the dark. See landing/opening.ts. */
-const landing = (step: 'set' | 'play' | 'flood') => window.dispatchEvent(new CustomEvent('landing', { detail: step }));
+/** The landing waits behind the loader: `set` clears it, `play` lets it in, `land` too, where its sheet can be seen already, `flood` lets it come up out of the dark. See landing/opening.ts. */
+const landing = (step: 'set' | 'play' | 'land' | 'flood') => window.dispatchEvent(new CustomEvent('landing', { detail: step }));
 
 const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 /** Settles once the browser keeps up again: a page that is still being set up would freeze whatever moves. */
@@ -51,23 +55,15 @@ export function PageTransition() {
   useEffect(() => {
     const el = root.current!, page = document.documentElement;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const number = el.querySelector<HTMLElement>('.loader-number')!, strips = Array.from(number.querySelectorAll<HTMLElement>('i'));
-    const digits = strips.map((strip) => strip.parentElement!);
-    const slots = digits.map((digit) => digit.parentElement!);
+    const number = el.querySelector<HTMLElement>('.loader-number')!, cell = document.getElementById('count');
+    let strips: HTMLElement[] = [], digits: HTMLElement[] = [], slots: HTMLElement[] = [];
+    /** Which number rolls: the one in here, or on the first visit the one that lies in a cell of the sheet. */
+    const roll = (box: HTMLElement) => { strips = Array.from(box.querySelectorAll('i')); digits = strips.map((strip) => strip.parentElement!); slots = digits.map((digit) => digit.parentElement!); };
+    roll(number);
     const stage = createStage(el.querySelector('canvas')!);
-    const tip = { turn: 0 };
-    // His feet are on the first digit. Where its upper edge is depends on the typeface.
-    let edge = 0;
-    const measure = () => {
-      const c = document.createElement('canvas').getContext('2d')!;
-      c.font = '100px Count';
-      const m = c.measureText('0'), up = m.fontBoundingBoxAscent, line = up + m.fontBoundingBoxDescent;
-      edge = ((102 - line) / 2 + up - m.actualBoundingBoxAscent) / 100;
-    };
-    const he = createLeaper(() => {
-      const em = parseFloat(getComputedStyle(number).fontSize), x = -0.5 * em, y = (edge - 0.51) * em, cos = Math.cos(tip.turn), sin = Math.sin(tip.turn);
-      return { x: number.offsetWidth / 2 + x * cos - y * sin, y: number.offsetTop + number.offsetHeight / 2 + x * sin + y * cos, turn: tip.turn };
-    });
+    // The sheet and the train that come with index.html.
+    const floor = document.getElementById('floor'), train = document.getElementById('train');
+    const he = createLeaper();
     stage.over = he.draw;
     let busy = false, alive = true, stopCount = () => {}, push: ((event?: Event) => void) | null = null;
     const ctx = gsap.context(() => {});
@@ -85,12 +81,12 @@ export function PageTransition() {
     const show = (value: number) => {
       const tick = Math.floor(value * 24); if (tick !== heard) { heard = tick; if (tick) effects.count(value); }
       const units = reduce ? Math.round(value * 100) : value * 100;
-      const roll = (n: number, digit: number) => { const whole = Math.floor(n / digit), rest = digit === 1 ? n % 1 : Math.max(0, (n % digit) - digit + 1); return whole % 10 + rest; };
-      strips.forEach((strip, i) => { strip.style.transform = `translateY(${-roll(units, 10 ** (2 - i)) / 11 * 100}%)`; });
+      const turn = (n: number, digit: number) => { const whole = Math.floor(n / digit), rest = digit === 1 ? n % 1 : Math.max(0, (n % digit) - digit + 1); return whole % 10 + rest; };
+      strips.forEach((strip, i) => { strip.style.transform = `translateY(${-turn(units, 10 ** (2 - i)) / 11 * 100}%)`; });
     };
     const begin = (id: SectionId) => {
       busy = true; page.classList.add('is-loading');
-      he.begin(); stage.begin(id); tip.turn = 0; show(0);
+      he.begin(); stage.begin(id); roll(number); show(0);
       number.classList.remove('is-late'); number.removeAttribute('style');
       gsap.set(slots, { clearProps: 'transform' }); gsap.set(digits, { yPercent: 105 });
       gsap.set(el, { visibility: 'visible', opacity: 1 });
@@ -121,13 +117,37 @@ export function PageTransition() {
       if (alive) close();
     };
     const rollOut = () => gsap.to(digits, { yPercent: -105, duration: 0.32, stagger: 0.03, ease: 'power2.in' });
+    /**
+     * The train breaks up: one toy after the other jumps off, wherever it is just then, and drops onto the tile where a letter of his name
+     * comes up as it lands; the last one onto the arrow. Who is furthest to the left lands furthest to the left; the face in front takes the arrow.
+     */
+    const scatter = () => {
+      const timeline = gsap.timeline(); if (!floor || !train) return timeline;
+      const place = document.querySelector('.landing')!, all = tiles(place.clientWidth, place.clientHeight), spots = [...all.slice(0, -1).sort((a, b) => a.x - b.x), all[all.length - 1]], toys = Array.from(train.children) as HTMLElement[], size = toys[0].clientWidth, middle = (toy: HTMLElement) => { const box = toy.getBoundingClientRect(); return [box.left + box.width / 2, box.top + box.height / 2]; };
+      const order = [...toys.slice(0, -1).map((toy) => ({ toy, x: middle(toy)[0] })).sort((a, b) => a.x - b.x), { toy: toys[toys.length - 1] }];
+      order.forEach(({ toy }, i) => {
+        const spot = spots[i], air = i < order.length - 1 ? FLIGHT : FLIGHT * 1.7, lands = LETS_IN + spot.late + .03, off = lands - air, to = spot.wide * 1.02 / size;
+        timeline.add(() => {
+          const [x, y] = middle(toy), { a, b } = new DOMMatrix(getComputedStyle(toy).transform); toy.dataset.off = 'true'; toy.getAnimations().forEach((run) => run.cancel()); toy.style.zIndex = `${i + 1}`;
+          const from = { x: x - size / 2, y: y - size / 2, rotation: Math.atan2(b, a) * 180 / Math.PI, scale: 1 }, peak = Math.min(from.y, spot.y - size) - size * .5;
+          gsap.set(toy, from); play('scatter', { pan: x / innerWidth * 1.4 - .7, gain: .3, gap: 30 });
+          ctx.add(() => {
+            gsap.timeline().to(toy, { x: spot.x - size / 2, duration: air, ease: 'sine.inOut' }, 0).to(toy, { rotation: (i % 2 ? 1 : -1) * 14, duration: air, ease: 'sine.inOut' }, 0).to(toy, { scale: to, duration: air, ease: 'power1.in' }, 0)
+              .to(toy, { y: peak, duration: air * .42, ease: 'power2.out' }, 0).to(toy, { y: spot.y - size / 2 - spot.wide * .36, duration: air * .58, ease: 'power2.in' }, air * .42)
+              .to(toy, { scaleY: 0, scaleX: to * 1.25, y: spot.y - size / 2, duration: .09, ease: 'power1.in' }, air).add(() => { toy.remove(); play('place', { pan: spot.x / innerWidth * 1.4 - .7, gain: .8, gap: 30 }); });
+          });
+        }, Math.max(0, off));
+      });
+      return timeline.add(() => landing('land'), LETS_IN)
+        // The landing has drawn the same sheet by now. Only its words sit a hair differently, so one melts into the other.
+        .to(floor, { opacity: 0, duration: .3, ease: 'none' }, LETS_IN + .1).add(() => { floor.remove(); }, LETS_IN + .4).add(() => { voice.leap(.8); }, LETS_IN + COMES).to({}, { duration: .3 }, LETS_IN + Math.max(...spots.map(({ late }) => late))).add(() => { train.remove(); });
+    };
     /** Counts with the loading, never faster than `seconds`, and never stuck at the end. */
     const count = async (loaded: () => number, seconds: number, ready?: () => Promise<unknown>) => {
       await ready?.();
       if (!alive) return;
-      measure();
       // On the first visit it goes on from the number that came with the page. Otherwise it rolls in.
-      const from = window.counted?.() ?? 0;
+      const given = cell && window.counted?.(), from = given || 0; if (cell && given != null) roll(cell);
       show(from);
       if (from || reduce) gsap.set(digits, { yPercent: 0 }); else ctx.add(() => { gsap.to(digits, { yPercent: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' }); });
       await new Promise<void>((resolve) => {
@@ -154,8 +174,8 @@ export function PageTransition() {
       if (!reduce) await run(rollOut); else gsap.set(digits, { yPercent: 105 });
     };
     /**
-     * Most browsers keep a page silent until somebody touches it. His fall should be heard, so he waits on the
-     * finished number for a push: a click, a tap or a key switches the sound on. Whoever scrolls, or just watches, sees him go anyway.
+     * Most browsers keep a page silent until somebody touches it. His fall should be heard, so the train goes on until
+     * somebody clicks, taps or presses a key, which switches the sound on. Whoever scrolls, or just watches, gets in anyway.
      */
     const pushed = () => new Promise<void>((resolve) => {
       const others = ['pointerup', 'keydown'] as const, line = hint.current!;
@@ -170,23 +190,10 @@ export function PageTransition() {
       others.forEach((name) => window.addEventListener(name, go, true)); el.addEventListener('wheel', go, { passive: true });
       line.classList.remove('is-pushed'); el.classList.add('is-waiting'); status.current!.textContent = 'Press any key to enter with sound';
     });
-    /** The number tips over and falls to pieces, and he dives off it into the landing. */
-    const dive = async () => {
-      page.classList.remove('is-loading');
-      await run(() => {
-        const off = 0.32, timeline = gsap.timeline();
-        if (he.here) {
-          timeline.to(tip, { turn: 0.11, duration: off, ease: 'back.out(2)', onUpdate: () => { number.style.transform = `rotate(${tip.turn}rad)`; } }, 0)
-            .add(he.leap(off), 0)
-            .to(slots, { y: () => innerHeight, duration: 0.42, stagger: 0.04, ease: 'power2.in' }, off - 0.02)
-            .to(slots, { rotation: (i) => [-32, 20, 44][i], duration: 0.42, stagger: 0.04, ease: 'power1.in' }, off - 0.02);
-        } else timeline.add(rollOut(), 0);
-        return timeline.add(() => landing('play'), he.here ? off + 0.36 : 0.2);
-      });
-      if (alive) close();
-    };
+    /** The number rolls away, the train becomes his name, and he falls into the landing. */
+    const dive = async () => { page.classList.remove('is-loading'); await run(() => gsap.timeline().add(rollOut(), 0).to(cell, { opacity: 0, duration: .28, ease: 'none' }, .3).add(() => { cell?.remove(); }, .6).add(scatter(), 0)); if (alive) close(); };
 
-    /** He is in every loader, so it waits a moment for him if he is not there yet. */
+    /** He is in every loader between sections, so it waits a moment for him if he is not there yet. */
     const hisPicture = (limit: number) => reduce ? null : Promise.race([he.load(), new Promise<void>((resolve) => setTimeout(resolve, limit))]);
 
     travel = async (id, whenCovered) => {
@@ -218,34 +225,30 @@ export function PageTransition() {
       begin(id);
       const heard = soundManager.begin();
       if (!home) openPage();
-      const loaded = loadSection(id, { first: true, limit: 6000 }), cut = reduce ? null : he.load();
+      const loaded = loadSection(id, { first: true, limit: 6000 });
       if (home && !reduce) landing('set');
-      const arrive = async () => { await cut; if (alive && !leaving) await run(() => he.land() ?? gsap.timeline()); };
-      let leaving = false;
-      let arrived: Promise<void> | null = null;
       // Everything heavy comes first, his picture included, so that the number never stops once it is there.
-      await count(loaded, fresh ? COUNT.dive : COUNT.plain, async () => {
-        await hisPicture(2500);
+      await count(loaded, fresh ? COUNT.train : COUNT.plain, async () => {
+        if (!home) await hisPicture(2500);
         // The sounds come after everything that can be seen, and the music not before somebody can hear it.
         if (soundManager.wanted() && !saving()) { loadVoice(); void loadSounds(); }
-        if (fresh) await Promise.race([warmed, new Promise((resolve) => setTimeout(resolve, 1500))]); await calm(1500);
-        if (fresh) arrived = arrive();
+        if (fresh) await Promise.race([warmed, new Promise((resolve) => setTimeout(resolve, 1500))]); 
+        // The page finds its place now, while the train still runs by itself: measuring all of it takes a moment.
+        if (home) toFirst(); await calm(1500);
       });
-      if (he.here) await arrived;
-      if (alive && fresh && he.here && !await heard && soundManager.wanted() && !soundManager.isEnabled()) await pushed();
+      if (alive && fresh && !await heard && soundManager.wanted() && !soundManager.isEnabled()) await pushed();
       if (!home) await hisPicture(1200);
-      leaving = true;
       // The page goes to its place, unseen, and draws itself there.
-      toFirst(); if (home && !reduce) landing('set');
+      if (home && !reduce) landing('set'); else toFirst();
       await frame(); await frame();
       if (!alive) return;
       if (home && !reduce) { el.classList.remove('is-first'); await dive(); }
       else {
         if (!reduce) { ctx.add(() => { rollOut(); }); await enter(id); }
-        el.classList.remove('is-first');
+        el.classList.remove('is-first'); floor?.remove(); cell?.remove(); train?.remove();
         await leave(id);
       }
-      openPage(); warmSections(); if (!reduce) void he.load();
+      openPage(); warmSections(); if (!reduce) window.setTimeout(() => { if (alive) void he.load(); }, 3000);
     };
     void first();
 
@@ -259,7 +262,7 @@ export function PageTransition() {
     <div className="page-transition is-first" ref={root} aria-hidden="true" style={{ visibility: 'visible' }}>
       <div className="loader-number" style={{ visibility: 'hidden' }}>{[0, 1, 2].map((slot) => <span key={slot}><b><i>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((digit, i) => <u key={i}>{digit}</u>)}</i></b></span>)}</div>
       <canvas />
-      <p className="loader-push" ref={hint}><i />Push him</p>
+      <p className="loader-push" ref={hint}><i />Drop in</p>
     </div>
     <span className="page-transition-status" role="status" ref={status} />
   </>;

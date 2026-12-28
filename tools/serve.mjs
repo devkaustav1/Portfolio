@@ -1,17 +1,20 @@
 /**
  * Serves a finished build the way a good host does: packed files where there are some, long caching for whatever has its
- * fingerprint in its name (static/), ranges for sound and video, and 404.html for everything else.
+ * fingerprint in its name (static/), ranges for sound and video, 404.html for everything else, and the security headers of vercel.json.
  *   node tools/serve.mjs [folder] [port]
  */
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
+import { headers } from './security.mjs';
 
 const root = resolve(process.argv[2] || 'dist'), port = Number(process.argv[3] || 4173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json',
   '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.mp4': 'video/mp4', '.webm': 'video/webm'
 };
+/** All but the two that ask for https, which there is none of here. */
+const SAFE = Object.fromEntries(Object.entries(headers()).filter(([name]) => name !== 'Strict-Transport-Security').map(([name, value]) => [name, value.replace('; upgrade-insecure-requests', '')]));
 const PACKED = [['br', '.br'], ['gzip', '.gz']];
 const look = (path) => { try { const at = statSync(path); return at.isFile() ? at : null; } catch { return null; } };
 
@@ -23,7 +26,7 @@ createServer((ask, answer) => {
   if (state === 404) file = join(root, '404.html');
   const takes = String(ask.headers['accept-encoding'] || '');
   const head = {
-    'Content-Type': TYPES[extname(file)] || 'application/octet-stream', Vary: 'Accept-Encoding', 'X-Content-Type-Options': 'nosniff',
+    'Content-Type': TYPES[extname(file)] || 'application/octet-stream', Vary: 'Accept-Encoding', ...SAFE,
     'Cache-Control': asked.startsWith('/static/') ? 'public, max-age=31536000, immutable' : file.endsWith('.html') ? 'no-cache' : 'public, max-age=86400'
   };
   for (const [name, end] of PACKED) if (takes.includes(name) && look(file + end)) { head['Content-Encoding'] = name; file += end; break; }

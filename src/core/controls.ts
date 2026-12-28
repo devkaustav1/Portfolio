@@ -19,7 +19,6 @@ const CONTROLS: Control[] = [
   // Menu, ruler and footer
   { at: '.global-menu-trigger', over: () => { play('touch'); play('flap', { gain: 0.5 }); } },
   { at: '.global-menu-item', over: (el) => { play('touch'); play('bar', { v: nth(el, '.global-menu-item') + 1, gain: 0.35 }); }, act: () => play('go') },
-  { at: '.rail-stop', over: () => play('stop', { gain: 0.6 }), act: () => play('go') },
   { at: '.closing-top', over: () => play('brush'), act: () => play('top') },
   { at: '.closing-play button', over: (el) => { play('touch', { v: 1 }); play('bar', { v: nth(el, '.closing-play button') * 2 + 2, gain: 0.4 }); } },
   { at: '.closing-toy', over: (el) => { play('touch', { v: 1 }); play('bar', { v: nth(el, '.closing-toy') * 2 + 1, gain: 0.4 }); } },

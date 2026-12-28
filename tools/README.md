@@ -41,6 +41,8 @@ needs credit (CC BY 4.0). None of the single sounds use it, so nothing on the si
 
 `about_duck.mjs` draws the short film beside About (`public/assets/ducks/5.*`).
 
+`stickers.mjs` draws the toys of the first loader into `index.html`. `security.mjs` has to run after it.
+
 ## The finished site
 
 `production.mjs` is the part of the build that packs files with Brotli and gzip and prepares the link preview (`vite.config.ts`).

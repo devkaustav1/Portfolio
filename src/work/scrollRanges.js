@@ -1,12 +1,15 @@
-﻿// Distances are in scroll units (see SCROLL_PACE), so they are the same share of every screen.
-// One project is about three or four notches of a mouse wheel, or one swipe.
-export const PROJECT_DISTANCE = 0.22;
+// Distances are in scroll units (see SCROLL_PACE), so they are the same share of every screen.
+// One project is about three or four notches of a mouse wheel. A thumb moves further in one swipe, so a touch screen gets more:
+// the track in global.css is longer there too.
+export const TOUCH_DISTANCE = 0.32;
+export const PROJECT_DISTANCE = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches ? TOUCH_DISTANCE : 0.22;
 export const PROJECT_COUNT = 8;
 /** The first project is already standing when the section arrives, so this part of its distance is skipped. */
 const LEAD = 0.3;
 /** The last one waits only this long before Services draws its frame over it. */
 const LAST = 0.216;
-export const WORK_RANGE = PROJECT_DISTANCE * (PROJECT_COUNT - 1 - LEAD) + LAST;
+export const workRange = (distance) => distance * (PROJECT_COUNT - 1 - LEAD) + LAST;
+export const WORK_RANGE = workRange(PROJECT_DISTANCE);
 /** Where the scrolling is, counted in projects: 2.5 is the middle of the third. */
 const projectsAt = (progress) => LEAD + Math.max(0, Math.min(1, progress)) * WORK_RANGE / PROJECT_DISTANCE;
 

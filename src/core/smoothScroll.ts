@@ -1,6 +1,7 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { letGo, startStops } from './stops';
 import { SECTION_AT, SERVICES_ARRIVE, scrollUnit, stageHeight } from '../config/motion';
 
 let lenis: Lenis | null = null;
@@ -8,8 +9,9 @@ let lenis: Lenis | null = null;
 /** Turns wheel notches into a continuous glide. Touch keeps the phone's own scrolling. */
 export function startSmoothScroll() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
-  const instance = lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.8, anchors: true });
-  const raf = (seconds: number) => instance.raf(seconds * 1000);
+  const stops = startStops(() => lenis);
+  const instance = lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.8, anchors: true, virtualScroll: stops.turn });
+  const raf = (seconds: number) => { stops.rest(); instance.raf(seconds * 1000); };
   const menu = (event: Event) => { if ((event as CustomEvent<boolean>).detail) instance.stop(); else instance.start(); };
   instance.on('scroll', ScrollTrigger.update);
   // First in the frame, so everything drawn after it uses this frame's position.
@@ -17,7 +19,7 @@ export function startSmoothScroll() {
   window.addEventListener('portfolio-menu', menu);
   return () => {
     window.removeEventListener('portfolio-menu', menu);
-    gsap.ticker.remove(raf);
+    gsap.ticker.remove(raf); stops.stop();
     instance.destroy();
     if (lenis === instance) lenis = null;
   };
@@ -26,7 +28,7 @@ export function startSmoothScroll() {
 /** Moves the page in one step. Lenis must measure first, or it stops at the length it last knew. */
 export function cutTo(y: number) {
   if (!lenis) { window.scrollTo({ top: y }); return; }
-  lenis.resize();
+  letGo(120); lenis.resize();
   lenis.scrollTo(y, { immediate: true, force: true });
 }
 
@@ -113,5 +115,6 @@ export function keepPlace() {
 export function glideTo(target: number | HTMLElement, duration = 1.2) {
   const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY;
   if (!lenis) { window.scrollTo({ top: y }); return; }
+  letGo(duration * 1000 + 150);
   lenis.scrollTo(y, { duration, force: true, easing: (t) => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2 });
 }

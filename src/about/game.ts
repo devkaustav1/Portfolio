@@ -5,6 +5,7 @@ import { opened } from '../core/preload';
 import { cutTo, glideTo } from '../core/smoothScroll';
 import { guests, toyTable, whenSeen } from '../stage/projector';
 import { clamp } from '../stage/space';
+import { GROUPS, LEAVE, RISE, SPOTS, groupAt } from '../skills/groups';
 import { ALL, KICK, PONG, STACK, createBoard, ways, createSign, type Bit, type Game, type Scene } from './board';
 import { standing, type Pose } from './him';
 import { GOAL, createKick, readSwipe, type KickEvent } from './kick';
@@ -84,7 +85,7 @@ export function createAbout(root: HTMLElement, { host, line, hint, words, tag }:
   const travel = (y: number) => {
     const now = performance.now(), last = ALL.length - 1, pos = clamp((y - ABOUT.stops[0]) / STEP, 0, last), i = Math.min(last - 1, Math.floor(pos)), f = pos - i, q = clamp((f - .1) / .8); if (Math.abs(y - was) > 1e-5) { if (was >= 0) way = Math.sign(y - was); was = y; stirred = now; }
     goal = i + q * q * (3 - 2 * q); const near = Math.round(goal) as Game; if (Math.abs(goal - active) > .55 || k > 0) choose(near, k > 0 || born <= .3);
-    if (!touching && now - stirred > 150 && state === 'play' && f > .008 && f < .992) { const to = i + (way > 0 ? f > .12 ? 1 : 0 : f < .88 ? 0 : 1); was = ABOUT.stops[to]; goal = to; cutTo(scrollUnit() * was); }
+    if (!touching && now - stirred > 300 && state === 'play' && f > .008 && f < .992) { const to = i + (way > 0 ? f > .12 ? 1 : 0 : f < .88 ? 0 : 1); was = ABOUT.stops[to]; goal = to; cutTo(scrollUnit() * was); }
   };
   /** For whoever plays with the keys: Enter does what the game is about. */
   const act = () => { taken = true; if (active === STACK) stack.drop(); else if (active === KICK) { const s = kick.keeper.x > 0 ? -1 : 1; kick.shoot(s * (140 + 30 * Math.random()), 30 + Math.random() * 90, -s * 60 * Math.random(), .6 + .25 * Math.random()); } else pong.swing(0, pong.ball.y > 124 ? 900 : 420); };
@@ -190,7 +191,7 @@ export function createAbout(root: HTMLElement, { host, line, hint, words, tag }:
   function tick(_: number, delta: number) {
     if (document.hidden) return; const y = scrollY / scrollUnit(), span = ABOUT.card[1] - ABOUT.card[0]; k = clamp((y - ABOUT.card[0]) / span);
     if (y < SHEET.from) { enter('before'); return; } if (y > SECTION_AT.work + .02) { enter('after'); return; }
-    const clock = Math.max(0, (y - SECTION_AT.skills) / SKILLS_LONG * 11.6), H = root.clientHeight, W = root.clientWidth, unit = H / 900, tall = W < H * .8, wide = tall ? W * .6 : Math.min(W * .37, 640 * unit), q = clock - .17 * Math.sin(clock * 2.25), top = (tall ? 232 : 270) * unit - q * 218 * unit, gone = k >= 1 && top + wide * .3 < -30;
+    const clock = Math.max(0, (y - SECTION_AT.skills) / SKILLS_LONG * 11.6), H = root.clientHeight, W = root.clientWidth, unit = H / 900, tall = W < H * .8, wide = tall ? W * .43 : Math.min(W * .37, 640 * unit), q = clock - .17 * Math.sin(clock * 2.25), rise = groupAt(GROUPS[0].at, clock), top = tall ? H * (SPOTS[4][0][1] + rise * (rise > 0 ? RISE : LEAVE)) : 270 * unit - q * 218 * unit, gone = k >= 1 && top + wide * .3 < -30;
     travel(y); enter(k ? gone ? 'skills' : 'card' : 'play'); const dt = Math.min(.045, delta / 1000), sheet = y >= SHEET.full ? 1 : clamp((filmFrame(y - SCROLL_CONFIG.inkDistanceVh) - 288) / 9.6), page = sheetAt(sheet, W, H); if (page.clip !== clip) { clip = page.clip; root.style.clipPath = clip; print(page, W, H); }
     layout(); if (paused) return; const loading = document.documentElement.classList.contains('is-loading');
     if (!loading) { if (born < 0) { born = 0; idle = 1.4; signs.forEach((o, i) => { o.set(WORDS[i], .12); }); tell(); play('flap', { gain: .5 }); } root.classList.add('is-in'); born += dt; }
@@ -210,7 +211,7 @@ export function createAbout(root: HTMLElement, { host, line, hint, words, tag }:
       for (const o of bits) { o.vy -= 620 * dt; const d = Math.exp(-dt * 1.6); o.vx *= d; o.vy *= Math.exp(-dt * .9); o.x += o.vx * dt; o.y += o.vy * dt; o.z += o.vz * d * dt; o.a += o.w * dt; } bits = bits.filter((o) => o.y > 0);
     }
     hinted += ((active === KICK && !shotYet && kick.phase === 'aim' && !swipe.on && born > 1.6 && Math.abs(at - KICK) < .02 ? 1 : 0) - hinted) * (1 - Math.exp(-dt * 5)); cupped += (cup - cupped) * (1 - Math.exp(-dt * 6)); if (!(active === STACK && stack.phase === 'trouble')) { shaken += dt; quake *= Math.exp(-dt * 9); }
-    card.x = tall ? W * .35 : W / 2 - 372 * (W / H / 1.6) * unit; card.y = top; card.w = wide; card.turn = -.4 + .1 * Math.sin(t * .8);
+    card.x = tall ? W * (.5 + SPOTS[4][0][0]) : W / 2 - 372 * (W / H / 1.6) * unit; card.y = top; card.w = wide; card.turn = -.4 + .1 * Math.sin(t * .8);
     if (skip) return; table.draw(() => {
       const s: Scene = { t, at, up, k, card, sheet: page, born: k ? 99 : born, kick, pong, stack, him, signs, bits, active, hop, swipe: swipe.on && swipe.path.length > 1 ? swipe : null, hint: hinted, cup: cupped, words: edge, quake: active === STACK && stack.phase === 'trouble' ? quake : quake * Math.sin(shaken * 70), stand: stood() };
       if (k > .25 || state === 'skills') { if (state === 'card') { board.aim(s); board.draw(s); } guests.draw?.(board.apart, t); } else { board.aim(s); board.draw(s); }

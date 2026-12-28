@@ -29,7 +29,7 @@ interface Cell {
 export interface Moment {
   /** Seconds that have passed for whatever moves by itself, and since the last picture. */ t: number; dt: number;
   /** How far he has fallen, from 0 to 1. */ p: number;
-  /** Seconds since the landing was let in. */ born: number;
+  /** Seconds since the landing was let in. */ born: number; /** The loader has shown the sheet already, so it is simply there. */ ready?: boolean;
   /** Where the falling loop is, in frames. */ clock: number;
   /** He comes from above: how much of the way is still to go. */ above: number;
 }
@@ -38,17 +38,27 @@ export interface Listener { /** A cell sprang up under the pointer. */ cell(note
 /** The same number for the same cell every time. */
 const rand = (a: number, b: number, c = 0) => { const n = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return n - Math.floor(n); };
 
+const rowsOf = (tall: boolean) => tall ? [['KAUSTAV', 1], ['DEV', 3]] as const : [['KAUSTAV DEV', 2]] as const;
+/** When a letter of the name stands up, and the arrow: seconds after the landing is let in. */
+const lateOf = (i: number, row: number, tall: boolean) => .55 + i * .05 + (tall && row === 3 ? .16 : 0), CUE_LATE = 1.5;
+/** How the camera stands over a floor of that size: its angle, dots per unit, and the line on the screen it looks at. */
+const view = (W: number, H: number) => { const tall = H > W; return { tall, tip: tall ? .86 : .8, u: tall ? Math.min(W / (Q * 8.7), H / (Q * 13.4)) : Math.min(W / (Q * 14), H / (Q * 7.6)), cy: H * .6 }; };
+const DIST = 1250;
+/** Where the letters of the name come up, and at last the arrow: the middle of each tile on the screen, how wide it is there, and when. */
+export function tiles(W: number, H: number) {
+  const { tall, tip, u, cy } = view(W, H), spot = (x: number, z: number, late: number) => { const k = u * DIST / (DIST - Math.cos(tip) * z * Q); return { x: W / 2 + x * Q * k, y: cy + Math.sin(tip) * z * Q * k, wide: Q * k, late }; };
+  return [...rowsOf(tall).flatMap(([text, z]) => [...text].flatMap((c, i) => c === ' ' ? [] : [spot(i - (text.length - 1) / 2, z, lateOf(i, z, tall))])), spot(0, tall ? 5 : 3, CUE_LATE)];
+}
+
 export function createSheet(stage: Projector, still: boolean, hear: Listener) {
   const g = stage.paper, w = createSpace(g), film = stage.film;
-  const L = { W: 0, H: 0, tall: false, tip: 0, dist: 1250, u: 1, f: 1, cy: 0, r: 0, line: 1, X: 0, Z0: 0, Z1: 0, cue: 0, head: 99, back: 0 }, home = -Q;
+  const L = { W: 0, H: 0, tall: false, tip: 0, dist: DIST, u: 1, f: 1, cy: 0, r: 0, line: 1, X: 0, Z0: 0, Z1: 0, cue: 0, head: 99, back: 0 }, home = -Q;
   const he = { x: 0, z: 0, vx: 0, vz: 0, y: HOVER, vy: 0, /** How he swings. */ w: 0, vw: 0 }, waves: { x: number; z: number; r: number }[] = [], pointer = { x: -1, y: -1, idle: 9 },
     /** The cells the pointer wakes: around which place on the floor, and how far. `cell` is the one right under it. */ touch = { x: 0, z: 0, r: 0, cell: '' };
   let cells: Cell[] = [], words: Picture | null = null, sang = 0, press = 0;
 
-  const rowsOf = (tall: boolean) => tall ? [['KAUSTAV', 1], ['DEV', 3]] as const : [['KAUSTAV DEV', 2]] as const;
   function layout() {
-    const { W, H } = stage, tall = H > W; L.W = W; L.H = H; L.tall = tall;
-    L.tip = tall ? .86 : .8; L.u = tall ? Math.min(W / (Q * 8.7), H / (Q * 13.4)) : Math.min(W / (Q * 14), H / (Q * 7.6)); L.f = L.u * L.dist; L.cy = H * .6; L.r = Q * (tall ? 4.5 : 3.7); L.line = clamp(L.u * 1.05, .9, 2.1);
+    const { W, H } = stage, { tall, tip, u, cy } = view(W, H); L.W = W; L.H = H; L.tall = tall; L.tip = tip; L.u = u; L.f = u * L.dist; L.cy = cy; L.r = Q * (tall ? 4.5 : 3.7); L.line = clamp(L.u * 1.05, .9, 2.1);
     L.X = tall ? 6 : Math.ceil(W / (Q * L.u) / 2) + 3; L.Z0 = tall ? -17 : -8; L.Z1 = tall ? 7 : 5;
     const place = new Map<string, [string, number]>();
     for (const [text, z] of rowsOf(tall)) [...text].forEach((c, i) => { if (c !== ' ') place.set(`${i - (text.length - 1) / 2},${z}`, [c, i]); });
@@ -56,9 +66,11 @@ export function createSheet(stage: Projector, still: boolean, hear: Listener) {
     const end = tall ? 3 : 2; L.cue = end + (tall ? 2 : 1); cells = [];
     for (let z = L.Z0; z <= L.Z1; z++) for (let x = -L.X; x <= L.X; x++) {
       const own = place.get(`${x},${z}`), cue = x === 0 && z === L.cue, q = rand(x, z), base = Math.floor(rand(x, z, 1) * 5), a = (base + 1 + Math.floor(rand(x, z, 2) * 4)) % 5; let b = Math.floor(rand(x, z, 3) * 5); if (b === a) b = (b + 1) % 5;
+      // Out there more tiles stay flat: they are only seen for a moment, and every block takes its time to draw.
+      const outer = Math.abs(x) > 5 || z < (tall ? -6 : -3);
       const front = z > end, lane = !own && z >= (tall ? 0 : 1) && z <= end + 1, high = !front && !own && !lane && (z < -1 || Math.abs(x) > (tall ? 9 : 5)) && q > .62;
-      cells.push({ x: x * Q, z: z * Q, i: x, j: z, letter: own?.[0] || '', q, base, a, b, high, kind: Math.floor(rand(x, z, 4) * (high ? TALL : LOW).length), tall: front ? .6 : high ? .94 : .8, plain: !own && !cue && (lane || !high && rand(x, z, 7) < .3), cue, up: 0, speed: 0, on: false,
-        late: own ? .55 + own[1] * .05 + (tall && z === 3 ? .16 : 0) : cue ? 1.5 : 0, word: rand(x, z, 5) < .6 ? Math.floor(rand(x, z, 6) * WORDS.length) : -1 });
+      cells.push({ x: x * Q, z: z * Q, i: x, j: z, letter: own?.[0] || '', q, base, a, b, high, kind: Math.floor(rand(x, z, 4) * (high ? TALL : LOW).length), tall: front ? .6 : high ? .94 : .8, plain: !own && !cue && (lane || rand(x, z, 7) < (outer ? .55 : high ? 0 : .3)), cue, up: 0, speed: 0, on: false,
+        late: own ? lateOf(own[1], z, tall) : cue ? CUE_LATE : 0, word: rand(x, z, 5) < .6 ? Math.floor(rand(x, z, 6) * WORDS.length) : -1 });
     }
     cells.sort((a, b) => a.z - b.z || Math.abs(b.x) - Math.abs(a.x));
     // How far back he may fly with his raised hand still in the picture.
@@ -134,7 +146,7 @@ export function createSheet(stage: Projector, still: boolean, hear: Listener) {
   function look(p: number, y: number) {
     const q = soft(p / .45); w.look({ cx: L.W / 2, cy: mix(L.cy, L.H * .5, q), f: L.f, dist: mix(L.dist, L.tall ? 620 : 520, soft((p - .04) / .5)), tip: mix(L.tip, 1.46, q), x: 0, y: mix(0, y, soft((p - .02) / .36)), z: mix(0, home, q) });
   }
-  function draw({ t, dt, p, born, clock, above }: Moment) {
+  function draw({ t, dt, p, born, clock, above, ready }: Moment) {
     const { W, H, tall } = L, K = stage.K, q = soft(p / .45), free = 1 - soft(p / .14), firm = 1 - soft((p - .08) / .3), night = soft((p - .62) / .26), wide = (tall ? 152 : 150) * mix(1, .74, q); pointer.idle += dt; sang -= dt;
 
     // He wanders by himself, and leans to the side where the pointer is. Scrolling brings him over the middle.
@@ -158,7 +170,7 @@ export function createSheet(stage: Projector, still: boolean, hear: Listener) {
     }
     const x = he.x * firm, z = mix(home, he.z, firm), y = he.y - clamp((p - .16) / .74) ** 1.75 * 1250, lean = he.w * firm;
     look(p, y);
-    const outside = w.v.y + w.v.s * w.v.dist > 60, open = soft((p - .08) / .13), shown = soft(born / .6);
+    const outside = w.v.y + w.v.s * w.v.dist > 60, open = soft((p - .08) / .13), shown = ready ? 1 : soft(born / .6);
     const m = w.see(x, y, z);
     const figure = () => {
       const s = wide * m[2] / WIDE * K;
@@ -168,7 +180,8 @@ export function createSheet(stage: Projector, still: boolean, hear: Listener) {
 
     g.wash(blend(EMPTY, PAGE, shown));
     // The edge of the playground is wet: it wobbles and it lags behind him.
-    const grow = soft(p / .26) * (tall ? 560 : 1500), spread = soft((born - .8) / 1.1), step = Math.min(dt, .034), beat = still ? 0 : Math.max(0, Math.sin(t * 2.6)) ** 3;
+    // It grows as he falls, but not much further than the picture will be: everything that stands has to be drawn.
+    const grow = soft(p / .26) * (tall ? 220 : 300), spread = soft((born - .8) / 1.1), step = Math.min(dt, .034), beat = still ? 0 : Math.max(0, Math.sin(t * 2.6)) ** 3;
     for (let i = waves.length; i--;) { waves[i].r += dt * 780; if (waves[i].r > 1500) waves.splice(i, 1); }
     for (const o of cells) {
       const dx = o.x - he.x, dz = (o.z - he.z) * 1.08, turn = Math.atan2(dz, dx), r = L.r * (1 + .1 * Math.sin(turn * 3 + t * 1.1) + .07 * Math.sin(turn * 5 - t * 1.6)) * spread + grow; let to = clamp((r - Math.hypot(dx, dz)) / (Q * .9));

@@ -24,6 +24,8 @@ The site is made for Vercel: import the repository, build with `npm run build`, 
 
 Elsewhere: upload `dist/`, or connect the folder to Netlify, Vercel or Cloudflare Pages with `npm run build` and `dist`.
 
+- **Security.** `node tools/security.mjs` writes the security headers into the settings of every host. It has to run again after a script inside an HTML page was changed; a test says so.
+- **Soft snapping.** `src/core/stops.ts` has the places where scrolling comes to rest, and how close the page must run out to settle there. Scrolling itself is never held back.
 - **Address.** Link previews need the full address of the site: `SITE_URL=https://example.com npm run build`.
   Netlify and Vercel tell the build by themselves.
 - **Packing.** Next to every text file the build puts a Brotli and a gzip copy. Netlify, Vercel and Cloudflare pack files

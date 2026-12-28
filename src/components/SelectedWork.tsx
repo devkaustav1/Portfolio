@@ -1,4 +1,4 @@
-﻿import { opened } from '../core/preload';
+import { opened } from '../core/preload';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -41,7 +41,7 @@ export function SelectedWork() {
   const chosen = useRef(0);
   const roller = useRef<HTMLDivElement>(null);
   /** The strip of covers: where scrolling wants it, when that last changed, and where it is. `picking` while a chosen cover slides in by itself. */
-  const strip = useRef({ goal: 0, way: 1, held: false, stirred: 0, at: 0, roll: 0, drawn: 0, picking: false });
+  const strip = useRef({ goal: 0, way: 1, held: false, stirred: 0, page: -1, paged: 0, at: 0, roll: 0, drawn: 0, picking: false });
   /** Where the mouse was last, and when the page last moved. A name that slides under a resting mouse is not a choice. */
   const mouse = useRef({ x: -1, y: -1, moved: 0 });
   const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0, hover: 0, over: 0, down: false, dragged: false, startX: 0, startY: 0 });
@@ -99,7 +99,7 @@ export function SelectedWork() {
     const skillsStart = ABOUT.card[0] + 0.12, skillsOpen = SECTION_AT.skills, workReady = SECTION_AT.work;
     const total = workReady + WORK_RANGE;
     let bridge: ReturnType<typeof addSkills> | undefined;
-    let disposed = false;
+    let disposed = false, measured = () => {};
     // The colour of the first project is drawn out of its card while that is still flying, corner by corner like cloth, until it covers the skills.
     const spread = (pose: { x: number; y: number; width: number; angle: number }, time: number) => {
       const walls = el.querySelector<HTMLElement>('.work-rooms'), slot = coverSlot.current; if (!walls || !slot) return;
@@ -150,9 +150,9 @@ export function SelectedWork() {
         bridge = addSkills({ timeline: tl, canvas, slot, mover, rows, onPose: spread, start: skillsStart, shown: ABOUT.card[1] - 0.06, open: skillsOpen, duration: SKILLS_LONG, gsap, ScrollTrigger });
       }
       tl.to({}, { duration: WORK_RANGE }, workReady);
-      void opened.then(() => Promise.all([TALL, BOLD].map(font => document.fonts.load(font(20))))).then(() => { if (!disposed) { bridge?.refresh(); ScrollTrigger.refresh(); } });
+      void opened.then(() => Promise.all([TALL, BOLD].map(font => document.fonts.load(font(20))))).then(() => { if (!disposed) { bridge?.refresh(); measured = whenQuiet(() => 0, [() => ScrollTrigger.refresh()]); } });
     }, track);
-    return () => { disposed = true; bridge?.cleanup(); slide.current?.kill(); scroll.current = null; ctx.revert(); };
+    return () => { disposed = true; measured(); bridge?.cleanup(); slide.current?.kill(); scroll.current = null; ctx.revert(); };
   }, [choose]);
   useEffect(() => {
     // The covers are fetched once the first page is on screen, long before anyone gets here.
@@ -175,7 +175,8 @@ export function SelectedWork() {
       const s = strip.current, now = performance.now(), dt = now - s.drawn, away = dt > 250; s.drawn = now;
       if (!s.picking && !reduced.current) {
         // The covers follow the scrolling. Once it rests, a cover that is half way finishes its move.
-        const settling = now - s.stirred > 140 && !s.held, before = s.at;
+        if (window.scrollY !== s.page) { s.page = window.scrollY; s.paged = now; } // a flick that runs out slowly has not come to rest
+        const settling = now - s.stirred > 300 && now - s.paged > 300 && now - mouse.current.moved > 300 && !s.held, before = s.at;
         if (settling && s.goal % 1) {
           // It goes on the way it was going, and the page moves along unseen, so the next scroll starts from there.
           const index = s.way > 0 ? Math.ceil(s.goal) : Math.floor(s.goal), st = scroll.current;

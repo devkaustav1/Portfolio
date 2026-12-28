@@ -2,7 +2,7 @@ import { decodeAudio, fetchAudio } from './audio';
 import { soundManager } from './SoundManager';
 
 /**
- * His one scream (tools/sound/sounds.py): off the number of the loader, into the ink and away. Nowhere else: while the page is
+ * His one scream (tools/sound/sounds.py): out of the loader into the landing. Nowhere else: while the page is
  * scrolled, what is heard is the fall (fallSound.ts), not him.
  */
 interface Scream { source: AudioBufferSourceNode; level: GainNode; tone: BiquadFilterNode; share: GainNode }
@@ -28,7 +28,7 @@ function close() {
 }
 
 export const voice = {
-  /** Off the number, into the ink after `dive` seconds, and gone soon after. */
+  /** Into the landing, which he reaches after `dive` seconds, and gone soon after. */
   leap(dive: number) {
     close(); loadVoice(); scream = open(0.98, 9000, 0.12); const ctx = soundManager.context(); if (!scream || !ctx) return;
     const { source, level, tone, share } = scream, t = ctx.currentTime, inside = t + dive;
