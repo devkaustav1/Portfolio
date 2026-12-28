@@ -5,6 +5,7 @@ import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import FONT from './letters.json';
+import FLAT from './flat.json';
 import { readyCut } from './letters.js';
 
 /** Lets the page draw and answer before the next piece of work. */
@@ -14,7 +15,7 @@ const turn = () => new Promise((go) => setTimeout(go));
 async function start() {
 const cut = readyCut(THREE); smooth(); await turn();
 
-const small = () => innerWidth <= 760, S = studio($('#stage'), { fov: 22, z: 26, exposure: 1.02, env: .8, later: true }), VIEW = 2 * Math.tan(11 * Math.PI / 180) * 26;
+const small = () => innerWidth <= 760, S = studio($('#stage'), { fov: 22, z: 26, exposure: 1.02, env: .8, later: true, flat: { sheet: 'flat.webp', at: FLAT, draw: (pen) => paintFlat(pen) } }), VIEW = 2 * Math.tan(11 * Math.PI / 180) * 26;
 const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(-5, 9, 10); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 7; key.shadow.bias = -.0006; key.shadow.normalBias = .06; Object.assign(key.shadow.camera, { left: -10, right: 10, top: 7, bottom: -7, near: 1, far: 34 }); S.scene.add(key);
 const lit = S.airSoon(); await turn();
 
@@ -129,17 +130,33 @@ function frame(t) {
   S.camera.position.x = mouse.x * .25; S.camera.position.y = -mouse.y * .18; S.camera.lookAt(0, 0, 0); S.render();
 }
 
+/** Without 3D: photographs of the letters, open and folded, and of the drum. The lines, the pegs and the suds are drawn. */
+const Z = new THREE.Vector3(0, 0, 1), roll = new THREE.Quaternion(), lying = new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.08, 0, 0)), up = lying.clone().invert();
+function paintFlat({ pen, put, spot, u, screen }) {
+  screen(); pen.lineCap = 'round'; pen.strokeStyle = '#15157a'; pen.lineWidth = .056 * u;
+  ropes.forEach((m) => { if (!m.visible) return; pen.beginPath(); m.geometry.parameters.path.points.forEach((p, i) => { pen[i ? 'lineTo' : 'moveTo'](...spot(p)); }); pen.stroke(); });
+  if (drum.visible) put('drum', drum.position, drum.scale.x, roll.setFromAxisAngle(Z, turning.rotation.z));
+  items.forEach(({ hang, i, u: { uFold } }) => { if (!hang.visible) return; const f = clamp((uFold.value - .35) / .3); put('l' + i, hang.position, hang.scale.x, hang.quaternion, 1 - f); put('f' + i, hang.position, hang.scale.x, roll.copy(hang.quaternion).multiply(up), f); });
+  if (drum.visible) put('ring', drum.position, drum.scale.x);
+  pegs.forEach((g, i) => { if (!g.visible) return; const k = g.scale.x * u; screen(); pen.translate(...spot(g.position)); pen.rotate(-g.rotation.z); pen.fillStyle = ['#ff5136', '#2f5bff', '#ffffff'][i % 3]; pen.beginPath(); pen.roundRect(-.055 * k, -.12 * k, .05 * k, .24 * k, .02 * k); pen.roundRect(.005 * k, -.12 * k, .05 * k, .24 * k, .02 * k); pen.fill(); pen.fillStyle = '#c4c9de'; pen.fillRect(-.065 * k, -.03 * k, .13 * k, .03 * k); });
+  screen(); suds.forEach((m) => { if (!m.visible) return; const [x, y] = spot(m.position), r = m.scale.x * u; pen.beginPath(); pen.arc(x, y, r, 0, 7); pen.fillStyle = 'rgba(255,255,255,.24)'; pen.fill(); pen.beginPath(); pen.arc(x - r * .35, y - r * .4, r * .16, 0, 7); pen.fillStyle = 'rgba(255,255,255,.6)'; pen.fill(); });
+}
+S.shots = () => { const it = (i, fold) => () => { const { hang, u } = items[i]; hang.visible = true; hang.position.set(0, 0, 0); hang.scale.setScalar(4.6); u.uFold.value = fold; u.uWave.value = 0; if (fold) hang.quaternion.copy(lying); else hang.quaternion.identity(); return [hang, 4.6]; }, d = (inside) => () => { drum.visible = true; drum.position.set(0, 0, 0); drum.rotation.set(0, 0, 0); drum.scale.setScalar(3.2); drum.children.forEach((c) => { c.visible = (c === turning) === inside; }); return [drum, 3.2]; }; return { ...Object.fromEntries(items.flatMap((_, i) => [['l' + i, it(i, 0)], ['f' + i, it(i, 1)]])), drum: d(true), ring: d(false) }; };
+
 layout(); window.__loads = { items, drum };
-// The graphics card prepares its programs by itself, and the page waits without standing still.
-const t0 = performance.now(), { prepare } = S; await lit;
+// The graphics card prepares its programs by itself, and the page waits without standing still. Without a card, or if that takes too long, the photographs come first.
+const t0 = performance.now(), { prepare } = S, now = () => (performance.now() - t0) / 1000 + 4; let going = false;
+const loop = () => { frame(now()); requestAnimationFrame(loop); }, go = () => { if (going) return; going = true; hung = now(); loop(); };
+if (!S.has) { go(); return; }
+const slow = setTimeout(() => { S.wait(); go(); }, Math.max(500, 3000 - t0)); await lit;
 // The letter itself, and the shadow it throws.
 const shade = items[0].mesh.customDepthMaterial, dark = new THREE.WebGLRenderTarget(4, 4); shade.side = THREE.BackSide; shade.map = items[0].mesh.material.map;
 await prepare(items[0].hang); await turn(); await prepare(new THREE.Mesh(items[0].g, shade), dark); dark.dispose(); await turn();
-hung = (performance.now() - t0) / 1000 + 4; const now = () => (performance.now() - t0) / 1000 + 4, loop = () => { frame(now()); requestAnimationFrame(loop); }; loop();
+clearTimeout(slow); if (S.without) S.solid(); go();
 // Everything else is drawn once before it is needed, so the drum does not stop the scroll when it arrives. Nobody sees it: the right picture is drawn over it at once.
 ropes.forEach((m, l) => rope(m, 0, 0, .01, innerWidth, l, 1));
 for (const what of [drum, suds[0], pegs[0], ropes[0]]) {
-  await turn(); await prepare(what); await new Promise(requestAnimationFrame);
+  await turn(); await prepare(what); await new Promise(requestAnimationFrame); if (S.without) break;
   const parts = []; what.traverse((o) => { parts.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); S.render(); parts.forEach(([o, seen, culled]) => { o.visible = seen; o.frustumCulled = culled; }); frame(now());
 }
 }

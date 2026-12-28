@@ -103,28 +103,38 @@
    "screens": "You hear the loss before you read about it.",
    "breakdown": "Every part is modelled, so it can be believed.",
    "end": "Colour first, and an audiologist before any price.",
-   "process": "Why it looks like this, and what I dropped."
+   "process": "A stereotype to break, and how."
   },
   "why": {
-   "problem": "People wait years before they wear a hearing aid. Stigma is one reason, and brands that promise “nobody will notice” agree with it.",
+   "problem": "A company wants to launch hearing aids that are made to be seen. But people treat them as something to hide, not like glasses. The website has to break that stereotype.",
    "fact": [
     "8.9 years",
     "on average, from needing a hearing aid to wearing one",
     "Simpson and others, Ear and Hearing, 2019",
     "https://doi.org/10.1097/AUD.0000000000000641"
    ],
-   "choices": [
+   "solve": [
     [
-     "Colour before technology",
-     "We choose glasses to be seen in. So the first choice here is a finish, and the technology comes later."
+     "Something to show, not to hide",
+     "You wear it like a good pair of glasses. Gen Z does not hide what it wears, so this looks like something to own."
+    ],
+    [
+     "A style that fits you",
+     "Four finishes with a mood of their own. You choose what suits you, not what hides best."
+    ],
+    [
+     "Still a medical product",
+     "The button says “Check your hearing”, not “Buy”. Every way to one leads through an audiologist."
+    ]
+   ],
+   "design": [
+    [
+     "Colour comes first",
+     "The first choice on the page is a finish. How it works comes later."
     ],
     [
      "A song instead of a chart",
-     "A hearing test chart is hard to read. A song that comes back, first the bass and last the high notes, needs no explaining."
-    ],
-    [
-     "“Check your hearing”, not “Buy”",
-     "It is a medical product. Every way to one leads through an audiologist."
+     "First you hear the bass, last the high notes. Nobody has to read a hearing test."
     ]
    ],
    "dropped": [
@@ -305,34 +315,44 @@
     "https://www.figma.com/proto/soSCpGC2sMWPtQiMTR9bYZ/Four-brand-concepts?page-id=2%3A2&node-id=3-887&starting-point-node-id=3%3A887&scaling=scale-down"
    ]
   ],
-  "line": "Tea from one small plot, with the plot printed on the tin.",
+  "line": "Real Assam tea, straight from the planter who grew it.",
   "panel": {
    "idea": "The plot stays on the tin, up to the kitchen.",
    "system": "The colours of tea, from water to monsoon.",
    "screens": "The story gets shorter at every step of the trade.",
    "end": "A code under the tin finds the plot.",
-   "process": "What the trade removes, and how I keep it."
+   "process": "From the planter straight to the customer."
   },
   "why": {
-   "problem": "Small growers make almost half of Assam’s tea. Their leaf is mixed long before it is sold, so the buyer never learns who grew it.",
+   "problem": "Tea planters in Assam want to sell their own authentic tea to the people who drink it. Today it goes through vendors and big companies, and nobody learns who grew it.",
    "fact": [
     "48%",
     "of Assam’s tea comes from small growers",
     "Indian Journal of Extension Education, 2024",
     "https://epubs.icar.org.in/index.php/IJEE/article/download/175471/65079/518266"
    ],
-   "choices": [
+   "solve": [
+    [
+     "From the garden to the customer",
+     "The planter sells to the buyer directly. There is no vendor in between, and Smallacre only runs the shop."
+    ],
+    [
+     "Proof that it is real",
+     "It is never mixed. The code under the tin leads back to the garden where it grew."
+    ],
+    [
+     "The price is open",
+     "The page shows who gets what, and says that 42% for the grower is only my proposal."
+    ]
+   ],
+   "design": [
     [
      "The plot is bigger than the brand",
      "It is the one fact the trade removes, so it is the largest thing on the tin."
     ],
     [
      "A sentence that loses its words",
-     "A diagram of the supply chain needs study. Here you watch the story get shorter at every step."
-    ],
-    [
-     "The price is split in the open",
-     "The page shows who gets what, and says that 42% for the grower is only my proposal."
+     "You watch the story get shorter at every step of the trade. No diagram needed."
     ]
    ],
    "dropped": [
@@ -359,7 +379,7 @@
      "is the lowest text contrast, on water that changes colour"
     ]
    ],
-   "open": "Not tested yet. First I would ask small growers whether they want their plot on a tin at all."
+   "open": "Not tested yet. First I would ask planters whether they would sell this way, and what they need for it."
   },
   "size": {
    "desk": [
@@ -416,7 +436,7 @@
    "system": "One variable font does all the work.",
    "screens": "One word and one object for each service.",
    "end": "One question is enough to start.",
-   "process": "Ten seconds, and what I spend them on."
+   "process": "A new studio, and one thing to remember."
   },
   "client": "Self-initiated",
   "type": "Agency website",
@@ -508,25 +528,35 @@
    ]
   ],
   "why": {
-   "problem": "A web page has about ten seconds to prove that it is worth staying. Many studio sites spend them on a list of everything they do.",
+   "problem": "A new web studio enters a market full of studios. It needs a website that proves what it can do, and one thing that a visitor still remembers the next day.",
    "fact": [
     "10 seconds",
     "is the first, harsh test a web page has to pass",
     "Nielsen Norman Group",
     "https://www.nngroup.com/articles/how-long-do-users-stay-on-web-pages/"
    ],
-   "choices": [
+   "solve": [
     [
-     "The headline keeps the promise",
-     "Budge makes room for one idea. So an object walks in and the letters move aside, before you have read a word."
+     "The site is the proof",
+     "Whoever sells websites is judged by their own. So this one does what it promises, right in the headline."
+    ],
+    [
+     "One idea to remember",
+     "Budge makes room for one good idea. A visitor takes that home, not a list of services."
+    ],
+    [
+     "An easy first step",
+     "A first contact does not need a brief. The form only asks what needs room."
+    ]
+   ],
+   "design": [
+    [
+     "The letters step aside",
+     "An object walks into the headline and the letters make room, before you have read a word."
     ],
     [
      "One object for each service",
      "A mark, windows, a spring and a ball say what it is about before the text does."
-    ],
-    [
-     "One question to start",
-     "A first contact does not need a brief. The form only asks what needs room."
     ]
    ],
    "dropped": [
@@ -604,13 +634,13 @@
  },
  "nao": {
   "name": "Nao",
-  "line": "Freight made clear: where your box is, and what it costs.",
+  "line": "Ships goods from India in bulk, by water, for less.",
   "panel": {
-   "idea": "The name means ship, so it starts with one.",
+   "idea": "The name means boat, so it starts with one.",
    "system": "Lime is only for our boxes and what you can press.",
    "screens": "The journey explains the service.",
    "end": "The tracker catches a typo before the search.",
-   "process": "Two questions, and the way to answer them."
+   "process": "Bulk goods from India, for less."
   },
   "client": "Self-initiated",
   "type": "Freight company",
@@ -710,31 +740,41 @@
    ]
   ],
   "why": {
-   "problem": "Whoever ships goods has two questions: where is it, and what does it cost? Freight sites tend to answer with a list of services.",
+   "problem": "Companies in India want to send goods to the UK, Europe and the Middle East. In bulk, express couriers cost too much. They need a cheaper way they can rely on.",
    "fact": [
-    "7.97%",
-    "of India’s GDP went into moving goods in 2023-24",
-    "NCAER for DPIIT",
-    "https://ncaer.org/wp-content/uploads/2025/09/NCAER_Logistic_Study_Report_Sept2025.pdf"
+    "12–16×",
+    "is what air freight costs, compared with the same goods by sea",
+    "World Bank, 2009",
+    "https://www.worldbank.org/en/topic/transport/publication/air-freight-study"
    ],
-   "choices": [
+   "solve": [
+    [
+     "In bulk, by water",
+     "Goods from many senders share a ship, and each one pays only for the room they use."
+    ],
+    [
+     "One price, to the door",
+     "Sea, customs and road are in one quote. Two sliders are enough to see it."
+    ],
+    [
+     "You know where it is",
+     "A box number shows the way so far. If it is held, it names the missing paper and has a button to send it."
+    ]
+   ],
+   "design": [
+    [
+     "The name is the idea",
+     "Nao means boat in Assamese, my language. So the site opens on a ship, with the headline on its side."
+    ],
     [
      "The scroll unloads the ship",
-     "One box goes from the deck to the road, so you have seen the service before the first paragraph."
-    ],
-    [
-     "The box number checks itself",
-     "Its last digit is worked out from the ten before it. So a typo is caught before anybody searches."
-    ],
-    [
-     "Bad news comes with a way out",
-     "A held box names the missing paper and has one button to send it."
+     "One box goes from the deck to the road. You have seen the service before the first paragraph."
     ]
    ],
    "dropped": [
     [
      "A box on a hook",
-     "A good picture, but it has been done, and it said nothing about Nao. The name means ship, so now it starts with one.",
+     "A good picture, but it has been done, and it said nothing about Nao. The name means boat, so now it starts with a ship.",
      "early-hook"
     ],
     [
@@ -745,8 +785,8 @@
    ],
    "made": [
     [
-     "2 questions",
-     "get a tool each: a tracker and a quote"
+     "10 ports",
+     "four in India, six in the UK, Europe and the Middle East, on one map"
     ],
     [
      "1 digit",
@@ -757,7 +797,7 @@
      "is the lowest text contrast. The standard asks for 4.5"
     ]
    ],
-   "open": "Not tested yet. I would watch somebody look for a late box, and see whether they call or type."
+   "open": "Not tested yet. I would ask small exporters what they pay today, and watch them get a price here."
   },
   "size": {
    "desk": [
@@ -830,7 +870,7 @@
    "system": "A colour for every stage of the wash.",
    "screens": "Wash, dry and fold, moved by your scroll.",
    "end": "A day is the whole form.",
-   "process": "Why the words are the laundry."
+   "process": "A new company that wants to be remembered."
   },
   "client": "Self-initiated",
   "type": "Service company",
@@ -922,21 +962,31 @@
    ]
   ],
   "why": {
-   "problem": "Laundry services tend to sell with baskets, bubbles and price tables, so they blur together, and nobody remembers which one it was.",
+   "problem": "A laundry company is new on the market. It wants to launch with a website that is beautiful and interactive, and that gives every visitor something to remember.",
    "fact": [
     "49%",
     "of 600 people spend over three hours a week on laundry, says a company that sells laundry",
     "Poplin",
     "https://poplin.co/blog/loads-of-stress-new-poplin-survey-reveals-the-hidden-impact-of-laundry-on-american-life"
    ],
-   "choices": [
+   "solve": [
     [
-     "The headline is the laundry",
-     "Wash, dry and fold are the whole service. Twelve letters go through all three while you scroll."
+     "Something to remember",
+     "You came to book a wash, and saw a headline go through the laundry. That is what you tell others."
     ],
     [
-     "A day instead of a form",
-     "What people want to know is when it is back. One tap on a day answers that."
+     "The service without reading",
+     "You watch a wash, a dry and a fold. After that you know what the company does."
+    ],
+    [
+     "A small first step",
+     "Pick a day, and you see when the bag leaves and when it is back. That is the whole form."
+    ]
+   ],
+   "design": [
+    [
+     "The headline is the laundry",
+     "Twelve letters are washed, hung out and folded while you scroll."
     ],
     [
      "Red means one thing",
@@ -1024,7 +1074,7 @@
    "system": "Grey, until something is wrong.",
    "screens": "Flow, invoice, reason, fix.",
    "end": "You see what stays in the bank before you pay.",
-   "process": "What a label hides, and what a line shows."
+   "process": "Who has to act, why, and what to pay."
   },
   "client": "Self-initiated",
   "type": "Finance app",
@@ -1122,21 +1172,31 @@
    ]
   ],
   "why": {
-   "problem": "“On hold” is where many invoice tools stop. Whoever pays sees a label, whoever knows the answer sees nothing, and the supplier waits.",
+   "problem": "An invoice goes on hold, and nobody knows why, or who has to act. The reason has to be found and settled first. Until then the AP team cannot pay, and the supplier waits.",
    "fact": [
     "22%",
     "of invoices need extra work at the average company. The best get by with 9%",
     "Thomson Reuters",
     "https://europe.thomsonreuters.com/blog/3-ap-metrics-that-matter"
    ],
-   "choices": [
+   "solve": [
+    [
+     "Every hold has a name on it",
+     "The app shows who has to act on this invoice: the supplier, purchasing, finance or the dock."
+    ],
+    [
+     "The reason, down to the amount",
+     "Billed 200, received 192. Four whys lead from “on hold” to what really went wrong."
+    ],
+    [
+     "The answer goes to the AP team",
+     "Every reason ends in what to do. The amount is on the button, so AP only has to pay."
+    ]
+   ],
+   "design": [
     [
      "A line, not a status",
      "It runs from the step where an invoice stopped to the person who can move it. Thicker means more money."
-    ],
-    [
-     "Ask why until there is an amount",
-     "Billed 200, received 192. A reason only helps if it ends in something you can pay or send."
     ],
     [
      "Grey until something is wrong",
@@ -1333,19 +1393,29 @@
    "system": "One green app, a colour pair for every club.",
    "screens": "A desk for the clubs, with a door count.",
    "end": "From one and a half events to five.",
-   "process": "What was wrong with my first version."
+   "process": "From finding an event to walking in."
   },
   "why": {
-   "problem": "My first redesign was tidy. But every event looked the same, few of them fitted on the screen, and two at the same hour went unnoticed.",
+   "problem": "GDGC NIT Silchar wants one app where students find events and follow clubs. It has to show what is on tonight before they lose interest, and get them through the door.",
    "fact": [
     "1½ events",
     "on the first screen of my own first version"
    ],
-   "choices": [
+   "solve": [
     [
-     "The event is a pass",
-     "A campus evening ends with something you show at a door. So the card, the page and the ticket are one object."
+     "Tonight comes first",
+     "Five events are on the first screen, so you see at once what there is to do."
     ],
+    [
+     "One pass, from saving to the door",
+     "You save an event as a pass, and show the same pass when you walk in."
+    ],
+    [
+     "The clubs get a desk",
+     "They post their events and count people in on a laptop, in the same place."
+    ]
+   ],
+   "design": [
     [
      "A colour for every club",
      "You know who is hosting before you read the name."
@@ -1456,83 +1526,59 @@
    ],
    [
     "idea",
-    "film",
-    "walkthrough",
-    "The whole website"
+    "mock",
+    "tecnoesis",
+    "Tecnoesis 2024"
    ],
    [
     "system",
     "system",
-    "system-logo",
-    "Logo and lettering"
-   ],
-   [
-    "system",
-    "system",
-    "system-type",
-    "Type and colour",
+    "system-incandescence",
+    "Incandescence: type and colour",
     "half"
    ],
    [
     "system",
     "system",
-    "system-parts",
-    "One statue, four modules",
+    "system-spark",
+    "SPARK: type and colour",
     "half"
    ],
    [
     "screens",
     "mock",
-    "modules",
-    "Modules"
+    "events",
+    "Events and modules"
    ],
    [
     "screens",
-    "film-phone",
-    "phone",
+    "mock",
+    "phones",
     "On a phone",
     "half"
    ],
    [
     "screens",
     "mock",
-    "carpe",
-    "Carpe Diem",
+    "luminis",
+    "Luminis Lookout, the game",
     "half"
    ],
    [
     "screens",
     "mock",
-    "labyrinth",
-    "Six letters in the dark"
-   ],
-   [
-    "screens",
-    "mock",
-    "tablet",
-    "Carpe Diem on a tablet"
+    "carpe",
+    "Carpe Diem, the big night"
    ],
    [
     "end",
     "mock",
-    "tecnoesis",
-    "Tecnoesis"
-   ],
-   [
-    "end",
-    "film",
-    "tecnoesis",
-    "The portal"
-   ],
-   [
-    "end",
-    "system",
-    "system-tecnoesis",
-    "Tecnoesis: lettering and colour"
+    "spark",
+    "SPARK, the night at Tecnoesis"
    ]
   ],
   "year": "2024, 2025",
-  "note": "A new version of my 2024 and 2025 fest designs. The originals are in Figma.",
+  "note": "My original designs, from the Figma files of 2024 and 2025. Both sites went live.",
   "links": [
    [
     "Figma, 2025",
@@ -1545,116 +1591,102 @@
   ],
   "line": "Two college fests, each drawn as a world of its own.",
   "panel": {
-   "idea": "A labyrinth you walk through with a torch.",
-   "system": "One statue, dressed for every module.",
-   "screens": "One thing to do on each page.",
-   "end": "Tecnoesis gets a world of its own.",
-   "process": "Keep the noise, and lead somewhere."
+   "idea": "Each fest is a world of its own.",
+   "system": "Loud type, flat colour, hard shadows.",
+   "screens": "The events, a game and the big nights.",
+   "end": "Enough visitors to bring Cloudflare down.",
+   "process": "From a static page to a site people talk about."
   },
   "why": {
-   "problem": "The first versions were full of energy and of everything else: stock pictures, placeholder words, repeated cards. Nothing led you anywhere.",
-   "fact": [
-    "5 times",
-    "the same card on one page of the first version"
+   "problem": "The fest websites of NIT Silchar were simple and static. People looked once and forgot them, so they did little to market the fest or to win sponsors.",
+   "fact": [],
+   "solve": [
+    [
+     "A site you remember",
+     "Each fest became a world of its own. Incandescence was a Lucid Labyrinth, Tecnoesis a portal to the future."
+    ],
+    [
+     "Games as a competition",
+     "We designed games and let people compete in them. That pulled the crowd into the website."
+    ],
+    [
+     "Register from the website",
+     "You find an event on the site and register from there. The form behind it is a Google Form."
+    ]
    ],
-   "choices": [
+   "design": [
     [
-     "One thing to do on each page",
-     "Drag the windows, dress the statue, find six letters in the dark. One task leads you on."
+     "A game that needs friends",
+     "Luminis Lookout hides the letters of the logo. You collect them, and ask your friends for the rest."
     ],
     [
-     "One statue, dressed for each module",
-     "Glasses, microphone, camera or lightning say which one it is before the name does."
-    ],
-    [
-     "A world for each fest",
-     "Incandescence is flat colour and hard lines. Tecnoesis is light in the dark. You always know where you are."
+     "One statue, many colours",
+     "Every module has a card of its own colour, and still belongs to the same fest."
     ]
    ],
    "dropped": [
     [
-     "The same card, five times",
-     "Every module had the same name and the same face. Now each has its own name, colour and kit.",
-     "early-cards"
+     "The static page we had",
+     "The crowd came at the start, looked once and forgot it. There was nothing to do there."
     ],
     [
-     "Stock pictures",
-     "The figure in the portal could have belonged to any fest. Now a drawn robot stands there and watches your pointer.",
-     "early-portal"
+     "One look for both fests",
+     "One is about culture, the other about technology. So one is loud and flat, the other light in the dark."
     ]
    ],
    "made": [
     [
-     "4 modules",
-     "told apart by what the statue wears"
+     "70–100K",
+     "visits to Incandescence at its peak, by our own estimate"
     ],
     [
-     "6 letters",
-     "to find in the dark turn the theme into a place"
+     "50–70K",
+     "visits to Tecnoesis, by the same estimate"
     ],
     [
-     "2 fests",
-     "that share a campus, and nothing else"
+     "1 place",
+     "to find an event and register for it, with Google Forms behind it"
     ]
    ],
-   "open": "The refined version is not tested yet. I would watch somebody look for one event on a phone, and count the wrong turns."
+   "open": "The games brought so many people that Cloudflare kept crashing on us. The website made the fest easier to market, and it helped with sponsorship.",
+   "result": "What happened"
   },
   "size": {
    "incandescence": [
     1600,
     1200
    ],
-   "walkthrough": [
-    1280,
-    800
-   ],
-   "system-logo": [
+   "tecnoesis": [
     1600,
     1200
    ],
-   "system-type": [
+   "system-incandescence": [
     1600,
     1200
    ],
-   "system-parts": [
+   "system-spark": [
     1600,
     1200
    ],
-   "modules": [
+   "events": [
     1600,
     1200
    ],
-   "phone": [
-    480,
-    1038
-   ],
-   "carpe": [
+   "phones": [
     1600,
     1900
    ],
-   "labyrinth": [
+   "luminis": [
+    1600,
+    1900
+   ],
+   "carpe": [
     1600,
     1200
    ],
-   "tablet": [
+   "spark": [
     1600,
     1200
-   ],
-   "tecnoesis": [
-    1280,
-    800
-   ],
-   "system-tecnoesis": [
-    1600,
-    1200
-   ],
-   "early-cards": [
-    1600,
-    1000
-   ],
-   "early-portal": [
-    1600,
-    1000
    ]
   }
  }

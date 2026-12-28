@@ -19,13 +19,13 @@ test('every picture and every recording of a project is there, in every size and
   }
 });
 
-test('every project gives its reasons: a problem, decisions, what was dropped, and what is not known yet', () => {
+test('every project says which problem it solves and how, what the design does for that, and what came out of it', () => {
   for (const { slug, study: { why, panel, gallery } } of Object.values(STUDIES)) {
-    assert.ok(why.problem.length > 60 && why.problem.length < 170, `${slug}: ${why.problem.length} characters`);
-    assert.ok(why.fact.length === 2 || (why.fact.length === 4 && why.fact[3].startsWith('https://')), `${slug}: a figure from somewhere else needs its source`);
-    assert.deepEqual([why.choices.length, why.dropped.length, why.made.length], [3, 2, 3], slug);
-    for (const [what, reason] of [...why.choices, ...why.dropped]) assert.ok(what.length < 40 && reason.length < 135, `${slug}, too long to be read: ${what}`);
-    assert.match(why.open, /not tested/i, `${slug} has to say that nobody has tested it`);
+    assert.ok(why.problem.length > 60 && why.problem.length < 180, `${slug}: ${why.problem.length} characters`);
+    assert.ok([0, 2].includes(why.fact.length) || (why.fact.length === 4 && why.fact[3].startsWith('https://')), `${slug}: a figure from somewhere else needs its source`);
+    assert.deepEqual([why.solve.length, why.design.length, why.dropped.length, why.made.length], [3, 2, 2, 3], slug);
+    for (const [what, reason] of [...why.solve, ...why.design, ...why.dropped]) assert.ok(what.length < 40 && reason.length < 135, `${slug}, too long to be read: ${what}`);
+    if (!why.result) assert.match(why.open, /not tested/i, `${slug} has to say that nobody has tested it`); // only the fests went live
     for (const chapter of ['process', ...new Set(gallery.map(([name]) => name))]) assert.ok(panel[chapter], `${slug}: ${chapter} has no line`);
   }
 });

@@ -67,19 +67,19 @@ field.addEventListener('input', () => { const v = clean(field.value); field.valu
 form.addEventListener('submit', (e) => { e.preventDefault(); const v = clean(field.value), f = fault(v); if (f) { say(f, 'is-bad'); field.focus(); return; } location.href = 'track.html?box=' + v; });
 $('.tries').innerHTML = BOXES.map((b) => `<a class="tag" style="display:inline-flex;align-items:center;--c:${TONE[b.tone]}" href="track.html?box=${b.id}"><i></i>${b.state}</a>`).join('');
 
-/* The network: pick two stops, the way draws itself. */
-const plan = $('.plan'), names = $$('.stop'), sum = $('.sum'); let ends = ['nhava', 'nagpur'], turn = 1;
-plan.innerHTML = `<svg viewBox="30 40 1040 660" role="group" aria-label="Line plan of the network">${ROADS.map(([a, b]) => `<path class="road" d="${draw([a, b])}"/>`).join('')}<path class="route"/>${Object.entries(STOPS).map(([k, [n, x, y, kind]]) => `<g tabindex="0" role="button" data-stop="${k}" aria-label="${n}">${kind === 'port' ? `<rect class="dot" x="${x - 15}" y="${y - 15}" width="30" height="30" rx="4"/>` : `<circle cx="${x}" cy="${y}" r="15"/>`}<circle class="hit" cx="${x}" cy="${y}" r="42"/><text x="${x}" y="${y + (y > 480 || k === 'nhava' ? 50 : -28)}" text-anchor="${x > 940 ? 'end' : x < 120 ? 'start' : 'middle'}" ${x > 940 ? 'dx="40"' : x < 120 ? 'dx="-30"' : ''}>${n}</text></g>`).join('')}</svg>`;
+/* The network: pick a port in India and one abroad, the way draws itself. */
+const plan = $('.plan'), names = $$('.stop'), sum = $('.sum'); let ends = ['nhava', 'rotterdam'], turn = 1; const SIDES = ['india', 'abroad'].map((s) => Object.keys(STOPS).filter((k) => STOPS[k][3] === s));
+plan.innerHTML = `<svg viewBox="30 40 1040 660" role="group" aria-label="Line plan of the network">${ROADS.map(([a, b]) => `<path class="road" d="${draw([a, b])}"/>`).join('')}<path class="route"/>${Object.entries(STOPS).map(([k, [n, x, y, kind, at]]) => `<g tabindex="0" role="button" data-stop="${k}" aria-label="${n}">${kind === 'india' ? `<rect class="dot" x="${x - 15}" y="${y - 15}" width="30" height="30" rx="4"/>` : `<circle cx="${x}" cy="${y}" r="15"/>`}<circle class="hit" cx="${x}" cy="${y}" r="42"/><text ${at === 'right' ? `x="${x + 32}" y="${y + 9}" text-anchor="start"` : at === 'left' ? `x="${x - 24}" y="${y + 42}" text-anchor="end"` : `x="${x}" y="${y + (y > 420 ? 50 : -28)}" text-anchor="${x < 120 ? 'start" dx="-30' : 'middle'}"`}>${n}</text></g>`).join('')}</svg>`;
 const line = $('.route', plan), tween = { kill() {} }; let going = tween;
 function trip(move = true) {
-  const { path, km, days } = way(...ends); names.forEach((b, i) => { b.textContent = STOPS[ends[i]][0]; b.classList.toggle('is-on', i === turn); b.setAttribute('aria-label', `${i ? 'To' : 'From'} ${STOPS[ends[i]][0]}, change`); }); $$('g[data-stop]', plan).forEach((g) => g.classList.toggle('is-end', ends.includes(g.dataset.stop)));
-  sum.textContent = `About ${km.toLocaleString('en-IN')} km, ${days === 1 ? 'one day' : days + ' days'} by road`; line.setAttribute('d', draw(path)); $('.net .pill').href = `quote.html?from=${ends[0]}&to=${ends[1]}`;
+  const { path, km, days } = way(...ends); names.forEach((b, i) => { b.textContent = STOPS[ends[i]][0]; b.classList.toggle('is-on', i === turn); b.setAttribute('aria-label', `${i ? 'To' : 'From'} ${STOPS[ends[i]][0]}, next port`); }); $$('g[data-stop]', plan).forEach((g) => g.classList.toggle('is-end', ends.includes(g.dataset.stop)));
+  sum.textContent = `About ${km.toLocaleString('en-IN')} km, ${days === 1 ? 'one day' : days + ' days'} by sea`; line.setAttribute('d', draw(path)); $('.net .pill').href = `quote.html?from=${ends[0]}&to=${ends[1]}`;
   const L = line.getTotalLength(); going.kill(); line.style.strokeDasharray = `${L} ${L}`; if (calm || !move) line.style.strokeDashoffset = 0; else going = gsap.fromTo(line, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: .5 + L / 1400, ease: 'power2.inOut' });
 }
-const pick = (k) => { if (ends[1 - turn] === k) ends.reverse(); else ends[turn] = k; turn = 1 - turn; trip(); };
+const pick = (k) => { const side = SIDES[0].includes(k) ? 0 : 1; ends[side] = k; turn = 1 - side; trip(); };
 plan.addEventListener('click', (e) => { const g = e.target.closest('g[data-stop]'); if (g) pick(g.dataset.stop); });
 plan.addEventListener('keydown', (e) => { const g = e.target.closest('g[data-stop]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.stop); } });
-names.forEach((b, i) => b.addEventListener('click', () => { turn = i; trip(false); })); trip(false);
+names.forEach((b, i) => b.addEventListener('click', () => { const l = SIDES[i]; ends[i] = l[(l.indexOf(ends[i]) + 1) % l.length]; turn = i; trip(); })); trip(false);
 
 /* The projects: the picture of the row under the pointer follows it, a little behind. */
 const jobs = $('.jobs'), peek = $('.peek'), reel = $('div', peek), at = { x: 0, y: 0, tx: 0, ty: 0, on: false };

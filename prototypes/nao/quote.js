@@ -3,14 +3,13 @@ import { STOPS, TYPES, way, price, rupee } from './box.js';
 import logo from '../../logo/logo.svg';
 import full from '../../logo/full.svg';
 $('.logo').innerHTML = full + logo; const q = new URLSearchParams(location.search), from = $('#from'), to = $('#to'), vol = $('#vol'), kg = $('#kg'), canvas = $('canvas'), c = canvas.getContext('2d');
-const names = Object.entries(STOPS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join(''); from.innerHTML = to.innerHTML = names; from.value = STOPS[q.get('from')] ? q.get('from') : 'nhava'; to.value = STOPS[q.get('to')] ? q.get('to') : 'pune'; if (from.value === to.value) to.value = from.value === 'pune' ? 'delhi' : 'pune';
+for (const [box, side, first, asked] of [[from, 'india', 'nhava', q.get('from')], [to, 'abroad', 'rotterdam', q.get('to')]]) { box.innerHTML = Object.entries(STOPS).filter(([, [, , , s]]) => s === side).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join(''); box.value = STOPS[asked]?.[3] === side ? asked : first; }
 /* The smallest box that takes both the room and the weight. */
 const fits = (v, w) => TYPES.findIndex(([, , room, most]) => v <= room && w <= most); const state = { fill: 0, len: 12.19, sum: 0 }; let type = 0, amount = 0;
-function set(who) {
-  if (from.value === to.value) { const l = Object.keys(STOPS); (who === from ? to : from).value = l.find((k) => k !== from.value); }
+function set() {
   const v = +vol.value, w = +kg.value; for (const r of [vol, kg]) r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%'); $('#volo').textContent = `${v} m³`; $('#kgo').textContent = `${w.toLocaleString('en-IN')} kg`; vol.setAttribute('aria-valuetext', `${v} cubic metres`); kg.setAttribute('aria-valuetext', `${w} kilograms`);
   type = fits(v, w); const [name, , room, most] = TYPES[type], { km, days } = way(from.value, to.value); amount = price(km, type, w);
-  $('#type').textContent = type ? `A ${name} box` : 'A shared box'; $('#left').textContent = type ? w / most > v / room ? `${Math.round(w / most * 100)}% of the weight used` : `${Math.round(v / room * 100)}% full` : 'You pay for your part only'; $('#days').textContent = `${km.toLocaleString('en-IN')} km, ${days === 1 ? 'one day' : days + ' days'}`;
+  $('#type').textContent = type ? `A ${name} box` : 'A shared box'; $('#left').textContent = type ? w / most > v / room ? `${Math.round(w / most * 100)}% of the weight used` : `${Math.round(v / room * 100)}% full` : 'You pay for your part only'; $('#days').textContent = `${km.toLocaleString('en-IN')} km, ${days} days by sea`;
   gsap.to(state, { fill: v, len: type === 2 ? 12.19 : 6.06, duration: calm ? 0 : .7, ease: 'power3.out', overwrite: 'auto', onUpdate: paint }); gsap.to(state, { sum: amount, duration: calm ? 0 : .6, ease: 'power2.out', onUpdate: () => { $('#sum').textContent = rupee(state.sum); } }); $('.said').hidden = true;
 }
 /* An open box, drawn from a corner; cartons drop in from the back. */
@@ -28,5 +27,5 @@ function paint() {
   for (const [x, y, z, a, other] of list) { const g = .03, x0 = x * U + g, x1 = (x + 1) * U - g, y0 = y * U + g, y1 = (y + 1) * U - g, z0 = z * U + (1 - a) * .7, z1 = z0 + U - g; c.globalAlpha = Math.min(1, a * 2); const [t, s, f] = other ? ['#dfe6e8', '#c3cfd4', '#d2dcdf'] : ['#e0ff4a', '#a9c714', '#cdf02a']; face([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], t); face([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], s); face([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], f); } c.globalAlpha = 1;
   const edge = (a, b) => face([a, b], '', '#12191f', 3); edge([L, 0, 0], [L, 0, HIGH]); edge([L, 0, HIGH], [0, 0, HIGH]); edge([0, 0, HIGH], [0, DEEP, HIGH]); edge([0, DEEP, HIGH], [0, DEEP, 0]); edge([0, DEEP, 0], [L, DEEP, 0]); edge([L, DEEP, 0], [L, 0, 0]); c.globalAlpha = .5; edge([L, DEEP, 0], [L, DEEP, HIGH]); edge([L, DEEP, HIGH], [0, DEEP, HIGH]); edge([L, DEEP, HIGH], [L, 0, HIGH]); c.globalAlpha = 1;
 }
-[from, to, vol, kg].forEach((el) => el.addEventListener('input', () => set(el))); addEventListener('resize', paint); $('#book').addEventListener('click', () => { const s = $('.said'); s.hidden = false; s.focus(); });
+[from, to, vol, kg].forEach((el) => el.addEventListener('input', set)); addEventListener('resize', paint); $('#book').addEventListener('click', () => { const s = $('.said'); s.hidden = false; s.focus(); });
 document.fonts.ready.then(() => { state.fill = 0; set(); });

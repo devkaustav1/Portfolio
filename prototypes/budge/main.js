@@ -1,5 +1,6 @@
 import { gsap, ScrollTrigger, calm, $, $$, clamp, lerp, ease, smooth } from '../../../_kit/common.js';
 import { THREE, studio, lacquer, metal } from '../../../_kit/studio.js';
+import FLAT from './flat.json';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const small = () => innerWidth <= 760, bell = (d) => Math.exp(-d * d);
@@ -50,7 +51,7 @@ const lines = $$('.line').map((el) => new Line(el)), hero = lines.filter((l) => 
 const LILAC = 0xd8d4ec, LIME = 0xcdf53c, CORAL = 0xff6846, COBALT = 0x3f46ff, INK = 0x15121c;
 
 /* The object. It is about two units wide and swaps its body from scene to scene. */
-const S = studio($('#stage'), { fov: 24, z: 24, exposure: 1.08, env: 1.05 }), whole = new THREE.Group(), VIEW = 2 * Math.tan(12 * Math.PI / 180) * 24; S.scene.add(whole);
+const S = studio($('#stage'), { fov: 24, z: 24, exposure: 1.08, env: 1.05, flat: { sheet: 'flat.webp', at: FLAT, draw: (pen) => paintFlat(pen) } }), whole = new THREE.Group(), VIEW = 2 * Math.tan(12 * Math.PI / 180) * 24; S.scene.add(whole);
 const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(-4, 7, 8); S.scene.add(sun);
 const body = (...meshes) => { const g = new THREE.Group(); g.add(...meshes); whole.add(g); g.scale.setScalar(.001); return g; };
 /* a soft pebble */
@@ -64,6 +65,10 @@ const spring = (() => { const pts = [], turns = 5.5; for (let i = 0; i <= 220; i
 /* a ball with two bands */
 const ball = (() => { const band = (r) => { const m = new THREE.Mesh(new THREE.TorusGeometry(1.0, .07, 20, 96), lacquer(0xffffff)); m.rotation.set(r, r * .6, 0); return m; }; return body(new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), lacquer(COBALT, { roughness: .14 })), band(1.2), band(-.4)); })();
 const bodies = [pebble, mark, stack, spring, ball], lean = [[0, 0], [.12, -.35], [.52, .35], [.25, 0], [.3, .2]];
+/** Without 3D: a photograph of the same object in the same place. */
+const Z = new THREE.Vector3(0, 0, 1), roll = new THREE.Quaternion();
+function paintFlat({ put }) { bodies.forEach((b, i) => { if (b.visible) put(i || pebble.children[0].material.color.getHex() !== CORAL ? 'body' + i : 'coral', whole.position, whole.scale.x * b.scale.x, roll.setFromAxisAngle(Z, whole.rotation.z + (i === 1 ? b.rotation.z : 0))); }); }
+S.shots = () => { whole.position.set(0, 0, 0); whole.rotation.set(0, 0, 0); const one = (i, colour) => () => { whole.scale.setScalar(2); spring.scale.set(1, 1, 1); bodies.forEach((b, k) => { b.visible = k === i; b.scale.setScalar(1); b.rotation.set(lean[k][0], lean[k][1] + (k === 4 ? .7 : 0), 0); }); if (colour) pebble.children[0].material.color.set(colour); return [whole, 2]; }; return { ...Object.fromEntries(bodies.map((_, i) => ['body' + i, one(i, LIME)])), coral: one(0, CORAL) }; };
 const now = { x: 0, y: 0, r: 0, body: 0, show: 0 }, mouse = { x: 0, y: 0, on: 0, t: -9 };
 addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = 1; mouse.t = performance.now(); }, { passive: true });
 

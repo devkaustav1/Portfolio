@@ -2,8 +2,8 @@ import data from './studies.json';
 
 export interface StudyData {
   name: string; client: string; type: string; role: string; year: string; line: string; note: string;
-  /** The reasoning: the problem with one figure (and its source), what was decided and why, what was dropped and why (with its picture), what the design does now, and what is still open. */
-  why: { problem: string; fact: string[]; choices: string[][]; dropped: string[][]; made: string[][]; open: string };
+  /** The reasoning: the problem that is solved, one figure from the background study (and its source) if there is one, how it is solved, what the design does for that, what was decided against and why (with its picture), and what came out of it. `result` is there if the site went live. */
+  why: { problem: string; fact: string[]; solve: string[][]; design: string[][]; dropped: string[][]; made: string[][]; open: string; result?: string };
   /** One short sentence for each chapter. */
   panel: Record<string, string>;
   /** chapter, kind, file, caption, and 'half' for a tile that shares its row */

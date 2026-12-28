@@ -64,15 +64,18 @@ export function Study({ slug, study, art, next, nextColours, scroller, zoom }: P
     </figure>;
   };
 
-  const { problem, fact: [figure, words, source, url], choices: decided, dropped, made, open } = study.why;
+  const { problem, fact: [figure, words, source, url], solve, design, dropped, made, open, result } = study.why;
+  const reasons = (title: string, list: string[][]) => <div className="case-choices"><h3>{title}</h3><dl>{list.map(([what, reason]) => <div key={what}><dt>{what}</dt><dd>{reason}</dd></div>)}</dl></div>;
   /** The part that is there to be read. */
   const process = <>
-    <div className="case-problem"><h3>The problem</h3><p>{problem}</p><div><b>{figure}</b><span>{words}{url && <a href={url} target="_blank" rel="noreferrer">{source}</a>}</span></div></div>
-    <div className="case-choices"><h3>What I decided, and why</h3><dl>{decided.map(([what, reason]) => <div key={what}><dt>{what}</dt><dd>{reason}</dd></div>)}</dl></div>
-    <h3 className="case-heading">What I tried, and dropped</h3>
+    <div className="case-problem"><h3>The problem</h3><p>{problem}</p></div>
+    {figure && <div className="case-study"><h3>Background study</h3><b>{figure.split(' ')[0]}{figure.includes(' ') && <small> {figure.split(' ').slice(1).join(' ')}</small>}</b><div><p>{words}</p>{url && <a href={url} target="_blank" rel="noreferrer">{source}</a>}</div></div>}
+    {reasons('How I solve it', solve)}
+    {reasons('What the design does for that', design)}
+    <h3 className="case-heading">What I decided against</h3>
     {dropped.map(([what, reason, file]) => <div className="case-dropped" key={what}>{file ? tile(['process', 'early', file, what, 'half']) : <p className="case-struck" aria-hidden="true"><s>{what}</s></p>}<h4 className={file ? undefined : 'only-read'}>{what}</h4><p>{reason}</p></div>)}
   </>;
-  const outcome = <div className="case-made"><h3>What it does now</h3><ul>{made.map(([figure, words]) => <li key={words}><b>{figure}</b><span>{words}</span></li>)}</ul><p>{open}</p></div>;
+  const outcome = <div className="case-made"><h3>{result ?? 'What it does now'}</h3><ul>{made.map(([figure, words]) => <li key={words}><b>{figure}</b><span>{words}</span></li>)}</ul><p>{open}</p></div>;
 
   return <div className={`case ${plain ? 'is-plain' : ''}`} ref={root}>
     <div className="project-art">{art}</div>
