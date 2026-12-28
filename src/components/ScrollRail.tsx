@@ -7,6 +7,7 @@ import { WORK, type Look } from '../core/looks';
 import { SECTIONS, letGo, namedStops } from '../core/stops';
 import { goToSection } from './PageTransition';
 import { createToy } from '../core/toys';
+import { inTurn } from '../core/turns';
 
 const IDS: SectionId[] = ['top', 'about', 'skills', 'work', 'services', 'contact'];
 /** How far the lines give way to a thumb or a mouse, how much of the meter does, and how far a thumb moves before it means it. */
@@ -35,7 +36,7 @@ const clamp = (v: number, high: number) => Math.min(high, Math.max(0, v));
  */
 export function ScrollRail() {
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useEffect(() => inTurn(() => {
     const el = root.current!, ruler = el.querySelector<HTMLElement>('.rail-ruler')!, meter = el.querySelector<HTMLElement>('.rail-meter')!, bubble = el.querySelector<HTMLElement>('.rail-bubble')!, mark = el.querySelector<HTMLElement>('.rail-mark')!, faces = Array.from(mark.querySelectorAll('canvas'));
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fingers = matchMedia('(hover: none) and (pointer: coarse)').matches, push = WAVE[fingers ? 0 : 1], edge = fingers ? 3 : 10, toy = TOY[fingers ? 0 : 1], room = toy * .42, paints = faces.map((face) => createToy(face, toy)), shows = [-1, -1];
     const firsts = new Set<number>(); let places: ReturnType<typeof namedStops> = [], stops = places, walls: HTMLElement[] = [], worn: Look | null = null, lines: HTMLElement[] = [], height = 1, box = 0, here = -1, told = -1, bend = 0, open = 0, wave = -1, pace = 0, swing = 0, front = 0, spin = 1, side = 1, thumb = 0, goal = 0, out = fingers ? 1 : 0, close = false, over = false, moved = -9999, lastY = window.scrollY, drawn = '', last = performance.now();
@@ -149,6 +150,6 @@ export function ScrollRail() {
       el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.removeEventListener('pointerleave', leave);
       window.removeEventListener('pointermove', nearby); document.documentElement.removeEventListener('mouseleave', away);
     };
-  }, []);
+  }), []);
   return <div className="scroll-rail" ref={root} aria-hidden="true"><span className="rail-ruler" /><div className="rail-meter" /><div className="rail-mark"><canvas /><canvas /></div><div className="rail-bubble" /></div>;
 }

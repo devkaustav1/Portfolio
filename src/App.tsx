@@ -10,6 +10,7 @@ import { WhatICanOffer } from './components/WhatICanOffer';
 import { stageHeight } from './config/motion';
 import { jumpTo, keepPlace, startSmoothScroll, type SectionId } from './core/smoothScroll';
 import { startSoundscape } from './core/soundscape';
+import { inTurn } from './core/turns';
 import './styles/services.css';
 import './styles/work-menu.css';
 import './styles/navigation.css';
@@ -18,11 +19,11 @@ const SECTIONS: SectionId[] = ['about', 'skills', 'work', 'services', 'contact']
 const inAddress = () => SECTIONS.find((id) => id === window.location.hash.slice(1));
 
 function App() {
-  useEffect(() => startSmoothScroll(), []);
-  useEffect(() => keepPlace(), []);
-  useEffect(() => startSoundscape(), []);
+  useEffect(() => inTurn(startSmoothScroll), []);
+  useEffect(() => inTurn(keepPlace), []);
+  useEffect(() => inTurn(startSoundscape), []);
   useEffect(() => {
-    const first = requestAnimationFrame(() => { const id = inAddress(); if (id) jumpTo(id); });
+    const first = inTurn(() => { const id = inAddress(); if (id) jumpTo(id); });
     const travel = () => { const id = inAddress(); if (id) goToSection(id); };
     // Links to a section travel behind the page transition, not through every scene on the way.
     const click = (event: MouseEvent) => {
@@ -34,7 +35,7 @@ function App() {
       goToSection(id);
     };
     window.addEventListener('hashchange', travel); document.addEventListener('click', click, true);
-    return () => { cancelAnimationFrame(first); window.removeEventListener('hashchange', travel); document.removeEventListener('click', click, true); };
+    return () => { first(); window.removeEventListener('hashchange', travel); document.removeEventListener('click', click, true); };
   }, []);
 
   // The order counts: the opening has to be there before the loader sets it.

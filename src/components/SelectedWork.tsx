@@ -14,6 +14,7 @@ import { NAMES as skillNames, printIcon } from '../skills/icons';
 import { artSeconds } from '../work/clock';
 import { prepare } from '../work/passage';
 import { whenQuiet } from '../core/quiet';
+import { inTurn } from '../core/turns';
 import { WORK_RANGE, projectScrollProgress, workScrollState, workStripAt } from '../work/scrollRanges.js';
 gsap.registerPlugin(ScrollTrigger);
 
@@ -119,7 +120,7 @@ export function SelectedWork() {
       });
       walls.style.clipPath = `polygon(${points.join(',')})`;
     };
-    const ctx = gsap.context(() => {
+    const off = inTurn(() => { const ctx = gsap.context(() => {
       const tl = gsap.timeline({ scrollTrigger: {
         trigger: track, start: 'top top', end: () => `+=${scrollUnit() * total}`,
         scrub: true, invalidateOnRefresh: true,
@@ -151,9 +152,15 @@ export function SelectedWork() {
       }
       tl.to({}, { duration: WORK_RANGE }, workReady);
       void opened.then(() => Promise.all([TALL, BOLD].map(font => document.fonts.load(font(20))))).then(() => { if (!disposed) { bridge?.refresh(); measured = whenQuiet(() => 0, [() => ScrollTrigger.refresh()]); } });
-    }, track);
-    return () => { disposed = true; measured(); bridge?.cleanup(); slide.current?.kill(); scroll.current = null; ctx.revert(); };
+    }, track); return () => ctx.revert(); });
+    return () => { disposed = true; measured(); bridge?.cleanup(); slide.current?.kill(); scroll.current = null; off(); };
   }, [choose]);
+  // The same toys as a list, for whoever wants no motion. Nobody else sees it, so for them it waits.
+  const toys = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const print = () => toys.current?.querySelectorAll('canvas').forEach(printIcon); if (reduced.current) { print(); return; }
+    let off = () => {}; void opened.then(() => { off = whenQuiet(() => 0, [print]); }); return () => off();
+  }, []);
   useEffect(() => {
     // The covers are fetched once the first page is on screen, long before anyone gets here.
     void opened.then(() => { void loadCovers(canvases.current[0]?.width); void loadView(); });
@@ -274,7 +281,7 @@ export function SelectedWork() {
   }, [choose]);
   const closedGallery = useCallback(() => { setOpenProject(null); away(false); announce(); requestAnimationFrame(() => (galleryTrigger.current?.isConnected ? galleryTrigger.current : document.querySelector<HTMLElement>('.work-actions button'))?.focus({ preventScroll: true })); }, []);
   return <>
-    <section className="skills-static" id="skills" aria-label="Design toolkit"><h2>What&apos;s in my design toolkit?</h2><ul>{skillNames.map((name, i) => <li key={name}><canvas width={240} height={240} ref={(el) => { if (el) printIcon(el, i); }} aria-hidden="true" /><span>{name}</span></li>)}</ul></section>
+    <section className="skills-static" id="skills" aria-label="Design toolkit"><h2>What&apos;s in my design toolkit?</h2><ul ref={toys}>{skillNames.map((name) => <li key={name}><canvas width={240} height={240} aria-hidden="true" /><span>{name}</span></li>)}</ul></section>
     <div ref={skillsLayer} className="skills-layer" aria-hidden="true"><canvas ref={skillsCanvas} className="skills-canvas" /></div>
     <section className={`selected-work ${openProject === null ? '' : 'has-project'}`} ref={section} id="work" aria-label="Work" style={{ '--name': COLOURS[active][4] } as React.CSSProperties}>
       <div className="work-rooms" aria-hidden="true">{[0, 1].map((i) => <div key={i} className="work-room" ref={(el) => { rooms.current[i] = el; }} />)}</div>

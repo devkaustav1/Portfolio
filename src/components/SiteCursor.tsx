@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createBlock } from '../core/block';
 import { measureZones, zoneAt, type Zone } from '../core/zones';
+import { inTurn } from '../core/turns';
 import '../styles/cursor.css';
 
 const ACTIONS = 'a, button:not(:disabled), [role="button"], .scroll-rail';
@@ -17,7 +18,7 @@ const TOP = 2400, HALFWAY = 1200;
  */
 export function SiteCursor() {
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useEffect(() => inTurn(() => {
     const el = root.current!, html = document.documentElement;
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -128,7 +129,7 @@ export function SiteCursor() {
       ScrollTrigger.removeEventListener('refresh', measure);
       on.forEach(([target, name, run]) => target.removeEventListener(name, run));
     };
-  }, []);
+  }), []);
   return <div className="site-cursor" ref={root} aria-hidden="true" data-zone="home">
     <span className="cursor-mate"><i /></span>
     <span className="cursor-tag"><b /></span>

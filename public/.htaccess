@@ -5,7 +5,7 @@ AddType image/webp .webp
 AddType audio/webm .webm
 
 <IfModule mod_headers.c>
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-6upRDxAU+FugCICqYXe7O/6WoOzn2NaudOjha+KWhY0=' 'sha256-WQGMWzDW2D2avgwdbbTJggrj0qMVbuIK8Has3mi2HtM=' 'sha256-rbcYJ6ocVLIZad4l6+whVwT0PYcoLSTqa2xd+/EQ/lU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-UoUFAIGsESO5JLm9zlMxsrVmr0GnW30m3QHWuZiTPFQ=' 'sha256-WQGMWzDW2D2avgwdbbTJggrj0qMVbuIK8Has3mi2HtM=' 'sha256-rbcYJ6ocVLIZad4l6+whVwT0PYcoLSTqa2xd+/EQ/lU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
   Header set Strict-Transport-Security "max-age=63072000; includeSubDomains"
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "DENY"

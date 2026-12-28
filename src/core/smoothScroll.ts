@@ -73,6 +73,8 @@ const sectionHere = () => { const y = window.scrollY + 8; return ORDER.reduce<Se
 /** The section that this visit starts with. */
 export const firstSection = (): SectionId => { const hash = window.location.hash.slice(1) as SectionId; return left ? left.section : ORDER.includes(hash) ? hash : 'top'; };
 let arrived = false;
+/** Measures all of the page anew, unless that comes anyway: until its place is found, that is, toFirst does it. */
+export const remeasure = () => { if (arrived) ScrollTrigger.refresh(); };
 /** Goes to where this visit starts. To be called while nothing of the page can be seen; from then on its place is remembered. */
 export function toFirst() {
   arrived = true; const id = firstSection(); ScrollTrigger.refresh(); jumpTo(id);
@@ -87,7 +89,7 @@ export function toFirst() {
 export function keepPlace() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let stage = stageHeight(), place = window.scrollY / stage, timer = 0;
-  const arrive = () => { ScrollTrigger.refresh(); };
+  const arrive = remeasure;
   const scroll = () => { if (stageHeight() === stage) place = window.scrollY / stage; };
   const resize = () => {
     if (stageHeight() === stage) return;

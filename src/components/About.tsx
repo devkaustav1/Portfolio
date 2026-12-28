@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { createAbout } from '../about/game';
+import { inTurn } from '../core/turns';
 import '../styles/about.css';
 
 /** The blank sheet of the folder. On it stands his story in three panels, each of them a game against him; all of it is drawn in src/about. */
 export function About() {
   const root = useRef<HTMLElement>(null), host = useRef<HTMLDivElement>(null), words = useRef<HTMLDivElement>(null), line = useRef<HTMLParagraphElement>(null), hint = useRef<HTMLParagraphElement>(null), tag = useRef<HTMLParagraphElement>(null);
-  useEffect(() => createAbout(root.current!, { host: host.current!, words: words.current!, line: line.current!, hint: hint.current!, tag: tag.current! }), []);
+  useEffect(() => inTurn(() => createAbout(root.current!, { host: host.current!, words: words.current!, line: line.current!, hint: hint.current!, tag: tag.current! })), []);
   return <section className="about" id="about" aria-label="About me" ref={root}>
     <div className="about-board" ref={host} aria-hidden="true" />
     <p className="about-label"><span>01 &nbsp; / &nbsp; ABOUT</span></p>

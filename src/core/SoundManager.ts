@@ -1,3 +1,4 @@
+import { inTurn } from './turns';
 const CHOICE = 'otg-figma-sound';
 /** How loud: the whole site, the small sounds in it, and the wind of the falls while he hangs in the air. */
 const OUT = 0.2, SMALL = 0.56, BREEZE = 0.18;
@@ -78,8 +79,9 @@ class SoundManager {
     ceiling.threshold.value = -14; ceiling.knee.value = 4; ceiling.ratio.value = 20; ceiling.attack.value = 0.001; ceiling.release.value = 0.09;
     this.master.connect(floor).connect(glue).connect(ceiling).connect(out);
     this.fx = bus(SMALL, this.master); this.band = bus(1, this.master); this.send = bus(1);
-    const rooms = [answer(ctx, 0.42, 0.004, 0.55), answer(ctx, 1.9, 0.022, 0.4)].map((buffer) => { const room = ctx.createConvolver(); room.normalize = false; room.buffer = buffer; this.send!.connect(room); return room; });
-    this.near = bus(this.space[0], this.master); this.far = bus(this.space[1], this.master); rooms[0].connect(this.near); rooms[1].connect(this.far);
+    this.near = bus(this.space[0], this.master); this.far = bus(this.space[1], this.master);
+    // The echo of either room takes a while to work out, so it comes a moment later.
+    for (const [to, seconds, wait, bright] of [[this.near, 0.42, 0.004, 0.55], [this.far, 1.9, 0.022, 0.4]] as const) inTurn(() => { const room = ctx.createConvolver(); room.normalize = false; room.buffer = answer(ctx, seconds, wait, bright); this.send!.connect(room).connect(to); });
   }
 
   /** The room around the visitor: `near` is the desk, `far` a hall or the open sky. */

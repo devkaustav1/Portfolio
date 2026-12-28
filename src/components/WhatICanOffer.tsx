@@ -9,7 +9,8 @@ import { drawServiceDemo } from '../services/serviceArt.js';
 import { createHands } from '../services/hands';
 import { effects } from '../core/effects';
 import { SECOND_FALL, places } from '../core/stops';
-import { sectionTop } from '../core/smoothScroll';
+import { remeasure, sectionTop } from '../core/smoothScroll';
+import { inTurn } from '../core/turns';
 gsap.registerPlugin(ScrollTrigger);
 
 /** Length of the opening scene, in timeline seconds. */
@@ -48,7 +49,7 @@ export function WhatICanOffer() {
   const demos = useRef(SCENES.map(() => ({ progress: 0.2 })));
   const active = useRef(false);
   const suspended = useRef(false);
-  useLayoutEffect(() => {
+  useLayoutEffect(() => inTurn(() => {
     const el = root.current; if (!el) return;
     const mm = gsap.matchMedia();
     mm.add({ reduce: '(prefers-reduced-motion: reduce)', motion: '(prefers-reduced-motion: no-preference)' }, (context) => {
@@ -207,13 +208,13 @@ export function WhatICanOffer() {
       return () => { active.current = false; fall.current.frame = FIRST; places.services = places.fall = () => []; };
     }, el);
     return () => mm.revert();
-  }, [still]);
-  useEffect(() => {
+  }), [still]);
+  useEffect(() => inTurn(() => {
     const scene = ending.current = createEnding({ view: view.current!, page: still ? null : sheet.current, footer: footer.current!, anchor: anchor.current! }, () => fall.current.frame, still);
     // The lines of the footer may break differently once its typefaces are there.
-    let live = true; void document.fonts.ready.then(() => { if (live) ScrollTrigger.refresh(); });
+    let live = true; void document.fonts.ready.then(() => { if (live) remeasure(); });
     return () => { live = false; scene.destroy(); ending.current = null; };
-  }, [still]);
+  }), [still]);
   useEffect(() => {
     let seconds = 0, previous = performance.now(), lastDraw = 0;
     const reached = [0, 0, 0, 0];

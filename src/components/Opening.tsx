@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { SHEET, scrollUnit } from '../config/motion';
 import { createOpening } from '../landing/opening';
 import { glideTo, sectionTop } from '../core/smoothScroll';
+import { inTurn } from '../core/turns';
 import { LiquidButton } from './LiquidButton';
 import '../styles/landing.css';
 
@@ -11,7 +12,7 @@ const down = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? glid
 /** The landing and the first fall. Everything in them is drawn; the page only adds the bar at the top and a real button on the arrow. */
 export function Opening() {
   const view = useRef<HTMLDivElement>(null), cue = useRef<HTMLButtonElement>(null), bar = useRef<HTMLElement>(null);
-  useEffect(() => createOpening(view.current!, cue.current!, bar.current!), []);
+  useEffect(() => inTurn(() => createOpening(view.current!, cue.current!, bar.current!)), []);
   return <>
     <h1 className="only-read">Kaustav Dev, UI/UX and brand designer</h1>
     <div className="landing" ref={view}>

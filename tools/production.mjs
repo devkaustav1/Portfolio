@@ -9,7 +9,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { brotliCompress, constants, gzip } from 'node:zlib';
-import { card, data, sitemap, words } from './words.mjs';
+import { card, data, llms, sitemap, words } from './words.mjs';
 
 const TEXT = new Set(['.html', '.js', '.css', '.svg', '.json', '.txt', '.xml', '.ttf']), LEAST = 1024;
 const here = process.env, site = (here.SITE_URL || here.URL || (here.VERCEL_PROJECT_PRODUCTION_URL ? `https://${here.VERCEL_PROJECT_PRODUCTION_URL}` : '')).replace(/\/$/, '');
@@ -37,7 +37,7 @@ export function production() {
       if (site) {
         const pages = (await readdir(join(out, 'projects'), { recursive: true })).filter((name) => name.endsWith('.html')).map((name) => `projects/${name.replaceAll('\\', '/')}`);
         await Promise.all(pages.map(async (page) => writeFile(join(out, page), card(await readFile(join(out, page), 'utf8'), page, site))));
-        await writeFile(join(out, 'sitemap.xml'), sitemap(site));
+        await writeFile(join(out, 'sitemap.xml'), sitemap(site)); await writeFile(join(out, 'llms.txt'), llms(site));
         await writeFile(join(out, 'robots.txt'), `${(await readFile(join(out, 'robots.txt'), 'utf8')).trim()}\n\nSitemap: ${site}/sitemap.xml\n`);
       }
       const files = (await readdir(out, { recursive: true, withFileTypes: true })).filter((file) => file.isFile() && TEXT.has(extname(file.name))).map((file) => join(file.parentPath, file.name));

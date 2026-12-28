@@ -139,7 +139,7 @@ export function createSheet(stage: Projector, still: boolean, hear: Listener) {
     /** A click on the floor sends a wave through the cells, and lifts him. */
     hit(x: number, y: number) { const [X, Z] = w.floor(x, y); pointer.x = x; pointer.y = y; pointer.idle = 0; waves.push({ x: X, z: Z, r: 0 }); if (waves.length > 4) waves.shift(); he.vy += 90; he.vw += he.w < 0 ? -2.4 : 2.4; hear.wave(); },
     /** Draws one picture with all of it standing, for nobody to see. */
-    rehearse(p: number) { const kept = cells.map((o) => o.up); for (const o of cells) o.up = 1; draw({ t: 0, dt: 0, p, born: 99, clock: 0, above: 0 }); cells.forEach((o, i) => { o.up = kept[i]; o.on = false; }); },
+    rehearse(p: number, part = -1) { const kept = cells.map((o) => o.up); cells.forEach((o, i) => { o.up = part < 0 || i % 4 === part ? 1 : 0; }); draw({ t: 0, dt: 0, p, born: 99, clock: 0, above: 0 }); cells.forEach((o, i) => { o.up = kept[i]; o.on = false; }); },
     draw
   };
 

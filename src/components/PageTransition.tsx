@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { createLeaper } from '../core/leap';
 import { effects, loadSounds, play } from '../core/effects';
 import { soundManager } from '../core/SoundManager';
+import { inTurn } from '../core/turns';
 import { loadVoice, voice } from '../core/voice';
 import { NUMBER, PACE, createStage } from '../core/openers';
 import { loadSection, openPage, saving, warmSections } from '../core/preload';
@@ -223,7 +224,7 @@ export function PageTransition() {
       const id = firstSection(), home = id === 'top';
       const fresh = home && !reduce;
       begin(id);
-      const heard = soundManager.begin();
+      const heard = new Promise<boolean>((resolve) => { inTurn(() => { void soundManager.begin().then(resolve); }); });
       if (!home) openPage();
       const loaded = loadSection(id, { first: true, limit: 6000 });
       if (home && !reduce) landing('set');
@@ -250,10 +251,11 @@ export function PageTransition() {
       }
       openPage(); warmSections(); if (!reduce) window.setTimeout(() => { if (alive) void he.load(); }, 3000);
     };
-    void first();
+    // After everything on the page has been set up.
+    const callOff = inTurn(() => { void first(); });
 
     return () => {
-      alive = false; travel = null; push?.(); stopCount(); he.begin(); ctx.revert(); gsap.ticker.remove(tick); page.classList.remove('is-loading');
+      alive = false; travel = null; callOff(); push?.(); stopCount(); he.begin(); ctx.revert(); gsap.ticker.remove(tick); page.classList.remove('is-loading');
       window.removeEventListener('keydown', keys, true);
       el.removeEventListener('wheel', block); el.removeEventListener('touchmove', block);
     };

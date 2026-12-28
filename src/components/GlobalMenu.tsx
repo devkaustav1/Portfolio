@@ -1,4 +1,5 @@
 ﻿import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { inTurn } from '../core/turns';
 import { gsap } from 'gsap';
 import { PART2_STAGES, SECTION_AT, scrollUnit, stageHeight } from '../config/motion';
 import type { SectionId } from '../core/smoothScroll';
@@ -9,7 +10,7 @@ const items = ['HOME', 'ABOUT', 'WORK', 'SKILLS', 'SERVICES', 'CONTACT'];
 const targets: SectionId[] = ['top', 'about', 'work', 'skills', 'services', 'contact'];
 /** The film beside each word, by its number in assets/ducks. */
 const FILMS = [0, 5, 1, 2, 3, 4];
-const closedClip = 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)';
+const closedClip = 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)', closed = { clipPath: closedClip, visibility: 'hidden' } as const;
 const openClip = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
 
 /** The little films beside the words only play under a mouse, so only then are they fetched: as soon as it comes near the button. */
@@ -31,7 +32,7 @@ export function GlobalMenu() {
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const hoverTweens = useRef<(gsap.core.Timeline | null)[]>([]);
 
-  useLayoutEffect(() => {
+  useLayoutEffect(() => inTurn(() => {
     const node = root.current;
     if (!node) return;
     reduced.current = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +54,7 @@ export function GlobalMenu() {
         .fromTo('.global-menu-meta', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.2);
     }, node);
     return () => { ctx.revert(); timeline.current = null; document.body.style.overflow = ''; const main = document.querySelector('main'); if (main) main.inert = false; };
-  }, []);
+  }), []);
   useEffect(() => {
     if (root.current) root.current.inert = !open;
     if (open) {
@@ -97,7 +98,7 @@ export function GlobalMenu() {
     window.addEventListener('services-under', update);
     return () => { window.removeEventListener('services-under', update); window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, []);
-  useLayoutEffect(() => {
+  useLayoutEffect(() => inTurn(() => {
     const button = opener.current;
     if (!button) return;
     const menuLabel = button.querySelector('.global-menu-trigger-open');
@@ -106,7 +107,7 @@ export function GlobalMenu() {
     gsap.to(menuLabel, { yPercent: open ? -100 : 0, opacity: open ? 0 : 1, duration, ease: 'power3.out', overwrite: true });
     gsap.to(closeLabel, { yPercent: open ? 0 : 100, opacity: open ? 1 : 0, duration, ease: 'power3.out', overwrite: true });
     return () => { gsap.killTweensOf([menuLabel, closeLabel]); };
-  }, [open]);
+  }), [open]);
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -144,7 +145,7 @@ export function GlobalMenu() {
       el.style.translate = `${((event.clientX - box.left) / box.width - 0.5) * 12}px ${((event.clientY - box.top) / box.height - 0.5) * 10}px`;
     }} onPointerLeave={(event) => { event.currentTarget.style.translate = ''; }}><span className="global-menu-trigger-labels" aria-hidden="true"><span className="global-menu-trigger-open">{roll('Menu')}</span><span className="global-menu-trigger-close">{roll('Close')}</span></span><span className="global-menu-trigger-icon" aria-hidden="true" /></button>
     <button type="button" className={`sound-toggle ${sound ? 'is-on' : ''} ${onArtwork && !open ? 'is-on-artwork' : ''}`} aria-label="Sound" aria-pressed={sound} onClick={() => soundManager.toggle()}><i /><i /><i /><i /></button>
-    <section ref={root} className="global-menu">
+    <section ref={root} className="global-menu" style={closed}>
       <div className="global-menu-logo global-menu-meta"><button className="wordmark" aria-label="Kaustav Dev, home" onClick={() => travel('top')}><span>KD</span><span className="wordmark-dot" aria-hidden="true" /></button></div>
       <nav aria-label="Main navigation" className="global-menu-links">
         {[items.slice(0, 3), items.slice(3)].map((group, col) => <div className="global-menu-column" key={col}>{group.map((label, k) => {

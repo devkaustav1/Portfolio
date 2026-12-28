@@ -61,6 +61,8 @@
       (function () {
         var c = document.getElementById('floor'), Q = 64, D = 1250, words = ['1,204', '0.00', 'N/A', '#REF!', 'TOTAL', 'Q3', '12.5%', 'TBD', '4,096', 'Draft', 'FYI', 'ASAP', '98.1', 'VAT 18%', 'Sync?', '42', '=B7+C7', '0.00'];
         function rand(a, b, c) { var n = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return n - Math.floor(n); }
+        // Its words wait for their typeface, but not for long.
+        var read = false; function spell() { read = true; draw(); }
         function draw() {
           if (!c.isConnected) return;
           var W = c.clientWidth, H = c.clientHeight, K = Math.min(devicePixelRatio || 1, 2), tall = H > W, tip = tall ? .86 : .8, u = tall ? Math.min(W / (Q * 8.7), H / (Q * 13.4)) : Math.min(W / (Q * 14), H / (Q * 7.6));
@@ -72,7 +74,7 @@
           for (j = from; j <= B + .5; j++) line(-X - 6.5, j, X + 6.5, j);
           g.stroke(); for (j = A; j < B; j++) if (see(0, j - .5)[1] > (tall ? 84 : 80)) { head = j; break; }
           g.beginPath(); [[-1, -.5], [1, -.5], [1, .5], [-1, .5]].forEach(function (p) { var a = see(p[0] * (X + 6), head + p[1]); g.lineTo(a[0], a[1]); }); g.closePath(); g.fillStyle = '#e2ded6'; g.fill(); g.strokeStyle = '#b9b3a8'; g.stroke();
-          g.font = "500 15px 'Space Grotesk', system-ui, sans-serif"; g.textBaseline = 'middle';
+          if (!read) return; g.font = "500 15px 'Space Grotesk', system-ui, sans-serif"; g.textBaseline = 'middle';
           for (j = A; j <= B; j++) for (i = -X; i <= X; i++) {
             var name = tall ? j === 1 && Math.abs(i) < 4 || j === 3 && Math.abs(i) < 2 : j === 2 && Math.abs(i) < 6 && i !== 2, top = j === head, text = top ? String.fromCharCode(65 + (i + X) % 26) : rand(i, j, 5) < .6 ? words[Math.floor(rand(i, j, 6) * 18)] : '';
             if (!text || !top && (name || !i && j === (tall ? 5 : 3))) continue;
@@ -92,7 +94,7 @@
           box.style.width = wide * Q * F + 'px'; box.style.height = high * Q * F + 'px'; box.style.fontSize = (high * Q - 18) * F / 1.02 + 'px'; box.style.setProperty('--edge', 2.4 * F + 'px');
           box.style.transform = 'matrix3d(' + [1 / F, 0, 0, 0, W / 2 * wy, H * .6 * wy + S / F, 0, wy, 0, 0, 1, 0, W / 2 * w + x, H * .6 * w + S * z, 0, w].join() + ')';
         }
-        draw(); place(); addEventListener('resize', draw); addEventListener('resize', place); document.fonts.load("500 15px 'Space Grotesk'").then(draw, function () {});
+        draw(); place(); addEventListener('resize', draw); addEventListener('resize', place); document.fonts.load("500 15px 'Space Grotesk'").then(spell, spell); setTimeout(function () { if (!read) spell(); }, 900);
       })();
       // The train: every toy runs along the same loop, a little behind the one in front of it. All of it is left to the browser, so that nothing that loads can make it stutter, until the page stands and a mouse or a finger moves: then the first one runs after it, and the others along the way it took.
       (function () {
@@ -149,7 +151,8 @@
         box.innerHTML = slot + slot + slot;
         var strips = box.querySelectorAll('i'), run = strips[2].animate(units, { duration: LONG, fill: 'forwards' });
         strips[1].animate(tens, { duration: LONG, fill: 'forwards' });
-        if (!still) box.querySelectorAll('b').forEach(function (digit, i) { digit.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 500, delay: i * 50, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }); });
+        // It rolls in from half way, so that the very first picture shows a number already.
+        if (!still) box.querySelectorAll('b').forEach(function (digit, i) { digit.animate([{ transform: 'translateY(45%)' }, { transform: 'none' }], { duration: 500, delay: i * 50, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }); });
         window.counted = function () { window.counted = null; var far = value(Math.min(LONG, run.currentTime || 0)) / 100; strips.forEach(function (strip) { strip.getAnimations().forEach(function (go) { go.cancel(); }); }); return far; };
       })();
     </script>
