@@ -17,6 +17,8 @@ interface Flight {
   cover?: boolean;
   /** The small picture itself. It is not seen while its double is on the way. */
   original?: HTMLElement;
+  /** Where the paper starts, if not behind the small picture. */
+  paper?: Place;
   /** Where the drawing lies in the small one, if it is not in the middle. */
   place?: Position;
   /** How the small picture is turned by the mouse, if it is not a cover on the Work page. */
@@ -96,7 +98,7 @@ export function prepare(): Stage | null {
 if (import.meta.hot) import.meta.hot.dispose(() => stage?.gl.getExtension('WEBGL_lose_context')?.loseContext());
 
 /** `set` takes 0 (small) to 1 (large) and can go both ways. */
-export function startFlight(dialog: HTMLElement, { project, small, large, cover, original, place, leant, lean = [0, 0], back, host, covered }: Flight) {
+export function startFlight(dialog: HTMLElement, { project, small, large, paper, cover, original, place, leant, lean = [0, 0], back, host, covered }: Flight) {
   const s = prepare(), canvas = s ? s.canvas : screen(), W = dialog.clientWidth, H = innerHeight, dpr = s ? Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.2e6 / (W * H))) : 1, turn = leant || turned(project), aside = place?.[1] === undefined ? [0, 0] : [(0.5 - place[1]) * small.w, (0.5 - place[2]!) * small.h];
   const ground = [1, 3, 5].map((i) => parseInt(COLOURS[project][0].slice(i, i + 2), 16) / 255);
   // The drawing, as large as it gets, with as much of its ground as the widest and the tallest frame on the way will show.
@@ -107,8 +109,8 @@ export function startFlight(dialog: HTMLElement, { project, small, large, cover,
   if (cover) { sign.src = logoOf(project); void sign.decode().then(() => { if (gone) return; pen.take(sign); signed = true; }).catch(() => {}); }
   flight.on = flight.busy = true; flight.project = project;
 
-  const rises = !!back && large.y > small.y + small.h, far = Math.hypot(large.x + large.w / 2 - small.x - small.w / 2, large.y + large.h / 2 - small.y - small.h / 2) / Math.hypot(small.w, small.h), lag = LAG * Math.max(0.45, 1 - Math.max(0, far - 0.25) * 0.5) * (W < H ? 0.7 : 1);
-  const grown = (r: Place, by: number): Place => ({ x: r.x - by, y: r.y - by, w: r.w + by * 2, h: r.h + by * 2 }), behind = grown(small, -2), whole = grown({ x: 0, y: 0, w: W, h: H }, 4);
+  const rises = !!back && large.y > small.y + small.h, far = Math.hypot(large.x + large.w / 2 - small.x - small.w / 2, large.y + large.h / 2 - small.y - small.h / 2) / Math.hypot(...(paper ? [large.w, large.h] : [small.w, small.h])), lag = LAG * Math.max(0.45, 1 - Math.max(0, far - 0.25) * 0.5) * (W < H ? 0.7 : 1) * (paper ? 0.26 : 1); // what grows out of a word stays a calm sheet
+  const grown = (r: Place, by: number): Place => ({ x: r.x - by, y: r.y - by, w: r.w + by * 2, h: r.h + by * 2 }), behind = paper || grown(small, -2), whole = grown({ x: 0, y: 0, w: W, h: H }, 4);
   /** Draws a sheet on its way. Kind 0 is plain, 1 the drawing and 2 the logo on it. */
   type Sheet = (from: Place, to: Place, time: number, kind: number, ink: number[], alpha?: number, soft?: number, part?: number[]) => void;
   interface Pen { take: (source: HTMLCanvasElement | HTMLImageElement) => void; clear: () => void; sheet: Sheet }

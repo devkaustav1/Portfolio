@@ -39,7 +39,7 @@ function facts() {
 const capital = (word) => word[0] + word.slice(1).toLowerCase();
 export function words() {
   const { title, text, about, email, socials, services, skills } = facts();
-  const work = studies.map((study) => `<li><h3>${safe(study.name)}</h3><p>${safe(`${study.type}, ${study.year}. ${study.role}. ${study.line}`)}</p><p>${safe(study.note)}</p><p>${(folders(study).length ? folders(study).map(([label, folder]) => [label, `./projects/${folder}/`]) : study.links).map(([label, href]) => `<a href="${safe(href)}">${safe(`${study.name}: ${label}`)}</a>`).join(' ')}</p></li>`).join('');
+  const work = studies.map((study) => `<li><h3>${safe(study.name)}</h3><p>${safe(`${study.type}, ${study.year}. ${study.role}. ${study.line}`)}</p><p>${safe(`The problem: ${study.why.problem}`)}</p><p>${safe(study.note)}</p><p>${(folders(study).length ? folders(study).map(([label, folder]) => [label, `./projects/${folder}/`]) : study.links).map(([label, href]) => `<a href="${safe(href)}">${safe(`${study.name}: ${label}`)}</a>`).join(' ')}</p></li>`).join('');
   return `<main class="words"><h1>${safe(title)}</h1><p>${safe(text)}</p><h2>About me</h2><p>${safe(about)}</p><h2>Work</h2><ul>${work}</ul><h2>What I can offer</h2><ul>${services.map(([name, detail]) => `<li>${capital(name)}: ${safe(detail)}</li>`).join('')}</ul><h2>Skills</h2><p>${safe(skills.join(', '))}</p><h2>Contact</h2><p><a href="mailto:${email}">${email}</a> ${socials.map(([label, href]) => `<a href="${href}">${label}</a>`).join(' ')}</p></main>`;
 }
 
@@ -73,6 +73,6 @@ export const sitemap = (site) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlse
 /** The same in Markdown, for AI tools (llmstxt.org). */
 export function llms(site) {
   const { title, text, email, socials, services, skills } = facts();
-  const work = studies.map((study) => { const [folder] = folders(study).map(([, name]) => name); return `- [${study.name}](${folder ? `${site}/projects/${folder}/` : study.links[0][1]}): ${study.type}, ${study.year}. ${study.role}. ${study.line} ${study.note}`; });
+  const work = studies.map((study) => { const [folder] = folders(study).map(([, name]) => name); return `- [${study.name}](${folder ? `${site}/projects/${folder}/` : study.links[0][1]}): ${study.type}, ${study.year}. ${study.role}. ${study.line} ${study.note}\n  - The problem: ${study.why.problem}\n${study.why.choices.map(([what, reason]) => `  - Decision: ${what}. ${reason}`).join('\n')}\n${study.why.dropped.map(([what, reason]) => `  - Tried and dropped: ${what}. ${reason}`).join('\n')}\n  - What it does now: ${study.why.made.map(([figure, words]) => `${figure} ${words}`).join('. ')}. ${study.why.open}`; });
   return `# ${title}\n\n> ${text}\n\n## Work\n\n${work.join('\n')}\n\n## Services\n\n${services.map(([name, detail]) => `- ${capital(name)}: ${detail}`).join('\n')}\n\n## Skills\n\n${skills.join(', ')}\n\n## Contact\n\n- [Website](${site}/)\n- Email: ${email}\n${socials.map(([label, href]) => `- [${label}](${href})`).join('\n')}\n`;
 }

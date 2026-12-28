@@ -46,13 +46,15 @@ interface Props {
   first: number;
   /** The cover on the Work page: the project unfolds from behind it and goes back there. `away` sends the words beside it out, or calls them back. */
   cover: () => { slot: HTMLElement; away: (gone: boolean) => void } | null;
+  /** Opened by a name whose cover is not there yet: it unfolds out of that name instead. `covered` is called once nothing can be seen of the page underneath. */
+  origin: { name: HTMLElement; covered: () => void } | null;
   /** Called with the project that was open last, before it shrinks. The page underneath can get ready. */
   onLeave: (project: number) => void;
   onClosed: () => void;
 }
 
 /** One project on the whole screen. Its history entry is made by whoever opens it, so the back button closes it. */
-export function ProjectView({ first, cover, onLeave, onClosed }: Props) {
+export function ProjectView({ first, cover, origin, onLeave, onClosed }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [project, setProject] = useState(first);
   const passage = useRef<ReturnType<typeof startFlight> | null>(null), opening = useRef<gsap.core.Timeline | null>(null), turning = useRef<gsap.core.Tween | null>(null), leaving = useRef(false), speaking = useRef<gsap.core.Timeline | null>(null), shown = useRef(first);
@@ -74,15 +76,17 @@ export function ProjectView({ first, cover, onLeave, onClosed }: Props) {
     const el = dialog.current!;
     if (!el.open) el.showModal();
     document.body.style.overflow = 'hidden';
-    const from = cover(), way = calm() || !from ? null : startFlight(el, { project: shown.current, small: placeOf(from.slot), large: pictureNow(), cover: true, original: from.slot, host: canvasNow });
+    const from = cover(), start = { project: shown.current, large: pictureNow(), host: canvasNow }, line = origin && placeOf(origin.name);
+    // Out of a name: the paper starts as a thin line through the word, and the picture as a dot in the middle of it.
+    const way = calm() || !from ? null : startFlight(el, line ? { ...start, small: { x: line.x + line.w / 2 - 4, y: line.y + line.h / 2 - 5, w: 8, h: 10 }, paper: { ...line, y: line.y + line.h / 2 - 1, h: 2 }, covered: origin!.covered } : { ...start, small: placeOf(from.slot), cover: true, original: from.slot });
     if (!way || !from) return () => { document.body.style.overflow = ''; };
-    passage.current = way; el.classList.add('is-over'); from.away(true);
+    passage.current = way; el.classList.add('is-over'); if (!line) from.away(true);
     // The page takes over the moment the cover lies in its place, while the last words still come in.
     const at = { p: 0 }, end = () => { el.classList.remove('is-over'); way.remove(); passage.current = null; };
     const timeline = opening.current = gsap.timeline({ paused: true }).to(at, { p: 1, duration: 1.1, ease: 'none', onUpdate: () => way.set(at.p), onComplete: end }, 0).add(words(), 0.42);
     way.ready(0, () => { timeline.play(); });
-    // Undone and not just stopped: while developing, React starts everything twice, and the words would stay hidden until the end.
-    return () => { timeline.revert(); end(); from.away(false); document.body.style.overflow = ''; };
+    // Undone and not just stopped: while developing, React starts everything twice, and the words would stay hidden until the end. The words of the Work page stay away in between; closing calls them back.
+    return () => { timeline.revert(); end(); document.body.style.overflow = ''; };
   }, []);
 
   const leave = useCallback(() => {

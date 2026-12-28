@@ -52,6 +52,8 @@ export function SelectedWork() {
   const galleryTrigger = useRef<HTMLElement | null>(null);
   const suspended = useRef(false);
   const galleryOpen = useRef(false);
+  /** The name a project opens out of, as long as its cover is not the one that is shown. */
+  const origin = useRef<{ name: HTMLElement; covered: () => void } | null>(null);
   const reduced = useRef(false);
   const inView = useRef(false);
   /** Two projects over each other: `b` comes in over `a`, from below (`way` 1) or from above. Everything that belongs to a project moves by this. */
@@ -247,20 +249,20 @@ export function SelectedWork() {
     const last = mouse.current, dx = e.clientX - last.x, dy = e.clientY - last.y, still = Math.abs(dx) + Math.abs(dy) < 2, leaving = dx < 0 && -dx > Math.abs(dy) * 0.5; // on the way to the picture, not choosing
     last.x = e.clientX; last.y = e.clientY;
     if (e.pointerType !== 'mouse' || still || leaving || index === chosen.current || performance.now() - last.moved < 180) return;
-    intent.current = window.setTimeout(() => pick(index), 70); // names that are only crossed do not count
+    intent.current = window.setTimeout(() => { fetchFirst(index); pick(index); }, 110); // names that are only crossed do not count
   };
-  /** A project that is only just being chosen comes into its place first, in a hurry, and then opens. A picture that is still loading gets a moment too. */
+  /** A project that is only just being chosen comes into its place first, at its own pace, and then opens. A picture that is still loading gets a moment too. */
   const away = (gone: boolean) => { section.current?.toggleAttribute('data-away', gone); }; // the words beside the cover
   const openGallery = (since = performance.now()) => {
     clearTimeout(intent.current); clearTimeout(asked.current); asked.current = 0;
     if (galleryOpen.current) return;
     // Clicked while the cover was still on its way: that ends first, and so does the opening if somebody scrolls off instead.
     const st = scroll.current, place = st ? st.start + scrollUnit() * SECTION_AT.work : 0, short = place - window.scrollY, waited = performance.now() - since;
+    origin.current = null;
     if (waited > 5000 || short > 2 && waited > 1500) { arriving.current = false; away(false); return; }
-    const move = slide.current, late = !reduced.current && performance.now() - since < 350, sliding = move?.isActive() && move.progress() < 0.65;
-    if (move && sliding) move.timeScale(2.4);
-    // The words go at once. The project is set up behind that, which takes a slow phone a moment.
-    else if (!reduced.current) away(true);
+    const move = slide.current, late = !reduced.current && performance.now() - since < 350, sliding = move?.isActive() && move.progress() < 0.5; // by then it is all but there
+    // The words stay until the cover has landed, and then go at once. The project is set up behind that, which takes a slow phone a moment.
+    if (!sliding && !reduced.current) away(true);
     void loadView();
     if (short > 2 && !arriving.current) { arriving.current = true; glideTo(place + 2, Math.min(.6, .22 + short / scrollUnit())); }
     if (short > 2 || sliding || !page || (late && !fetchFirst(chosen.current).there)) { asked.current = window.setTimeout(() => openGallery(since), 16); return; }
@@ -271,14 +273,29 @@ export function SelectedWork() {
     const open = () => { setOpenProject(chosen.current); announce(); };
     if (reduced.current) open(); else requestAnimationFrame(() => setTimeout(open));
   };
+  /** A click on a name whose cover is not even on its way. It does not slide in first: the project unfolds out of the name, over everything, and the page underneath follows unseen. */
+  const openName = (index: number, button: HTMLElement) => {
+    if (galleryOpen.current) return;
+    if (reduced.current || index === chosen.current || !page) { pick(index); openGallery(); return; }
+    clearTimeout(intent.current); clearTimeout(asked.current); asked.current = 0; arriving.current = false; away(false);
+    fetchFirst(index); galleryTrigger.current = button; galleryOpen.current = true;
+    origin.current = { name: button.querySelector<HTMLElement>('.work-name')!, covered: () => { origin.current = null; follow(index); away(true); } };
+    window.history.pushState({ project: true }, '');
+    effects.project(true);
+    setOpenProject(index); announce();
+  };
   const cover = useCallback(() => { const slot = coverSlot.current; return slot?.offsetWidth ? { slot, away } : null; }, []);
   /** The page underneath goes to the project that was looked at last. */
+  const follow = useCallback((index: number) => {
+    const st = scroll.current, change = index !== chosen.current, open = galleryOpen.current;
+    galleryOpen.current = false; choose(index, true); galleryOpen.current = open;
+    if (st && (change || window.scrollY < st.start + scrollUnit() * SECTION_AT.work)) cutTo(st.start + scrollUnit() * (SECTION_AT.work + WORK_RANGE * projectScrollProgress(index)));
+  }, [choose]);
   const leaveGallery = useCallback((index: number) => {
     galleryOpen.current = false; effects.project(false);
-    const st = scroll.current, change = index !== chosen.current;
-    choose(index, true); // the project shrinks onto it, so it is there already
-    if (st && change) cutTo(st.start + scrollUnit() * (SECTION_AT.work + WORK_RANGE * projectScrollProgress(index)));
-  }, [choose]);
+    if (origin.current) origin.current = null; // called back before it covered the page: that stays as it is
+    else follow(index); // the project shrinks onto its cover, so that is there already
+  }, [follow]);
   const closedGallery = useCallback(() => { setOpenProject(null); away(false); announce(); requestAnimationFrame(() => (galleryTrigger.current?.isConnected ? galleryTrigger.current : document.querySelector<HTMLElement>('.work-actions button'))?.focus({ preventScroll: true })); }, []);
   return <>
     <section className="skills-static" id="skills" aria-label="Design toolkit"><h2>What&apos;s in my design toolkit?</h2><ul ref={toys}>{skillNames.map((name) => <li key={name}><canvas width={240} height={240} aria-hidden="true" /><span>{name}</span></li>)}</ul></section>
@@ -301,10 +318,10 @@ export function SelectedWork() {
       <nav className="work-projects" aria-label="Select a project" ref={names}>
         {/* Portrait screens turn this list into a wheel that keeps the current name level with the artwork. */}
         <div className="work-roller" ref={roller} style={{ '--roll': 0.5 / P.length } as React.CSSProperties}>
-          {P.map((project, i) => <div className="work-mask" key={project[0]} style={{ '--d': Math.abs(i - active) } as React.CSSProperties}><div className="work-name-inner"><button className={`work-project ${active === i ? 'is-active' : ''}`} aria-current={active === i ? 'true' : undefined} onPointerMove={(e) => hover(e, i)} onPointerLeave={() => clearTimeout(intent.current)} onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) pick(i); }} onClick={() => { pick(i); openGallery(); }}><span className="work-marker" /><span className={project[0].length > 10 ? 'work-name is-long' : 'work-name'}>{project[0]}</span></button></div></div>)}
+          {P.map((project, i) => <div className="work-mask" key={project[0]} style={{ '--d': Math.abs(i - active) } as React.CSSProperties}><div className="work-name-inner"><button className={`work-project ${active === i ? 'is-active' : ''}`} aria-current={active === i ? 'true' : undefined} onPointerMove={(e) => hover(e, i)} onPointerLeave={() => clearTimeout(intent.current)} onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) pick(i); }} onClick={(e) => openName(i, e.currentTarget)}><span className="work-marker" /><span className={project[0].length > 10 ? 'work-name is-long' : 'work-name'}>{project[0]}</span></button></div></div>)}
         </div>
       </nav>
     </section>
-    {openProject !== null && page && <page.ProjectView first={openProject} cover={cover} onLeave={leaveGallery} onClosed={closedGallery} />}
+    {openProject !== null && page && <page.ProjectView first={openProject} cover={cover} origin={origin.current} onLeave={leaveGallery} onClosed={closedGallery} />}
   </>;
 }

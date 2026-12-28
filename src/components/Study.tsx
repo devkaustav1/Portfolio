@@ -8,7 +8,7 @@ import '../styles/study.css';
 export interface Picture { src: string; alt: string; size: number[] }
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const there = (event: SyntheticEvent) => event.currentTarget.closest('figure')!.classList.add('is-there');
-const CHAPTERS: [key: string, title: string][] = [['idea', 'Idea'], ['breakdown', 'Breakdown'], ['system', 'Design system'], ['screens', 'Screens'], ['end', 'Outcome']];
+const CHAPTERS: [key: string, title: string][] = [['idea', 'Idea'], ['process', 'Process'], ['breakdown', 'Breakdown'], ['system', 'Design system'], ['screens', 'Screens'], ['end', 'Outcome']];
 
 /** Every recording is packed twice or three times (projects/_kit/films.py). A browser takes the first kind that it can play, and the last one plays everywhere. */
 const packs = (wide: number) => [['-av1', 'av01.0.05M.08'], [wide > 800 && innerWidth < 900 ? '-small' : '', 'avc1.640028']];
@@ -32,7 +32,7 @@ interface Props { slug: string; study: StudyData; art: ReactNode; next: ReactNod
 export function Study({ slug, study, art, next, nextColours, scroller, zoom }: Props) {
   // `plain`: the page shows its own pictures, because the sheets cannot run here.
   const sheets = useRef<Sheets | null>(null), root = useRef<HTMLDivElement>(null), [on, setOn] = useState(0), [plain, setPlain] = useState(false), base = `./assets/work/${slug}/`;
-  const list = CHAPTERS.filter(([key]) => study.gallery.some(([chapter]) => chapter === key));
+  const list = CHAPTERS.filter(([key]) => key === 'process' || study.gallery.some(([chapter]) => chapter === key));
 
   // The chapter that fills most of the screen is the open one.
   useEffect(() => {
@@ -64,6 +64,16 @@ export function Study({ slug, study, art, next, nextColours, scroller, zoom }: P
     </figure>;
   };
 
+  const { problem, fact: [figure, words, source, url], choices: decided, dropped, made, open } = study.why;
+  /** The part that is there to be read. */
+  const process = <>
+    <div className="case-problem"><h3>The problem</h3><p>{problem}</p><div><b>{figure}</b><span>{words}{url && <a href={url} target="_blank" rel="noreferrer">{source}</a>}</span></div></div>
+    <div className="case-choices"><h3>What I decided, and why</h3><dl>{decided.map(([what, reason]) => <div key={what}><dt>{what}</dt><dd>{reason}</dd></div>)}</dl></div>
+    <h3 className="case-heading">What I tried, and dropped</h3>
+    {dropped.map(([what, reason, file]) => <div className="case-dropped" key={what}>{file ? tile(['process', 'early', file, what, 'half']) : <p className="case-struck" aria-hidden="true"><s>{what}</s></p>}<h4 className={file ? undefined : 'only-read'}>{what}</h4><p>{reason}</p></div>)}
+  </>;
+  const outcome = <div className="case-made"><h3>What it does now</h3><ul>{made.map(([figure, words]) => <li key={words}><b>{figure}</b><span>{words}</span></li>)}</ul><p>{open}</p></div>;
+
   return <div className={`case ${plain ? 'is-plain' : ''}`} ref={root}>
     <div className="project-art">{art}</div>
     <header className="case-panel">
@@ -76,6 +86,7 @@ export function Study({ slug, study, art, next, nextColours, scroller, zoom }: P
     <div className="case-media">
       {list.map(([key, title]) => <section className="case-chapter" key={key} aria-label={title}>
         <p className="case-label"><b>{title}</b>{study.panel[key]}</p>
+        {key === 'process' ? process : key === 'end' ? outcome : null}
         {study.gallery.filter(([chapter]) => chapter === key).map(tile)}
       </section>)}
       <div className="case-tile is-next" style={nextColours}>{next}</div>

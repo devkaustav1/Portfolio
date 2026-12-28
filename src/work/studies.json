@@ -98,11 +98,62 @@
   ],
   "line": "Hearing aids for people who are done hiding them.",
   "panel": {
-   "idea": "Quiet goes in. Loud comes out.",
-   "system": "Loud type, one flat colour per scene.",
-   "screens": "The bass comes first. The high notes come last.",
-   "end": "Four finishes, each with its own page.",
-   "breakdown": "Opened up, and closed again."
+   "idea": "Made to be seen, because hiding is the problem.",
+   "system": "One flat colour per scene, so the device stands out.",
+   "screens": "You hear the loss before you read about it.",
+   "breakdown": "Every part is modelled, so it can be believed.",
+   "end": "Colour first, and an audiologist before any price.",
+   "process": "Why it looks like this, and what I dropped."
+  },
+  "why": {
+   "problem": "People wait years before they wear a hearing aid. Stigma is one reason, and brands that promise “nobody will notice” agree with it.",
+   "fact": [
+    "8.9 years",
+    "on average, from needing a hearing aid to wearing one",
+    "Simpson and others, Ear and Hearing, 2019",
+    "https://doi.org/10.1097/AUD.0000000000000641"
+   ],
+   "choices": [
+    [
+     "Colour before technology",
+     "We choose glasses to be seen in. So the first choice here is a finish, and the technology comes later."
+    ],
+    [
+     "A song instead of a chart",
+     "A hearing test chart is hard to read. A song that comes back, first the bass and last the high notes, needs no explaining."
+    ],
+    [
+     "“Check your hearing”, not “Buy”",
+     "It is a medical product. Every way to one leads through an audiologist."
+    ]
+   ],
+   "dropped": [
+    [
+     "A drawing in live 3D",
+     "It looked like an illustration, and nobody believes in an illustration. I modelled the device again and lit it like a product photo.",
+     "early-drawing"
+    ],
+    [
+     "A sentence with missing letters",
+     "You had to solve it like homework. Music does the same job without reading.",
+     "early-sentence"
+    ]
+   ],
+   "made": [
+    [
+     "4 finishes",
+     "come before any technical detail, each with page colours of its own"
+    ],
+    [
+     "1 song",
+     "lets anybody hear what gets lost, and what comes back"
+    ],
+    [
+     "5.0 : 1",
+     "is the lowest text contrast. The standard asks for 4.5"
+    ]
+   ],
+   "open": "Not tested yet. I would show it to people who wear hearing aids, and watch which finish they pick."
   },
   "size": {
    "desk": [
@@ -152,6 +203,14 @@
    "screen": [
     1600,
     1200
+   ],
+   "early-drawing": [
+    1600,
+    1000
+   ],
+   "early-sentence": [
+    1600,
+    1000
    ]
   }
  },
@@ -248,10 +307,59 @@
   ],
   "line": "Tea from one small plot, with the plot printed on the tin.",
   "panel": {
-   "idea": "Somebody grew this. Say where.",
-   "system": "The palette is tea, from water to monsoon.",
-   "screens": "The story fades at every step of the trade.",
-   "end": "A code under the tin finds the plot."
+   "idea": "The plot stays on the tin, up to the kitchen.",
+   "system": "The colours of tea, from water to monsoon.",
+   "screens": "The story gets shorter at every step of the trade.",
+   "end": "A code under the tin finds the plot.",
+   "process": "What the trade removes, and how I keep it."
+  },
+  "why": {
+   "problem": "Small growers make almost half of Assam’s tea. Their leaf is mixed long before it is sold, so the buyer never learns who grew it.",
+   "fact": [
+    "48%",
+    "of Assam’s tea comes from small growers",
+    "Indian Journal of Extension Education, 2024",
+    "https://epubs.icar.org.in/index.php/IJEE/article/download/175471/65079/518266"
+   ],
+   "choices": [
+    [
+     "The plot is bigger than the brand",
+     "It is the one fact the trade removes, so it is the largest thing on the tin."
+    ],
+    [
+     "A sentence that loses its words",
+     "A diagram of the supply chain needs study. Here you watch the story get shorter at every step."
+    ],
+    [
+     "The price is split in the open",
+     "The page shows who gets what, and says that 42% for the grower is only my proposal."
+    ]
+   ],
+   "dropped": [
+    [
+     "Growers with names",
+     "They would have been invented people who look real. The tin shows a plot number instead."
+    ],
+    [
+     "One colour for all text",
+     "The page steeps from clear to dark, and dark text sank in it. Now the text turns cream where both can be read."
+    ]
+   ],
+   "made": [
+    [
+     "4 harvests",
+     "told apart by their tin and the colour in the cup"
+    ],
+    [
+     "1 code",
+     "under the tin leads back to the plot"
+    ],
+    [
+     "5.9 : 1",
+     "is the lowest text contrast, on water that changes colour"
+    ]
+   ],
+   "open": "Not tested yet. First I would ask small growers whether they want their plot on a tin at all."
   },
   "size": {
    "desk": [
@@ -304,10 +412,11 @@
   "name": "Budge",
   "line": "An agency site that says one thing, in type that moves.",
   "panel": {
-   "idea": "Say one thing. Everything else moves over.",
+   "idea": "The headline proves the promise.",
    "system": "One variable font does all the work.",
-   "screens": "Each service gets one word and one object.",
-   "end": "One question, one button."
+   "screens": "One word and one object for each service.",
+   "end": "One question is enough to start.",
+   "process": "Ten seconds, and what I spend them on."
   },
   "client": "Self-initiated",
   "type": "Agency website",
@@ -398,6 +507,54 @@
     "https://www.figma.com/proto/soSCpGC2sMWPtQiMTR9bYZ/Four-brand-concepts?page-id=14%3A2&node-id=13-345&starting-point-node-id=13%3A345&scaling=scale-down"
    ]
   ],
+  "why": {
+   "problem": "A web page has about ten seconds to prove that it is worth staying. Many studio sites spend them on a list of everything they do.",
+   "fact": [
+    "10 seconds",
+    "is the first, harsh test a web page has to pass",
+    "Nielsen Norman Group",
+    "https://www.nngroup.com/articles/how-long-do-users-stay-on-web-pages/"
+   ],
+   "choices": [
+    [
+     "The headline keeps the promise",
+     "Budge makes room for one idea. So an object walks in and the letters move aside, before you have read a word."
+    ],
+    [
+     "One object for each service",
+     "A mark, windows, a spring and a ball say what it is about before the text does."
+    ],
+    [
+     "One question to start",
+     "A first contact does not need a brief. The form only asks what needs room."
+    ]
+   ],
+   "dropped": [
+    [
+     "Elbow Room",
+     "My first name for it. Several design firms already use it, and Budge says the same in one word."
+    ],
+    [
+     "Letters that move alone",
+     "Every letter changed its own width, and the line wobbled. Now they share one fixed width."
+    ]
+   ],
+   "made": [
+    [
+     "4 services",
+     "each explained by one word, one line and one object"
+    ],
+    [
+     "1 question",
+     "stands between a visitor and a first call"
+    ],
+    [
+     "5.9 : 1",
+     "is the lowest text contrast. The standard asks for 4.5"
+    ]
+   ],
+   "open": "Not tested yet. I would ask people who hire studios what Budge does, after ten seconds."
+  },
   "size": {
    "desk": [
     1600,
@@ -449,10 +606,11 @@
   "name": "Nao",
   "line": "Freight made clear: where your box is, and what it costs.",
   "panel": {
-   "idea": "The name means ship. So it starts with one.",
-   "system": "Three cuts make the N.",
-   "screens": "From the deck to the clouds.",
-   "end": "Type a number. It checks itself."
+   "idea": "The name means ship, so it starts with one.",
+   "system": "Lime is only for our boxes and what you can press.",
+   "screens": "The journey explains the service.",
+   "end": "The tracker catches a typo before the search.",
+   "process": "Two questions, and the way to answer them."
   },
   "client": "Self-initiated",
   "type": "Freight company",
@@ -551,6 +709,56 @@
     "./projects/nao/index.html"
    ]
   ],
+  "why": {
+   "problem": "Whoever ships goods has two questions: where is it, and what does it cost? Freight sites tend to answer with a list of services.",
+   "fact": [
+    "7.97%",
+    "of India’s GDP went into moving goods in 2023-24",
+    "NCAER for DPIIT",
+    "https://ncaer.org/wp-content/uploads/2025/09/NCAER_Logistic_Study_Report_Sept2025.pdf"
+   ],
+   "choices": [
+    [
+     "The scroll unloads the ship",
+     "One box goes from the deck to the road, so you have seen the service before the first paragraph."
+    ],
+    [
+     "The box number checks itself",
+     "Its last digit is worked out from the ten before it. So a typo is caught before anybody searches."
+    ],
+    [
+     "Bad news comes with a way out",
+     "A held box names the missing paper and has one button to send it."
+    ]
+   ],
+   "dropped": [
+    [
+     "A box on a hook",
+     "A good picture, but it has been done, and it said nothing about Nao. The name means ship, so now it starts with one.",
+     "early-hook"
+    ],
+    [
+     "A name that is a pun",
+     "It was called Tarewell, after tare weight, and every line was a joke. Now the site says plainly what it does.",
+     "early-pun"
+    ]
+   ],
+   "made": [
+    [
+     "2 questions",
+     "get a tool each: a tracker and a quote"
+    ],
+    [
+     "1 digit",
+     "stops a wrong box number before the search"
+    ],
+    [
+     "7.4 : 1",
+     "is the lowest text contrast. The standard asks for 4.5"
+    ]
+   ],
+   "open": "Not tested yet. I would watch somebody look for a late box, and see whether they call or type."
+  },
   "size": {
    "desk": [
     1600,
@@ -603,6 +811,14 @@
    "system-digit": [
     1600,
     1200
+   ],
+   "early-hook": [
+    1600,
+    1000
+   ],
+   "early-pun": [
+    1600,
+    1000
    ]
   }
  },
@@ -610,10 +826,11 @@
   "name": "Loads",
   "line": "A laundry site that washes its own headline as you scroll.",
   "panel": {
-   "idea": "The words are the laundry.",
-   "system": "One wide font, sewn from cloth.",
-   "screens": "Scroll to wash, dry and fold.",
-   "end": "Pick a day. That is the whole form."
+   "idea": "The headline shows the whole service.",
+   "system": "A colour for every stage of the wash.",
+   "screens": "Wash, dry and fold, moved by your scroll.",
+   "end": "A day is the whole form.",
+   "process": "Why the words are the laundry."
   },
   "client": "Self-initiated",
   "type": "Service company",
@@ -704,6 +921,54 @@
     "https://www.figma.com/proto/soSCpGC2sMWPtQiMTR9bYZ/Four-brand-concepts?page-id=15%3A2&node-id=16-235&starting-point-node-id=16%3A235&scaling=scale-down"
    ]
   ],
+  "why": {
+   "problem": "Laundry services tend to sell with baskets, bubbles and price tables, so they blur together, and nobody remembers which one it was.",
+   "fact": [
+    "49%",
+    "of 600 people spend over three hours a week on laundry, says a company that sells laundry",
+    "Poplin",
+    "https://poplin.co/blog/loads-of-stress-new-poplin-survey-reveals-the-hidden-impact-of-laundry-on-american-life"
+   ],
+   "choices": [
+    [
+     "The headline is the laundry",
+     "Wash, dry and fold are the whole service. Twelve letters go through all three while you scroll."
+    ],
+    [
+     "A day instead of a form",
+     "What people want to know is when it is back. One tap on a day answers that."
+    ],
+    [
+     "Red means one thing",
+     "It is only for pegs and for the day you chose, so your choice is easy to find."
+    ]
+   ],
+   "dropped": [
+    [
+     "Real cloth physics",
+     "Folding real cloth is slow to compute. A simple bend looks close enough, and the scroll stays smooth."
+    ],
+    [
+     "3D first, words later",
+     "On a phone the first words took 2.8 seconds or more. Now they come first, and the cloth follows."
+    ]
+   ],
+   "made": [
+    [
+     "1 tap",
+     "on a day shows when the bag leaves and when it is back"
+    ],
+    [
+     "1.0 s",
+     "until the first words on a phone, in Google’s speed test. It was 2.8 or more"
+    ],
+    [
+     "4.6 : 1",
+     "is the lowest text contrast. The standard asks for 4.5"
+    ]
+   ],
+   "open": "Not tested yet. I would ask people who send their laundry out whether a day is enough to start."
+  },
   "size": {
    "desk": [
     1600,
@@ -755,11 +1020,11 @@
   "name": "Unhold",
   "line": "See why an invoice is stuck, and who can get it paid.",
   "panel": {
-   "idea": "Ask why until something can be done.",
+   "idea": "From “on hold” to an amount you can pay.",
    "system": "Grey, until something is wrong.",
    "screens": "Flow, invoice, reason, fix.",
-   "end": "Pay, and never go under the floor.",
-   "breakdown": "What I chose, and what I left out."
+   "end": "You see what stays in the bank before you pay.",
+   "process": "What a label hides, and what a line shows."
   },
   "client": "Self-initiated",
   "type": "Finance app",
@@ -780,18 +1045,10 @@
     "From the number to the reason"
    ],
    [
-    "breakdown",
-    "system",
-    "system-why",
-    "Three ways to draw a hold",
-    "half"
-   ],
-   [
-    "breakdown",
+    "process",
     "system",
     "system-screen",
-    "One screen, four decisions",
-    "half"
+    "One screen, four decisions"
    ],
    [
     "system",
@@ -864,6 +1121,56 @@
     "./projects/unhold/app.html"
    ]
   ],
+  "why": {
+   "problem": "“On hold” is where many invoice tools stop. Whoever pays sees a label, whoever knows the answer sees nothing, and the supplier waits.",
+   "fact": [
+    "22%",
+    "of invoices need extra work at the average company. The best get by with 9%",
+    "Thomson Reuters",
+    "https://europe.thomsonreuters.com/blog/3-ap-metrics-that-matter"
+   ],
+   "choices": [
+    [
+     "A line, not a status",
+     "It runs from the step where an invoice stopped to the person who can move it. Thicker means more money."
+    ],
+    [
+     "Ask why until there is an amount",
+     "Billed 200, received 192. A reason only helps if it ends in something you can pay or send."
+    ],
+    [
+     "Grey until something is wrong",
+     "Red marks the problem and ice blue the way out. Nothing else asks for attention."
+    ]
+   ],
+   "dropped": [
+    [
+     "Blocks and lists",
+     "Both show how much is stuck, but not where or with whom. My first blocks were amber, and looked like an alarm.",
+     "system-why"
+    ],
+    [
+     "Three papers side by side",
+     "My first concept. It explained one invoice well, but not where most of the money was stuck.",
+     "early-papers"
+    ]
+   ],
+   "made": [
+    [
+     "4 whys",
+     "lead from “on hold” to the exact amount to pay"
+    ],
+    [
+     "1 button",
+     "ends every hold, with that amount written on it"
+    ],
+    [
+     "5.0 : 1",
+     "is the lowest text contrast. The standard asks for 4.5"
+    ]
+   ],
+   "open": "Not tested yet. I would sit with people who pay invoices every week, and see whether real holds end like this."
+  },
   "size": {
    "desk": [
     1600,
@@ -872,10 +1179,6 @@
    "walkthrough": [
     1280,
     800
-   ],
-   "system-why": [
-    1600,
-    1200
    ],
    "system-screen": [
     1600,
@@ -916,6 +1219,14 @@
    "tablet": [
     1600,
     1200
+   ],
+   "system-why": [
+    1600,
+    1200
+   ],
+   "early-papers": [
+    1600,
+    1200
    ]
   }
  },
@@ -944,20 +1255,6 @@
     "mock",
     "passes",
     "Every event is a pass"
-   ],
-   [
-    "breakdown",
-    "system",
-    "system-why",
-    "First version, and now",
-    "half"
-   ],
-   [
-    "breakdown",
-    "system",
-    "system-pass",
-    "The pass, layer by layer",
-    "half"
    ],
    [
     "system",
@@ -1013,9 +1310,9 @@
    ],
    [
     "end",
-    "mock",
-    "before",
-    "The first version"
+    "system",
+    "system-why",
+    "First version, and now"
    ]
   ],
   "year": "2024",
@@ -1033,10 +1330,58 @@
   "line": "What’s on tonight, and a pass that gets you in.",
   "panel": {
    "idea": "Open the app, see tonight.",
-   "system": "One green app. A loud colour pair for every club.",
-   "screens": "Save a seat, show it at the door.",
-   "end": "The version I started from.",
-   "breakdown": "What changed, and why."
+   "system": "One green app, a colour pair for every club.",
+   "screens": "A desk for the clubs, with a door count.",
+   "end": "From one and a half events to five.",
+   "process": "What was wrong with my first version."
+  },
+  "why": {
+   "problem": "My first redesign was tidy. But every event looked the same, few of them fitted on the screen, and two at the same hour went unnoticed.",
+   "fact": [
+    "1½ events",
+    "on the first screen of my own first version"
+   ],
+   "choices": [
+    [
+     "The event is a pass",
+     "A campus evening ends with something you show at a door. So the card, the page and the ticket are one object."
+    ],
+    [
+     "A colour for every club",
+     "You know who is hosting before you read the name."
+    ],
+    [
+     "Overlaps speak up",
+     "If two saved events clash, My week says so, and by how many minutes."
+    ]
+   ],
+   "dropped": [
+    [
+     "Three tabs, three buttons",
+     "My first version. You had to sort events by time before you saw one, and every card repeated its buttons.",
+     "before"
+    ],
+    [
+     "Passes that hide each other",
+     "The stack covered the details. Time, name and place moved to the top half, so every pass can be read.",
+     "system-pass"
+    ]
+   ],
+   "made": [
+    [
+     "5 events",
+     "on the first screen, where it used to be one and a half"
+    ],
+    [
+     "13 sizes",
+     "checked, from 320 to 1920 pixels wide, with no sideways scrolling"
+    ],
+    [
+     "43 KB",
+     "for the whole app, fonts included"
+    ]
+   ],
+   "open": "Not tested with students yet. I would ask them on a Friday what they are doing tonight, and time the answer."
   },
   "size": {
    "trio": [
@@ -1048,14 +1393,6 @@
     1040
    ],
    "passes": [
-    1600,
-    1200
-   ],
-   "system-why": [
-    1600,
-    1200
-   ],
-   "system-pass": [
     1600,
     1200
    ],
@@ -1091,7 +1428,15 @@
     1600,
     1200
    ],
+   "system-why": [
+    1600,
+    1200
+   ],
    "before": [
+    1600,
+    1200
+   ],
+   "system-pass": [
     1600,
     1200
    ]
@@ -1200,10 +1545,59 @@
   ],
   "line": "Two college fests, each drawn as a world of its own.",
   "panel": {
-   "idea": "A labyrinth, and a torch.",
-   "system": "One statue, dressed for every event.",
-   "screens": "Every page is something to play with.",
-   "end": "Tecnoesis: one portal, one robot."
+   "idea": "A labyrinth you walk through with a torch.",
+   "system": "One statue, dressed for every module.",
+   "screens": "One thing to do on each page.",
+   "end": "Tecnoesis gets a world of its own.",
+   "process": "Keep the noise, and lead somewhere."
+  },
+  "why": {
+   "problem": "The first versions were full of energy and of everything else: stock pictures, placeholder words, repeated cards. Nothing led you anywhere.",
+   "fact": [
+    "5 times",
+    "the same card on one page of the first version"
+   ],
+   "choices": [
+    [
+     "One thing to do on each page",
+     "Drag the windows, dress the statue, find six letters in the dark. One task leads you on."
+    ],
+    [
+     "One statue, dressed for each module",
+     "Glasses, microphone, camera or lightning say which one it is before the name does."
+    ],
+    [
+     "A world for each fest",
+     "Incandescence is flat colour and hard lines. Tecnoesis is light in the dark. You always know where you are."
+    ]
+   ],
+   "dropped": [
+    [
+     "The same card, five times",
+     "Every module had the same name and the same face. Now each has its own name, colour and kit.",
+     "early-cards"
+    ],
+    [
+     "Stock pictures",
+     "The figure in the portal could have belonged to any fest. Now a drawn robot stands there and watches your pointer.",
+     "early-portal"
+    ]
+   ],
+   "made": [
+    [
+     "4 modules",
+     "told apart by what the statue wears"
+    ],
+    [
+     "6 letters",
+     "to find in the dark turn the theme into a place"
+    ],
+    [
+     "2 fests",
+     "that share a campus, and nothing else"
+    ]
+   ],
+   "open": "The refined version is not tested yet. I would watch somebody look for one event on a phone, and count the wrong turns."
   },
   "size": {
    "incandescence": [
@@ -1253,6 +1647,14 @@
    "system-tecnoesis": [
     1600,
     1200
+   ],
+   "early-cards": [
+    1600,
+    1000
+   ],
+   "early-portal": [
+    1600,
+    1000
    ]
   }
  }
