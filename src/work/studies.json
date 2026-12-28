@@ -1190,14 +1190,6 @@
   "note": "A new version of my 2024 and 2025 fest designs. The originals are in Figma.",
   "links": [
    [
-    "Incandescence",
-    "./projects/fests/index.html"
-   ],
-   [
-    "Tecnoesis",
-    "./projects/tecnoesis/index.html"
-   ],
-   [
     "Figma, 2025",
     "https://www.figma.com/design/ZLU2NljoBs4V3yZmfv0RGV/Incand-25"
    ],
@@ -1206,7 +1198,7 @@
     "https://www.figma.com/design/hr56x5nueM5JkAlsJiwAFy/Tecno"
    ]
   ],
-  "line": "Two college fests, turned into websites you can play with.",
+  "line": "Two college fests, each drawn as a world of its own.",
   "panel": {
    "idea": "A labyrinth, and a torch.",
    "system": "One statue, dressed for every event.",

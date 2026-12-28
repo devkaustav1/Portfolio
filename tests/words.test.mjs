@@ -6,7 +6,7 @@ import { card, data, projects, sitemap, words } from '../tools/words.mjs';
 const site = 'https://example.org', at = (path) => new URL(`../${path}`, import.meta.url);
 
 test('the text for search engines names every project and links to pages that exist', () => {
-  const text = words(); assert.equal(text.match(/<h1>/g).length, 1); assert.equal(projects.length, 9);
+  const text = words(); assert.equal(text.match(/<h1>/g).length, 1); assert.equal(projects.length, 7);
   for (const { folder, name } of projects) {
     assert.ok(text.includes(`href="./projects/${folder}/"`), folder); assert.ok(text.includes(name), name);
     assert.ok(sitemap(site).includes(`<loc>${site}/projects/${folder}/</loc>`), folder);

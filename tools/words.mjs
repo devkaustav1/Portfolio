@@ -10,7 +10,7 @@ const safe = (text) => String(text).replace(/&(?!\w+;)/g, '&amp;').replace(/</g,
 const must = (value, what) => { if (!value?.length) throw new Error(`tools/words.mjs cannot find ${what} any more`); return value; };
 
 const studies = Object.values(JSON.parse(read('src/work/studies.json')));
-/** The projects as folders under /projects. Most have one, the festivals have two. */
+/** The projects as folders under /projects. The festivals have none: their designs are in Figma. */
 const folders = (study) => study.links.map(([label, href]) => [label, /^\.\/projects\/([^/]+)\/index\.html$/.exec(href)?.[1]]).filter(([, folder]) => folder);
 export const projects = studies.flatMap((study) => folders(study).map(([label, folder], _, list) => ({ folder, name: list.length > 1 ? label : study.name, study })));
 
@@ -29,7 +29,7 @@ function facts() {
 /** The whole page as plain text with links. React takes its place. */
 export function words() {
   const { title, text, about, email, socials, services, skills } = facts(), capital = (word) => word[0] + word.slice(1).toLowerCase();
-  const work = studies.map((study) => `<li><h3>${safe(study.name)}</h3><p>${safe(`${study.type}, ${study.year}. ${study.role}. ${study.line}`)}</p><p>${safe(study.note)}</p><p>${folders(study).map(([label, folder]) => `<a href="./projects/${folder}/">${safe(`${study.name}: ${label}`)}</a>`).join(' ')}</p></li>`).join('');
+  const work = studies.map((study) => `<li><h3>${safe(study.name)}</h3><p>${safe(`${study.type}, ${study.year}. ${study.role}. ${study.line}`)}</p><p>${safe(study.note)}</p><p>${(folders(study).length ? folders(study).map(([label, folder]) => [label, `./projects/${folder}/`]) : study.links).map(([label, href]) => `<a href="${safe(href)}">${safe(`${study.name}: ${label}`)}</a>`).join(' ')}</p></li>`).join('');
   return `<main class="words"><h1>${safe(title)}</h1><p>${safe(text)}</p><h2>About me</h2><p>${safe(about)}</p><h2>Work</h2><ul>${work}</ul><h2>What I can offer</h2><ul>${services.map(([name, detail]) => `<li>${capital(name)}: ${safe(detail)}</li>`).join('')}</ul><h2>Skills</h2><p>${safe(skills.join(', '))}</p><h2>Contact</h2><p><a href="mailto:${email}">${email}</a> ${socials.map(([label, href]) => `<a href="${href}">${label}</a>`).join(' ')}</p></main>`;
 }
 
