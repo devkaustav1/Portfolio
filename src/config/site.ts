@@ -8,6 +8,7 @@ export const SITE: { email: string; socials: { label: string; handle: string; hr
   email: 'devkaustav1@gmail.com',
   socials: [
     { label: 'LinkedIn', handle: 'kaustav-dev', href: 'https://www.linkedin.com/in/kaustav-dev-429123248' },
+    { label: 'Dribbble', handle: 'devkaustav1', href: 'https://dribbble.com/devkaustav1' },
     { label: 'Instagram', handle: '@dev.kaustav', href: 'https://www.instagram.com/dev.kaustav' }
   ]
 };

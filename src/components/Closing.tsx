@@ -24,11 +24,14 @@ function Pune() {
 const ICONS = {
   in: <><circle cx="33" cy="51" r="6" /><path d="M27.500 62h11v33h-11zM45 62h10.500v4.500c2.200-3.500 6-5.500 10.500-5.500 9 0 13 5.500 13 15V95H68V78.500c0-4.500-1.500-7-5.300-7-4.200 0-6.700 2.800-6.700 7.500v16H45z" /></>,
   camera: <><rect className="is-line" x="26" y="47" width="50" height="50" rx="14" /><circle className="is-line" cx="51" cy="72" r="11.500" /><circle cx="65" cy="58" r="3.800" /></>,
+  ball: <><circle className="is-line" cx="51" cy="72" r="26" /><path className="is-line" d="M41 48c10 12 17 28 20 46M26 68c18 1 35-3 45-14M35 92c6-15 22-23 41-18" /></>,
   copy: <path className="is-line" d="M41 62h31v31H41zM60 62V50H29v31h12" />,
   done: <path className="is-line" d="m31 73 14 14 27-30" />
 };
+/** The block of every profile. */
+const LOOKS: Record<string, { icon: keyof typeof ICONS; tone: 'blue' | 'pink' | 'orange' }> = { LinkedIn: { icon: 'in', tone: 'blue' }, Dribbble: { icon: 'ball', tone: 'orange' }, Instagram: { icon: 'camera', tone: 'pink' } };
 /** One of the solid blocks that stand on the ground in front of the city: front, lid, side and the shadow it throws. */
-function Block({ icon, tone }: { icon: keyof typeof ICONS; tone: 'blue' | 'pink' | 'yellow' }) {
+function Block({ icon, tone }: { icon: keyof typeof ICONS; tone: 'blue' | 'pink' | 'orange' | 'yellow' }) {
   return <svg className={`closing-block is-${tone}`} viewBox="0 0 124 124" aria-hidden="true">
     <path className="block-shadow" d="M8 118h86l44-9 20-22-44 9z" />
     <g><path className="block-lid" d="M8 34 28 14h86L94 34z" /><path className="block-side" d="M94 34l20-20v82l-20 22z" /><path className="block-front" d="M8 34h86v84H8z" /><g className="block-icon">{ICONS[icon]}</g></g>
@@ -63,7 +66,7 @@ export const Closing = forwardRef<HTMLElement, { /** The address has been copied
       <div className="closing-hello">
         <div className="closing-reach">{SITE.email && <Address />}<div className="closing-toys">
           {SITE.email && <Copy taken={taken} />}
-          {SITE.socials.map((link) => <a className="closing-toy" key={link.href} href={link.href} target="_blank" rel="noreferrer" aria-label={`${link.label}, ${link.handle}`}><Block icon={link.label === 'LinkedIn' ? 'in' : 'camera'} tone={link.label === 'LinkedIn' ? 'blue' : 'pink'} /><span aria-hidden="true">{link.label}</span></a>)}
+          {SITE.socials.map((link) => <a className="closing-toy" key={link.href} href={link.href} target="_blank" rel="noreferrer" aria-label={`${link.label}, ${link.handle}`}><Block {...LOOKS[link.label]} /><span aria-hidden="true">{link.label}</span></a>)}
         </div></div>
         <nav aria-label="Pages">{PAGES.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}</nav>
       </div>

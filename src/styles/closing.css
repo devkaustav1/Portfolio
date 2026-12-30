@@ -12,7 +12,7 @@
 .closing-address { display: block; padding: 8px 0; font: 700 clamp(21px, 1.75vw, 34px)/1.2 var(--font-ui); letter-spacing: -.02em; white-space: nowrap; transition: color .2s; }
 .closing-address span { display: inline-block; }
 .closing nav { display: flex; gap: clamp(18px, 2vw, 40px); } .closing nav a, .closing-last a { display: flex; align-items: center; gap: 7px; min-height: 44px; color: #141414; font-weight: 700; }
-/* Copy, LinkedIn, Instagram: solid blocks like those of the city. */
+/* Copy, LinkedIn, Dribbble, Instagram: solid blocks like those of the city. */
 .closing-toys { display: flex; gap: clamp(22px, 1.9vw, 34px); }
 .closing-toy { display: grid; grid-template-columns: 100%; justify-items: center; gap: 6px; width: clamp(56px, 3.9vw, 78px); padding: 0; background: none; color: #141414; font: 700 14px/1.2 var(--font-ui); white-space: nowrap; } .closing-toy > span:not(.only-read) { justify-self: center; width: max-content; margin: 0 -20px; }
 .closing-block { display: block; width: 100%; overflow: visible; stroke: #141414; stroke-width: 3.2; stroke-linejoin: round; }
@@ -22,6 +22,7 @@
 .is-yellow .block-icon .is-line { stroke: #141414; }
 .is-yellow .block-front { fill: #ffd21f; } .is-yellow .block-lid { fill: #ffe77d; } .is-yellow .block-side { fill: #d3a406; }
 .is-blue .block-front { fill: #2f42ff; } .is-blue .block-lid { fill: #7684ff; } .is-blue .block-side { fill: #1c2bbf; }
+.is-orange .block-front { fill: #ff7a1f; } .is-orange .block-lid { fill: #ffb176; } .is-orange .block-side { fill: #c9540a; }
 .is-pink .block-front { fill: #ff6fae; } .is-pink .block-lid { fill: #ffb0d3; } .is-pink .block-side { fill: #cf4783; }
 .closing-toy:active .closing-block > g { transform: scale(1.06, .88); transition-duration: .08s; }
 .closing-last { display: flex; justify-content: space-between; align-items: center; gap: 10px 32px; margin-top: clamp(10px, 2.4lvh, 26px); padding-bottom: clamp(8px, 1.6lvh, 16px); color: #6a655b; font-size: clamp(15px, .9vw, 17px); }
@@ -48,11 +49,11 @@
 @media (max-width: 860px) {
   .closing-reach { flex-wrap: wrap; } .closing nav { display: grid; grid-template-columns: auto auto; gap: 0 26px; }
 }
-/* On a phone: the address with its three blocks in one line, the pages in the next, the place and the way up in the last. */
+/* On a phone: the address with its four blocks in one line, the pages in the next, the place and the way up in the last. */
 @media (max-width: 700px) and (orientation: portrait) {
-  .closing-hello { display: block; } .closing-reach { flex-wrap: nowrap; justify-content: space-between; gap: 12px; }
-  .closing-address { padding: 12px 0; font-size: clamp(14px, 4.45vw, 24px); }
-  .closing-toys { flex: none; gap: 12px; } .closing-toy { width: 36px; padding: 6px 0; } .closing-toy > span:not(.only-read) { display: none; }
+  .closing-hello { display: block; } .closing-reach { flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
+  .closing-address { padding: 12px 0; font-size: clamp(14px, 3.9vw, 24px); }
+  .closing-toys { flex: none; gap: min(2.2vw, 12px); } .closing-toy { width: min(8.4vw, 36px); padding: 6px 0; } .closing-toy > span:not(.only-read) { display: none; }
   .closing nav { display: flex; justify-content: space-between; gap: 0; margin-top: 10px; border-top: 2px solid #141414; font-size: 16px; } .closing nav a { min-height: 48px; }
   .closing-year, .closing-degrees { display: none; } .closing-last { gap: 10px 12px; margin-top: 0; font-size: 14px; } .closing-place { gap: 7px; } .closing-place b { margin-right: 3px; } .closing-place svg { width: 26px; }
 }
@@ -62,7 +63,9 @@
   .closing-room { flex: 1 1 0; min-height: 0; } .closing { padding-top: clamp(30px, 5lvh, 46px); } .closing-top { white-space: nowrap; }
 }
 
-@media (max-width: 380px) { .closing-last { font-size: 13px; } .closing-toy { width: 32px; } .closing-toys { gap: 11px; } .closing nav { font-size: 15px; } }
+@media (max-width: 380px) { .closing-last { font-size: 13px; } .closing nav { font-size: 15px; } }
+/* Too narrow for one line: the blocks below the address. */
+@media (max-width: 359px) and (orientation: portrait) { .closing-reach { display: block; } .closing-address { padding: 4px 0; font-size: 18px; } .closing-toys { gap: 18px; } .closing-toy { width: 34px; } .closing nav { margin-top: 4px; } }
 @media (max-height: 520px) and (orientation: landscape) {
   .closing { padding-top: 24px; } .closing-reach { flex-wrap: nowrap; } .closing nav { display: flex; gap: clamp(14px, 2vw, 40px); } .closing-toy { width: 42px; } .closing-toy > span:not(.only-read) { display: none; } .closing-last { margin-top: 0; padding-bottom: 2px; }
 }
