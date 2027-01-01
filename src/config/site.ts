@@ -5,7 +5,7 @@
  * hand opens the first social link.
  */
 export const SITE: { email: string; socials: { label: string; handle: string; href: string }[] } = {
-  email: 'devkaustav1@gmail.com',
+  email: 'hello@devkaustav.in',
   socials: [
     { label: 'LinkedIn', handle: 'kaustav-dev', href: 'https://www.linkedin.com/in/kaustav-dev-429123248' },
     { label: 'Dribbble', handle: 'devkaustav1', href: 'https://dribbble.com/devkaustav1' },

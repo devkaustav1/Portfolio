@@ -52,7 +52,7 @@
 /* On a phone: the address with its four blocks in one line, the pages in the next, the place and the way up in the last. */
 @media (max-width: 700px) and (orientation: portrait) {
   .closing-hello { display: block; } .closing-reach { flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
-  .closing-address { padding: 12px 0; font-size: clamp(14px, 3.9vw, 24px); }
+  .closing-address { padding: 12px 0; font-size: clamp(14px, 4.4vw, 24px); }
   .closing-toys { flex: none; gap: min(2.2vw, 12px); } .closing-toy { width: min(8.4vw, 36px); padding: 6px 0; } .closing-toy > span:not(.only-read) { display: none; }
   .closing nav { display: flex; justify-content: space-between; gap: 0; margin-top: 10px; border-top: 2px solid #141414; font-size: 16px; } .closing nav a { min-height: 48px; }
   .closing-year, .closing-degrees { display: none; } .closing-last { gap: 10px 12px; margin-top: 0; font-size: 14px; } .closing-place { gap: 7px; } .closing-place b { margin-right: 3px; } .closing-place svg { width: 26px; }
